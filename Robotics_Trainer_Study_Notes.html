@@ -1,0 +1,2953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Robotics Trainer Study Notes (A–Z)</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:    #0D1B2A;
+  --navy2:   #1A2E42;
+  --teal:    #00B4D8;
+  --teal2:   #0077B6;
+  --orange:  #FF6B2B;
+  --green:   #2DC653;
+  --yellow:  #FFD60A;
+  --purple:  #7B5EA7;
+  --red:     #FF4444;
+  --bg:      #08111C;
+  --bg2:     #0F1E2E;
+  --bg3:     #162637;
+  --surface: #1C3048;
+  --border:  #243B55;
+  --text:    #E8F4FD;
+  --text2:   #9BB5CC;
+  --text3:   #6A8FA8;
+  --code-bg: #060E17;
+  --sidebar-w: 280px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── SIDEBAR ───────────────────────────────────────────────── */
+#sidebar {
+  width: var(--sidebar-w);
+  background: var(--navy);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+  transition: transform .3s ease;
+}
+#sidebar::-webkit-scrollbar{width:4px;}
+#sidebar::-webkit-scrollbar-track{background:transparent;}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+.sb-header {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0;
+  background: var(--navy);
+  z-index: 1;
+}
+.sb-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  color: var(--teal);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.sb-sub {
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+
+.sb-search {
+  margin: 12px 16px;
+}
+.sb-search input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 12px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  outline: none;
+}
+.sb-search input:focus{border-color:var(--teal);}
+.sb-search input::placeholder{color:var(--text3);}
+
+.sb-nav {
+  padding: 8px 0 20px;
+}
+.sb-section {
+  display: block;
+  padding: 8px 16px;
+  color: var(--text2);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: all .2s;
+  line-height: 1.4;
+}
+.sb-section:hover {
+  color: var(--text);
+  background: var(--bg2);
+  border-left-color: var(--teal);
+}
+.sb-section.active {
+  color: var(--teal);
+  background: rgba(0,180,216,.08);
+  border-left-color: var(--teal);
+}
+.sb-section-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--text3);
+  margin-right: 6px;
+}
+
+/* ─── MAIN CONTENT ──────────────────────────────────────────── */
+#main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  max-width: calc(100vw - var(--sidebar-w));
+}
+
+/* ─── TOP BAR ───────────────────────────────────────────────── */
+#topbar {
+  position: sticky; top: 0;
+  background: rgba(8,17,28,.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 90;
+}
+.topbar-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  color: var(--teal);
+  letter-spacing: 1px;
+}
+.topbar-badge {
+  font-size: 11px;
+  background: var(--orange);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* ─── HERO SECTION ──────────────────────────────────────────── */
+#hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 40%, #0A2540 100%);
+  padding: 60px 40px 50px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(0,180,216,.12) 0%, transparent 70%);
+}
+.hero-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(24px,3vw,40px);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.hero-title span { color: var(--orange); }
+.hero-sub {
+  font-size: 16px;
+  color: var(--text2);
+  margin-bottom: 28px;
+  font-weight: 300;
+}
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+.stat-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 20px;
+  text-align: center;
+}
+.stat-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+/* ─── CONTENT AREA ──────────────────────────────────────────── */
+#content {
+  padding: 0 40px 60px;
+}
+
+/* ─── SECTION HEADERS ───────────────────────────────────────── */
+.sec {
+  padding-top: 50px;
+  padding-bottom: 10px;
+}
+.sec-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--border);
+}
+.sec-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  background: var(--teal);
+  color: var(--navy);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sec-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(16px,2vw,22px);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: .5px;
+}
+.sec-icon { font-size: 22px; }
+
+h2.sub {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--teal);
+  margin: 28px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+h3.sub3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--orange);
+  margin: 20px 0 8px;
+}
+p.body {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text2);
+  margin-bottom: 10px;
+}
+
+/* ─── TABLES ────────────────────────────────────────────────── */
+.tbl-wrap { overflow-x:auto; margin: 14px 0 20px; border-radius: 10px; border: 1px solid var(--border); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead tr { background: var(--navy2); }
+thead th {
+  padding: 11px 14px;
+  text-align: left;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+tbody tr { border-top: 1px solid var(--border); }
+tbody tr:nth-child(odd) { background: rgba(255,255,255,.02); }
+tbody tr:hover { background: rgba(0,180,216,.05); }
+tbody td {
+  padding: 10px 14px;
+  color: var(--text2);
+  line-height: 1.5;
+  vertical-align: top;
+}
+tbody td:first-child {
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ─── CODE BLOCKS ───────────────────────────────────────────── */
+.code-block {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 14px 0 20px;
+}
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: var(--navy2);
+  border-bottom: 1px solid var(--border);
+}
+.code-lang {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--teal);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.copy-btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text3);
+  padding: 3px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.copy-btn:hover { border-color: var(--teal); color: var(--teal); }
+pre {
+  padding: 18px;
+  overflow-x: auto;
+  font-family: 'Space Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: #A8D8EA;
+}
+pre::-webkit-scrollbar{height:4px;}
+pre::-webkit-scrollbar-track{background:transparent;}
+pre::-webkit-scrollbar-thumb{background:var(--border);}
+
+/* Syntax coloring */
+.kw  { color: #FF79C6; }  /* keyword */
+.fn  { color: #50FA7B; }  /* function */
+.str { color: #F1FA8C; }  /* string */
+.num { color: #BD93F9; }  /* number */
+.cm  { color: #6272A4; font-style:italic; }  /* comment */
+.tp  { color: #8BE9FD; }  /* type */
+
+/* ─── CARDS ─────────────────────────────────────────────────── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin: 12px 0 18px;
+}
+.card.teal  { border-left: 4px solid var(--teal); }
+.card.orange{ border-left: 4px solid var(--orange); }
+.card.green { border-left: 4px solid var(--green); }
+.card.yellow{ border-left: 4px solid var(--yellow); }
+.card.purple{ border-left: 4px solid var(--purple); }
+.card-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+.card.teal  .card-title { color: var(--teal); }
+.card.orange .card-title { color: var(--orange); }
+.card.green .card-title { color: var(--green); }
+.card.yellow .card-title { color: var(--yellow); }
+.card.purple .card-title { color: var(--purple); }
+
+/* ─── LISTS ─────────────────────────────────────────────────── */
+ul.styled, ol.styled {
+  padding-left: 0;
+  list-style: none;
+  margin: 8px 0 14px;
+}
+ul.styled li, ol.styled li {
+  font-size: 13.5px;
+  color: var(--text2);
+  padding: 5px 0 5px 22px;
+  position: relative;
+  line-height: 1.6;
+}
+ul.styled li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-size: 12px;
+}
+ol.styled { counter-reset: li; }
+ol.styled li { counter-increment: li; }
+ol.styled li::before {
+  content: counter(li) '.';
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ─── PROJECTS ──────────────────────────────────────────────── */
+.project-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 20px 0 28px;
+}
+.project-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--navy2);
+  border-bottom: 1px solid var(--border);
+}
+.project-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  background: var(--orange);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.project-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+.project-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 20px;
+  background: rgba(0,0,0,.2);
+  border-bottom: 1px solid var(--border);
+}
+.meta-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+.meta-badge.level-beg  { background: rgba(45,198,83,.15);  color: var(--green); }
+.meta-badge.level-int  { background: rgba(255,214,10,.15); color: var(--yellow); }
+.meta-badge.level-adv  { background: rgba(255,68,68,.15);  color: var(--red); }
+.meta-badge.time  { background: rgba(0,180,216,.1); color: var(--teal); }
+.project-body { padding: 16px 20px; }
+
+/* ─── SCENARIO CARDS ────────────────────────────────────────── */
+.scenario {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0 22px;
+}
+.scenario-problem {
+  padding: 12px 16px;
+  background: rgba(255,68,68,.08);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: #FF8A8A;
+  font-weight: 500;
+}
+.scenario-problem::before { content: '⚠ PROBLEM: '; font-weight: 700; }
+.scenario-response {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+.scenario-response::before {
+  content: '✅ TRAINER RESPONSE';
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--green);
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* ─── DAY PLAN ──────────────────────────────────────────────── */
+.week-block {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 14px 0 22px;
+}
+.week-header {
+  padding: 12px 18px;
+  background: var(--navy2);
+  border-bottom: 1px solid var(--border);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  color: var(--teal);
+  letter-spacing: 1px;
+}
+
+/* ─── CAREER PATH ───────────────────────────────────────────── */
+.career-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 16px 0;
+  position: relative;
+}
+.career-steps::before {
+  content: '';
+  position: absolute;
+  left: 24px; top: 36px; bottom: 36px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--teal), var(--orange));
+}
+.career-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 14px 0;
+}
+.career-dot {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+.career-step:nth-child(1) .career-dot { background: rgba(0,180,216,.2); color: var(--teal); border: 2px solid var(--teal); }
+.career-step:nth-child(2) .career-dot { background: rgba(45,198,83,.2); color: var(--green); border: 2px solid var(--green); }
+.career-step:nth-child(3) .career-dot { background: rgba(255,214,10,.2); color: var(--yellow); border: 2px solid var(--yellow); }
+.career-step:nth-child(4) .career-dot { background: rgba(255,107,43,.2); color: var(--orange); border: 2px solid var(--orange); }
+.career-info { flex: 1; }
+.career-role { font-size: 15px; font-weight: 600; color: var(--text); }
+.career-detail { font-size: 12.5px; color: var(--text2); margin-top: 3px; }
+.career-salary {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--green);
+  margin-top: 4px;
+}
+
+/* ─── FORMULA BOX ───────────────────────────────────────────── */
+.formula {
+  background: var(--code-bg);
+  border: 1px solid var(--teal);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 12px 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 15px;
+  color: var(--teal);
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* ─── QUICK REF GRID ────────────────────────────────────────── */
+.qref-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 16px 0;
+}
+@media(max-width:800px){.qref-grid{grid-template-columns:1fr;}}
+
+/* ─── FLOW DIAGRAM ──────────────────────────────────────────── */
+.flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 18px 0;
+}
+.flow-box {
+  background: var(--navy2);
+  border: 2px solid var(--teal);
+  border-radius: 10px;
+  padding: 12px 18px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+.flow-box .fb-icon { font-size: 20px; display: block; margin-bottom: 4px; }
+.flow-arrow {
+  font-size: 20px;
+  color: var(--teal);
+  padding: 0 8px;
+}
+
+/* ─── TEACH CYCLE ───────────────────────────────────────────── */
+.teach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 16px 0;
+}
+@media(max-width:700px){.teach-grid{grid-template-columns:1fr 1fr;}}
+.teach-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 12px;
+  text-align: center;
+}
+.teach-card:nth-child(1){border-top:3px solid var(--teal);}
+.teach-card:nth-child(2){border-top:3px solid var(--green);}
+.teach-card:nth-child(3){border-top:3px solid var(--yellow);}
+.teach-card:nth-child(4){border-top:3px solid var(--orange);}
+.teach-icon { font-size: 24px; margin-bottom: 6px; }
+.teach-name { font-weight: 700; font-size: 13px; }
+.teach-time { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--text3); margin-top: 2px; }
+.teach-desc { font-size: 12px; color: var(--text2); margin-top: 6px; line-height: 1.4; }
+
+/* ─── CHECKLIST ─────────────────────────────────────────────── */
+.checklist { margin: 12px 0 18px; }
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13.5px;
+  color: var(--text2);
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.chk-box {
+  width: 18px; height: 18px;
+  border: 2px solid var(--teal);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  color: var(--teal);
+}
+
+/* ─── BACK TO TOP ───────────────────────────────────────────── */
+#back-top {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  width: 44px; height: 44px;
+  background: var(--teal);
+  color: var(--navy);
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,180,216,.4);
+  transition: all .2s;
+  z-index: 200;
+}
+#back-top:hover { transform: translateY(-3px); box-shadow: 0 6px 24px rgba(0,180,216,.5); }
+
+/* ─── MOBILE TOGGLE ─────────────────────────────────────────── */
+#menu-btn {
+  display: none;
+  position: fixed;
+  top: 12px; left: 12px;
+  width: 38px; height: 38px;
+  background: var(--teal);
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 200;
+  color: var(--navy);
+}
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);}
+  #main{margin-left:0; max-width:100vw;}
+  #menu-btn{display:flex; align-items:center; justify-content:center;}
+  #content,#hero,#topbar{padding-left:20px;padding-right:20px;}
+}
+
+/* Progress bar */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--teal), var(--orange));
+  z-index: 999;
+  transition: width .1s;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<button id="menu-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- ═══ SIDEBAR ═══ -->
+<nav id="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">🤖 Robotics Trainer</div>
+    <div class="sb-sub">Complete A–Z Study Notes</div>
+  </div>
+  <div class="sb-search">
+    <input type="text" id="search-input" placeholder="🔍 Search topics..." oninput="filterNav(this.value)">
+  </div>
+  <div class="sb-nav" id="nav-links">
+    <a class="sb-section" href="#s1"><span class="sb-section-num">01</span>Role Understanding</a>
+    <a class="sb-section" href="#s2"><span class="sb-section-num">02</span>Robotics Foundations</a>
+    <a class="sb-section" href="#s3"><span class="sb-section-num">03</span>Arduino Programming</a>
+    <a class="sb-section" href="#s4"><span class="sb-section-num">04</span>Python for Robotics</a>
+    <a class="sb-section" href="#s5"><span class="sb-section-num">05</span>IoT & Connectivity</a>
+    <a class="sb-section" href="#s6"><span class="sb-section-num">06</span>Platforms & Tools</a>
+    <a class="sb-section" href="#s7"><span class="sb-section-num">07</span>15 Hands-On Projects</a>
+    <a class="sb-section" href="#s8"><span class="sb-section-num">08</span>Teaching Methodology</a>
+    <a class="sb-section" href="#s9"><span class="sb-section-num">09</span>Classroom Management</a>
+    <a class="sb-section" href="#s10"><span class="sb-section-num">10</span>Communication Skills</a>
+    <a class="sb-section" href="#s11"><span class="sb-section-num">11</span>Curriculum Design</a>
+    <a class="sb-section" href="#s12"><span class="sb-section-num">12</span>Competitions & Events</a>
+    <a class="sb-section" href="#s13"><span class="sb-section-num">13</span>Troubleshooting</a>
+    <a class="sb-section" href="#s14"><span class="sb-section-num">14</span>Real Classroom Scenarios</a>
+    <a class="sb-section" href="#s15"><span class="sb-section-num">15</span>Career & Growth</a>
+    <a class="sb-section" href="#s16"><span class="sb-section-num">16</span>60-Day Learning Plan</a>
+    <a class="sb-section" href="#quickref"><span class="sb-section-num">QR</span>Quick Reference</a>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<div id="main">
+  <div id="topbar">
+    <span class="topbar-title">Robotics Trainer — Study Notes A–Z</span>
+    <span class="topbar-badge">Job-Ready in 60 Days</span>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">// Complete Study Guide · Edition 2024–2025</div>
+    <div class="hero-title">Complete Robotics Trainer<br><span>Study Notes (A–Z)</span></div>
+    <div class="hero-sub">From Absolute Beginner → Professional Robotics Trainer</div>
+    <div class="hero-stats">
+      <div class="stat-card"><div class="stat-num">16</div><div class="stat-label">Sections</div></div>
+      <div class="stat-card"><div class="stat-num">15</div><div class="stat-label">Projects</div></div>
+      <div class="stat-card"><div class="stat-num">60</div><div class="stat-label">Day Plan</div></div>
+      <div class="stat-card"><div class="stat-num">10</div><div class="stat-label">Scenarios</div></div>
+      <div class="stat-card"><div class="stat-num">A→Z</div><div class="stat-label">Coverage</div></div>
+    </div>
+  </section>
+
+  <div id="content">
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 1
+══════════════════════════════════════════════════════════════ -->
+<section class="sec" id="s1">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 01</span>
+    <span class="sec-icon">🎯</span>
+    <h1 class="sec-title">Role Understanding — The Big Picture</h1>
+  </div>
+
+  <h2 class="sub">1.1 What Does a Robotics Trainer Actually Do Daily?</h2>
+  <p class="body">A Robotics Trainer is NOT just a teacher who reads from a textbook. You are a <strong>performer, mentor, engineer, and coach</strong> — all rolled into one.</p>
+
+  <h3 class="sub3">Typical Daily Schedule</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Time</th><th>Activity</th></tr></thead>
+      <tbody>
+        <tr><td>8:00 – 8:30 AM</td><td>Prepare classroom: set up kits, test circuits, open code IDE</td></tr>
+        <tr><td>8:30 – 9:00 AM</td><td>Review lesson plan, prepare demos, charge batteries</td></tr>
+        <tr><td>9:00 – 11:00 AM</td><td>Teach morning class (instruction + hands-on)</td></tr>
+        <tr><td>11:00 – 11:30 AM</td><td>Student Q&A, troubleshoot student projects</td></tr>
+        <tr><td>11:30 – 12:00 PM</td><td>Document student progress, update attendance</td></tr>
+        <tr><td>1:00 – 3:00 PM</td><td>Afternoon class or workshop</td></tr>
+        <tr><td>3:00 – 4:00 PM</td><td>Curriculum prep, research new topics, build demos</td></tr>
+        <tr><td>4:00 – 5:00 PM</td><td>Admin: parent communication, competition prep, reports</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">1.2 Engineer vs. Trainer — Key Differences</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Robotics Engineer</th><th>Robotics Trainer</th></tr></thead>
+      <tbody>
+        <tr><td>Primary Goal</td><td>Build working systems</td><td>Build working humans</td></tr>
+        <tr><td>Focus</td><td>Precision, efficiency, performance</td><td>Clarity, engagement, understanding</td></tr>
+        <tr><td>Output</td><td>A robot that works</td><td>A student who understands</td></tr>
+        <tr><td>Tools Used</td><td>CAD, advanced IDEs, test equipment</td><td>Lesson plans, kits, visual aids</td></tr>
+        <tr><td>Communication</td><td>Technical documentation</td><td>Simple explanations, storytelling</td></tr>
+        <tr><td>Success Metric</td><td>Robot performs as designed</td><td>Student can replicate and explain</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card teal">
+    <div class="card-title">💡 Key Insight</div>
+    <p class="body" style="margin:0">A great engineer can build anything but may not be able to teach it. A great trainer takes technical complexity and makes it feel simple. <strong>YOU need to be both.</strong></p>
+  </div>
+
+  <h2 class="sub">1.3 Real Classroom Workflow: Before, During, After</h2>
+
+  <h3 class="sub3">BEFORE CLASS — Preparation = 50% of Success</h3>
+  <ul class="styled">
+    <li>Read the lesson plan thoroughly</li>
+    <li>Build the project yourself first — don't teach what you haven't done</li>
+    <li>Test all components (batteries charged, motors working, sensors calibrated)</li>
+    <li>Prepare "broken" examples for troubleshooting exercises</li>
+    <li>Write learning objectives on the board</li>
+    <li>Set up work stations with components pre-sorted</li>
+  </ul>
+
+  <h3 class="sub3">DURING CLASS — The Performance</h3>
+  <ul class="styled">
+    <li>Start with a hook: <em>"Who has seen a self-driving car? Today we'll build one!"</em></li>
+    <li>Follow the cycle: Explain → Demonstrate → Guide → Release</li>
+    <li>Walk the room every 5 minutes — never sit at your desk</li>
+    <li>Ask questions, don't just tell</li>
+    <li>Celebrate small wins loudly</li>
+    <li>Handle errors publicly — normalize mistakes as learning</li>
+  </ul>
+
+  <h3 class="sub3">AFTER CLASS — Reflection Loop</h3>
+  <ul class="styled">
+    <li>Note which students struggled and why</li>
+    <li>Note which explanations worked and which didn't</li>
+    <li>Update your lesson plan with improvements</li>
+    <li>Send summary to management or parents if required</li>
+  </ul>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 2
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s2">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 02</span>
+    <span class="sec-icon">🧠</span>
+    <h1 class="sec-title">Core Robotics Foundations (From Scratch)</h1>
+  </div>
+
+  <h2 class="sub">2.1 What Is Robotics?</h2>
+  <p class="body">Robotics is the science of designing, building, programming, and operating machines (robots) that can perform tasks automatically or semi-automatically.</p>
+
+  <h3 class="sub3">The 3 Core Pillars of Any Robot</h3>
+  <div class="flow">
+    <div class="flow-box"><span class="fb-icon">👁️</span>SENSE<br><small style="color:var(--text3);font-size:11px">Sensors</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><span class="fb-icon">🧠</span>THINK<br><small style="color:var(--text3);font-size:11px">Controller</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box"><span class="fb-icon">⚙️</span>ACT<br><small style="color:var(--text3);font-size:11px">Actuators</small></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Example</th><th>Teaching Context</th></tr></thead>
+      <tbody>
+        <tr><td>Industrial Robot</td><td>Car welding arm (FANUC)</td><td>Advanced level / inspiration</td></tr>
+        <tr><td>Educational Robot</td><td>Arduino car kit</td><td>Your daily teaching tool</td></tr>
+        <tr><td>Mobile Robot</td><td>Roomba vacuum</td><td>Relatable home example</td></tr>
+        <tr><td>Humanoid Robot</td><td>ASIMO, Boston Dynamics</td><td>Inspiration & motivation</td></tr>
+        <tr><td>Drone</td><td>DJI Phantom</td><td>Modern applications</td></tr>
+        <tr><td>Swarm Robot</td><td>Amazon warehouse bots</td><td>Future of robotics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">2.2 Electronics Basics</h2>
+  <h3 class="sub3">Voltage, Current, and Resistance</h3>
+  <p class="body"><strong style="color:var(--teal)">Voltage (V)</strong> — Electrical pressure. Think: water pressure in a pipe. Battery = 9V, USB = 5V, Wall = 220V.</p>
+  <p class="body"><strong style="color:var(--teal)">Current (I)</strong> — Flow of electrons. Think: water flow rate. Measured in Amperes (A) or milliamperes (mA).</p>
+  <p class="body"><strong style="color:var(--teal)">Resistance (R)</strong> — Opposition to current. Think: narrow pipe restricting flow. Measured in Ohms (Ω).</p>
+
+  <div class="card green">
+    <div class="card-title">⚡ Ohm's Law — Most Important Formula</div>
+    <div class="formula">V = I × R &nbsp;&nbsp;|&nbsp;&nbsp; I = V ÷ R &nbsp;&nbsp;|&nbsp;&nbsp; R = V ÷ I</div>
+    <p class="body" style="margin-top:10px;margin-bottom:0"><strong>Practical Example:</strong> LED needs 20mA at 2V. Arduino gives 5V.<br>R = (5V − 2V) ÷ 0.02A = 3 ÷ 0.02 = <strong style="color:var(--green)">150Ω resistor needed</strong></p>
+  </div>
+
+  <h3 class="sub3">Key Electronic Components</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Function</th><th>Teaching Analogy</th></tr></thead>
+      <tbody>
+        <tr><td>Resistor</td><td>Limits current flow</td><td>"Brakes for electricity"</td></tr>
+        <tr><td>LED</td><td>Emits light (has polarity)</td><td>"Tiny light bulb with a direction"</td></tr>
+        <tr><td>Capacitor</td><td>Stores & releases electrical energy</td><td>"Tiny rechargeable battery"</td></tr>
+        <tr><td>Transistor</td><td>Electronic switch or amplifier</td><td>"Small switch controlling a big one"</td></tr>
+        <tr><td>Relay</td><td>Electrically-controlled mechanical switch</td><td>"5V Arduino controlling 220V devices"</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub3">Sensors Used in Class</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Sensor</th><th>Detects</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td>HC-SR04 Ultrasonic</td><td>Distance (2–400 cm)</td><td>Digital (pulse width)</td></tr>
+        <tr><td>IR Sensor</td><td>Obstacles, line detection</td><td>Digital (HIGH/LOW)</td></tr>
+        <tr><td>LDR (Photoresistor)</td><td>Light intensity</td><td>Analog (0–1023)</td></tr>
+        <tr><td>DHT11/DHT22</td><td>Temperature & Humidity</td><td>Digital (serial)</td></tr>
+        <tr><td>Potentiometer</td><td>Knob position</td><td>Analog (0–1023)</td></tr>
+        <tr><td>PIR Motion Sensor</td><td>Human movement</td><td>Digital (HIGH/LOW)</td></tr>
+        <tr><td>Soil Moisture Sensor</td><td>Soil water content</td><td>Analog</td></tr>
+        <tr><td>Flame Sensor</td><td>Fire/flame presence</td><td>Digital/Analog</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">2.3 Embedded Systems</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Microcontroller (Arduino)</th><th>Microprocessor (CPU)</th></tr></thead>
+      <tbody>
+        <tr><td>Complete system</td><td>Yes — CPU+RAM+ROM+I/O on one chip</td><td>No — needs separate RAM, storage</td></tr>
+        <tr><td>Operating System</td><td>Not required</td><td>Required (Windows, Linux)</td></tr>
+        <tr><td>Real-time control</td><td>Excellent</td><td>Limited (OS overhead)</td></tr>
+        <tr><td>Power consumption</td><td>Very low</td><td>High</td></tr>
+        <tr><td>Cost</td><td>₹300–₹800 (Arduino)</td><td>Much higher</td></tr>
+        <tr><td>Use case</td><td>Robots, sensors, IoT devices</td><td>Laptops, servers</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card teal">
+    <div class="card-title">🎓 Teaching Hook</div>
+    <p class="body" style="margin:0;font-style:italic">"Every digital device around you has a tiny computer inside. When you program Arduino, you're doing exactly what the engineers who built those devices did."</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 3
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s3">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 03</span>
+    <span class="sec-icon">⚙️</span>
+    <h1 class="sec-title">Arduino & Embedded Programming (Detailed)</h1>
+  </div>
+
+  <h2 class="sub">3.1 Arduino Uno Architecture</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Specification</th></tr></thead>
+      <tbody>
+        <tr><td>Microcontroller</td><td>ATmega328P</td></tr>
+        <tr><td>Operating Voltage</td><td>5V</td></tr>
+        <tr><td>Clock Speed</td><td>16 MHz</td></tr>
+        <tr><td>Flash Memory</td><td>32 KB (program storage)</td></tr>
+        <tr><td>SRAM</td><td>2 KB (runtime variables)</td></tr>
+        <tr><td>EEPROM</td><td>1 KB (persistent storage)</td></tr>
+        <tr><td>Digital Pins</td><td>14 (pins 0–13), 6 are PWM (~)</td></tr>
+        <tr><td>Analog Pins</td><td>6 (A0–A5), 10-bit resolution</td></tr>
+        <tr><td>Max Current/Pin</td><td>40 mA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">3.2 Your First Program — Blink LED</h2>
+  <h3 class="sub3">Structure of Every Arduino Program</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm">// Every Arduino program has exactly 2 required functions</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="cm">// Runs ONCE when Arduino powers on or resets</span>
+  <span class="cm">// Use for: initializing pins, serial comm, one-time setup</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="cm">// Runs FOREVER in a continuous loop</span>
+  <span class="cm">// Use for: reading sensors, controlling motors, main logic</span>
+}</pre>
+  </div>
+
+  <h3 class="sub3">Blink LED — The "Hello World" of Robotics</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(<span class="num">13</span>, OUTPUT);  <span class="cm">// Set pin 13 as output (built-in LED)</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="fn">digitalWrite</span>(<span class="num">13</span>, HIGH);  <span class="cm">// Turn LED ON (5V to pin 13)</span>
+  <span class="fn">delay</span>(<span class="num">1000</span>);              <span class="cm">// Wait 1000 ms = 1 second</span>
+  <span class="fn">digitalWrite</span>(<span class="num">13</span>, LOW);   <span class="cm">// Turn LED OFF (0V to pin 13)</span>
+  <span class="fn">delay</span>(<span class="num">1000</span>);              <span class="cm">// Wait 1 second — loop repeats</span>
+}</pre>
+  </div>
+
+  <h3 class="sub3">Common Errors & Fixes</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Error</th><th>Cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>'pinMode' was not declared</td><td>Missing semicolon above</td><td>Check all lines end with ;</td></tr>
+        <tr><td>Board not found in port</td><td>Wrong COM port</td><td>Tools → Port → select correct one</td></tr>
+        <tr><td>avrdude: stk500_getsync()</td><td>Wrong board selected</td><td>Tools → Board → Arduino Uno</td></tr>
+        <tr><td>LED doesn't blink</td><td>LED in wrong pin</td><td>Check physical pin matches code</td></tr>
+        <tr><td>Nothing happens</td><td>No power / bad cable</td><td>Check USB cable or battery</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">3.3 Digital vs. Analog Signals</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Digital Input — Button</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">int</span> buttonPin = <span class="num">2</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(buttonPin, INPUT);
+  <span class="fn">pinMode</span>(<span class="num">13</span>, OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">int</span> buttonState = <span class="fn">digitalRead</span>(buttonPin);  <span class="cm">// HIGH or LOW</span>
+  <span class="kw">if</span> (buttonState == HIGH) {
+    <span class="fn">digitalWrite</span>(<span class="num">13</span>, HIGH);  <span class="cm">// LED ON when button pressed</span>
+  } <span class="kw">else</span> {
+    <span class="fn">digitalWrite</span>(<span class="num">13</span>, LOW);
+  }
+}</pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">PWM — LED Fade Effect</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">int</span> ledPin = <span class="num">9</span>;  <span class="cm">// Must be a PWM pin (~)</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() { <span class="fn">pinMode</span>(ledPin, OUTPUT); }
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="cm">// Fade in (0 = off, 255 = full brightness)</span>
+  <span class="kw">for</span> (<span class="kw">int</span> b = <span class="num">0</span>; b <= <span class="num">255</span>; b++) { <span class="fn">analogWrite</span>(ledPin, b); <span class="fn">delay</span>(<span class="num">10</span>); }
+  <span class="cm">// Fade out</span>
+  <span class="kw">for</span> (<span class="kw">int</span> b = <span class="num">255</span>; b >= <span class="num">0</span>; b--) { <span class="fn">analogWrite</span>(ledPin, b); <span class="fn">delay</span>(<span class="num">10</span>); }
+}</pre>
+  </div>
+
+  <h2 class="sub">3.4 Sensor Integration</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Ultrasonic HC-SR04 — Distance Measurement</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">const int</span> trigPin = <span class="num">9</span>;
+<span class="kw">const int</span> echoPin = <span class="num">10</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(trigPin, OUTPUT);
+  <span class="fn">pinMode</span>(echoPin, INPUT);
+  Serial.<span class="fn">begin</span>(<span class="num">9600</span>);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="cm">// Send 10μs trigger pulse</span>
+  <span class="fn">digitalWrite</span>(trigPin, LOW);  <span class="fn">delayMicroseconds</span>(<span class="num">2</span>);
+  <span class="fn">digitalWrite</span>(trigPin, HIGH); <span class="fn">delayMicroseconds</span>(<span class="num">10</span>);
+  <span class="fn">digitalWrite</span>(trigPin, LOW);
+
+  <span class="kw">long</span> duration = <span class="fn">pulseIn</span>(echoPin, HIGH);      <span class="cm">// Measure echo</span>
+  <span class="kw">float</span> distance = (duration * <span class="num">0.034</span>) / <span class="num">2</span>;    <span class="cm">// Convert to cm</span>
+
+  Serial.<span class="fn">print</span>(<span class="str">"Distance: "</span>);
+  Serial.<span class="fn">print</span>(distance);
+  Serial.<span class="fn">println</span>(<span class="str">" cm"</span>);
+  <span class="fn">delay</span>(<span class="num">200</span>);
+}</pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">DHT11 Temperature & Humidity</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm">// Requires: Sketch → Include Library → DHT sensor library</span>
+#include &lt;DHT.h&gt;
+
+<span class="fn">DHT</span> dht(<span class="num">4</span>, DHT11);
+
+<span class="kw">void</span> <span class="fn">setup</span>() { Serial.<span class="fn">begin</span>(<span class="num">9600</span>); dht.<span class="fn">begin</span>(); }
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="fn">delay</span>(<span class="num">2000</span>);  <span class="cm">// DHT11 reads once per 2 seconds</span>
+  <span class="kw">float</span> humidity    = dht.<span class="fn">readHumidity</span>();
+  <span class="kw">float</span> temperature = dht.<span class="fn">readTemperature</span>();  <span class="cm">// Celsius</span>
+
+  Serial.<span class="fn">print</span>(<span class="str">"Humidity: "</span>); Serial.<span class="fn">print</span>(humidity); Serial.<span class="fn">print</span>(<span class="str">"%  Temp: "</span>);
+  Serial.<span class="fn">print</span>(temperature); Serial.<span class="fn">println</span>(<span class="str">"°C"</span>);
+}</pre>
+  </div>
+
+  <h2 class="sub">3.5 Motor Control</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">DC Motor with L298N Motor Driver</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">const int</span> ENA = <span class="num">6</span>;  <span class="cm">// Motor A speed (PWM pin)</span>
+<span class="kw">const int</span> IN1 = <span class="num">7</span>;  <span class="cm">// Motor A direction</span>
+<span class="kw">const int</span> IN2 = <span class="num">8</span>;  <span class="cm">// Motor A direction</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(ENA, OUTPUT); <span class="fn">pinMode</span>(IN1, OUTPUT); <span class="fn">pinMode</span>(IN2, OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">forward</span>(<span class="kw">int</span> speed) {
+  <span class="fn">digitalWrite</span>(IN1, HIGH); <span class="fn">digitalWrite</span>(IN2, LOW);
+  <span class="fn">analogWrite</span>(ENA, speed);   <span class="cm">// speed: 0–255</span>
+}
+
+<span class="kw">void</span> <span class="fn">backward</span>(<span class="kw">int</span> speed) {
+  <span class="fn">digitalWrite</span>(IN1, LOW); <span class="fn">digitalWrite</span>(IN2, HIGH);
+  <span class="fn">analogWrite</span>(ENA, speed);
+}
+
+<span class="kw">void</span> <span class="fn">stopMotor</span>() {
+  <span class="fn">digitalWrite</span>(IN1, LOW); <span class="fn">digitalWrite</span>(IN2, LOW);
+  <span class="fn">analogWrite</span>(ENA, <span class="num">0</span>);
+}</pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Servo Motor Control</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;Servo.h&gt;
+<span class="tp">Servo</span> myServo;
+
+<span class="kw">void</span> <span class="fn">setup</span>() { myServo.<span class="fn">attach</span>(<span class="num">9</span>); }  <span class="cm">// Servo signal wire to pin 9</span>
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="cm">// Sweep 0° to 180°</span>
+  <span class="kw">for</span> (<span class="kw">int</span> angle = <span class="num">0</span>; angle <= <span class="num">180</span>; angle++) { myServo.<span class="fn">write</span>(angle); <span class="fn">delay</span>(<span class="num">15</span>); }
+  <span class="cm">// Sweep back 180° to 0°</span>
+  <span class="kw">for</span> (<span class="kw">int</span> angle = <span class="num">180</span>; angle >= <span class="num">0</span>; angle--) { myServo.<span class="fn">write</span>(angle); <span class="fn">delay</span>(<span class="num">15</span>); }
+}</pre>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">📝 Student Exercises</div>
+    <ol class="styled">
+      <li>Make an LED blink SOS in Morse code (··· --- ···)</li>
+      <li>Traffic light simulation with 3 LEDs and realistic timing</li>
+      <li>LED brightness controlled by potentiometer</li>
+      <li>Ultrasonic parking sensor — LED + buzzer warn when object &lt; 20cm</li>
+      <li>Temperature-based LED colors (green=cool, yellow=warm, red=hot)</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 4
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s4">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 04</span>
+    <span class="sec-icon">🐍</span>
+    <h1 class="sec-title">Python for Robotics</h1>
+  </div>
+
+  <div class="card teal">
+    <div class="card-title">Why Python for Robotics?</div>
+    <ul class="styled">
+      <li>Used extensively on Raspberry Pi</li>
+      <li>Powers computer vision (OpenCV) and AI</li>
+      <li>Simple syntax — beginner-friendly</li>
+      <li>Huge library ecosystem (serial, vision, ML)</li>
+    </ul>
+  </div>
+
+  <h2 class="sub">4.1 Python Basics</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python — Variables & Data Types</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>robot_name = <span class="str">'RoboBot'</span>       <span class="cm"># String</span>
+speed      = <span class="num">150</span>             <span class="cm"># Integer</span>
+battery    = <span class="num">87.5</span>            <span class="cm"># Float</span>
+is_moving  = <span class="kw">True</span>            <span class="cm"># Boolean</span>
+sensors    = [<span class="num">10</span>, <span class="num">25</span>, <span class="num">8</span>]    <span class="cm"># List</span>
+
+<span class="fn">print</span>(<span class="str">f'Robot: {robot_name}, Speed: {speed} cm/s'</span>)</pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python — Conditionals & Loops</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm"># Decision making</span>
+distance = <span class="num">15</span>
+<span class="kw">if</span> distance &lt; <span class="num">10</span>:
+    <span class="fn">print</span>(<span class="str">'STOP! Obstacle very close!'</span>)
+<span class="kw">elif</span> distance &lt; <span class="num">30</span>:
+    <span class="fn">print</span>(<span class="str">'Slow down — obstacle approaching'</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">'Path clear — full speed ahead'</span>)
+
+<span class="cm"># For loop</span>
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    <span class="fn">print</span>(<span class="str">f'Step {i+1}: Moving forward'</span>)
+
+<span class="cm"># While loop with battery drain simulation</span>
+battery = <span class="num">100</span>
+<span class="kw">while</span> battery > <span class="num">20</span>:
+    battery -= <span class="num">10</span>
+<span class="fn">print</span>(<span class="str">'Low battery! Returning to base.'</span>)</pre>
+  </div>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python — Functions</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">def</span> <span class="fn">move_forward</span>(speed, duration):
+    <span class="str">"""Move robot forward at given speed for duration seconds"""</span>
+    <span class="fn">print</span>(<span class="str">f'Moving forward: speed={speed}, time={duration}s'</span>)
+
+<span class="kw">def</span> <span class="fn">calculate_distance</span>(time_ms, speed_of_sound=<span class="num">343</span>):
+    <span class="str">"""Calculate distance from ultrasonic sensor reading"""</span>
+    distance = (time_ms / <span class="num">1000</span>) * speed_of_sound / <span class="num">2</span>
+    <span class="kw">return</span> distance
+
+<span class="cm"># Using functions</span>
+<span class="fn">move_forward</span>(speed=<span class="num">150</span>, duration=<span class="num">2</span>)
+dist = <span class="fn">calculate_distance</span>(time_ms=<span class="num">8.7</span>)
+<span class="fn">print</span>(<span class="str">f'Object at {dist:.2f} meters'</span>)</pre>
+  </div>
+
+  <h2 class="sub">4.2 OpenCV Basics</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python + OpenCV — Live Camera & Color Detection</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm"># Install: pip install opencv-python numpy</span>
+<span class="kw">import</span> cv2
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+cap = cv2.<span class="fn">VideoCapture</span>(<span class="num">0</span>)  <span class="cm"># 0 = default webcam</span>
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    ret, frame = cap.<span class="fn">read</span>()
+    hsv = cv2.<span class="fn">cvtColor</span>(frame, cv2.COLOR_BGR2HSV)
+
+    <span class="cm"># Detect red objects</span>
+    lower_red = np.<span class="fn">array</span>([<span class="num">0</span>, <span class="num">120</span>, <span class="num">70</span>])
+    upper_red = np.<span class="fn">array</span>([<span class="num">10</span>, <span class="num">255</span>, <span class="num">255</span>])
+    mask   = cv2.<span class="fn">inRange</span>(hsv, lower_red, upper_red)
+    result = cv2.<span class="fn">bitwise_and</span>(frame, frame, mask=mask)
+
+    cv2.<span class="fn">imshow</span>(<span class="str">'Camera'</span>, frame)
+    cv2.<span class="fn">imshow</span>(<span class="str">'Red Detection'</span>, result)
+    <span class="kw">if</span> cv2.<span class="fn">waitKey</span>(<span class="num">1</span>) &amp; <span class="num">0xFF</span> == <span class="fn">ord</span>(<span class="str">'q'</span>):
+        <span class="kw">break</span></pre>
+  </div>
+
+  <h2 class="sub">4.3 Python + Arduino Serial Communication</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Python — Control Arduino via USB</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm"># pip install pyserial</span>
+<span class="kw">import</span> serial, time
+
+arduino = serial.<span class="fn">Serial</span>(<span class="str">'COM3'</span>, <span class="num">9600</span>, timeout=<span class="num">1</span>)  <span class="cm"># Windows</span>
+<span class="cm"># arduino = serial.Serial('/dev/ttyUSB0', 9600)    # Linux/Mac</span>
+time.<span class="fn">sleep</span>(<span class="num">2</span>)  <span class="cm"># Wait for Arduino to reset</span>
+
+<span class="kw">def</span> <span class="fn">send_command</span>(command):
+    arduino.write(command.<span class="fn">encode</span>())
+    <span class="kw">return</span> arduino.<span class="fn">readline</span>().<span class="fn">decode</span>().<span class="fn">strip</span>()
+
+<span class="fn">send_command</span>(<span class="str">'F'</span>)   <span class="cm"># Forward</span>
+time.<span class="fn">sleep</span>(<span class="num">2</span>)
+<span class="fn">send_command</span>(<span class="str">'S'</span>)   <span class="cm"># Stop</span>
+arduino.<span class="fn">close</span>()</pre>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 5
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s5">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 05</span>
+    <span class="sec-icon">🌐</span>
+    <h1 class="sec-title">Internet of Things (IoT)</h1>
+  </div>
+
+  <h2 class="sub">5.1 What Is IoT?</h2>
+  <p class="body">IoT (Internet of Things) connects everyday physical objects to the internet so they can send and receive data — enabling remote monitoring, automation, and smart systems.</p>
+
+  <div class="flow" style="flex-direction:column; gap:0;">
+    <div class="flow-box" style="width:100%;margin-bottom:0;border-bottom-left-radius:0;border-bottom-right-radius:0">📡 Physical World — Sensors + Arduino/ESP8266</div>
+    <div class="flow-arrow" style="transform:rotate(90deg); padding:4px 0;">→</div>
+    <div class="flow-box" style="width:100%;border-radius:0">📶 Connectivity — WiFi / Bluetooth / GSM</div>
+    <div class="flow-arrow" style="transform:rotate(90deg); padding:4px 0;">→</div>
+    <div class="flow-box" style="width:100%;border-radius:0">☁️ Cloud Platform — Blynk / ThingSpeak / Firebase</div>
+    <div class="flow-arrow" style="transform:rotate(90deg); padding:4px 0;">→</div>
+    <div class="flow-box" style="width:100%;border-top-left-radius:0;border-top-right-radius:0">📱 Application — Mobile App / Dashboard / Alerts</div>
+  </div>
+
+  <h2 class="sub">5.2 ESP8266 — IoT Microcontroller</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">ESP8266 — WiFi Connection</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;ESP8266WiFi.h&gt;
+
+<span class="kw">const char</span>* ssid     = <span class="str">"YourWiFiName"</span>;
+<span class="kw">const char</span>* password = <span class="str">"YourPassword"</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  Serial.<span class="fn">begin</span>(<span class="num">115200</span>);
+  WiFi.<span class="fn">begin</span>(ssid, password);
+  <span class="kw">while</span> (WiFi.<span class="fn">status</span>() != WL_CONNECTED) { <span class="fn">delay</span>(<span class="num">500</span>); Serial.<span class="fn">print</span>(<span class="str">"."</span>); }
+  Serial.<span class="fn">print</span>(<span class="str">"Connected! IP: "</span>);
+  Serial.<span class="fn">println</span>(WiFi.<span class="fn">localIP</span>());
+}</pre>
+  </div>
+
+  <h2 class="sub">5.3 Blynk IoT Platform</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">ESP8266 + Blynk — Phone-Controlled LED</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#define BLYNK_AUTH_TOKEN <span class="str">"your_auth_token"</span>
+#include &lt;BlynkSimpleEsp8266.h&gt;
+
+<span class="cm">// Virtual Pin V1 button in Blynk app controls LED</span>
+BLYNK_WRITE(V1) {
+  <span class="kw">int</span> value = param.<span class="fn">asInt</span>();
+  <span class="fn">digitalWrite</span>(LED_BUILTIN, value);
+}
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  Blynk.<span class="fn">begin</span>(BLYNK_AUTH_TOKEN, <span class="str">"WiFiSSID"</span>, <span class="str">"WiFiPass"</span>);
+  <span class="fn">pinMode</span>(LED_BUILTIN, OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() { Blynk.<span class="fn">run</span>(); }</pre>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 6
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s6">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 06</span>
+    <span class="sec-icon">🤖</span>
+    <h1 class="sec-title">Robotics Platforms & Tools</h1>
+  </div>
+
+  <h2 class="sub">6.1 Arduino Family</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Board</th><th>Best For</th><th>Key Feature</th></tr></thead>
+      <tbody>
+        <tr><td>Arduino Uno</td><td>Beginners, learning</td><td>Most common, best documentation</td></tr>
+        <tr><td>Arduino Nano</td><td>Compact robots</td><td>Smaller form factor</td></tr>
+        <tr><td>Arduino Mega</td><td>Complex projects</td><td>54 digital pins, 16 analog</td></tr>
+        <tr><td>Arduino Leonardo</td><td>USB HID simulation</td><td>Built-in USB (keyboard/mouse)</td></tr>
+        <tr><td>Arduino MKR</td><td>IoT projects</td><td>WiFi/BLE built-in</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">6.2 Arduino vs. Raspberry Pi</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Arduino</th><th>Raspberry Pi</th></tr></thead>
+      <tbody>
+        <tr><td>Type</td><td>Microcontroller</td><td>Single-Board Computer</td></tr>
+        <tr><td>Operating System</td><td>None needed</td><td>Linux (Raspberry Pi OS)</td></tr>
+        <tr><td>Primary Language</td><td>C++ (Arduino)</td><td>Python, C++, Java, etc.</td></tr>
+        <tr><td>Real-time control</td><td>Excellent</td><td>Limited (OS overhead)</td></tr>
+        <tr><td>Computer Vision</td><td>Limited</td><td>Excellent (OpenCV, TensorFlow)</td></tr>
+        <tr><td>Cost</td><td>₹500–₹2,000</td><td>₹3,000–₹8,000</td></tr>
+        <tr><td>Use in class</td><td>Beginner–Intermediate</td><td>Intermediate–Advanced</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">6.3 Simulation Tools</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tool</th><th>Use Case</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>Tinkercad Circuits</td><td>Arduino simulation, beginner-friendly</td><td>Free (browser)</td></tr>
+        <tr><td>Fritzing</td><td>Circuit diagrams for documentation</td><td>Free</td></tr>
+        <tr><td>Proteus</td><td>Advanced circuit + PCB design</td><td>Paid</td></tr>
+        <tr><td>Webots</td><td>Full 3D robot simulation</td><td>Free</td></tr>
+        <tr><td>Gazebo + ROS</td><td>Professional robot programming & sim</td><td>Free</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 7 — 15 PROJECTS
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s7">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 07</span>
+    <span class="sec-icon">🧪</span>
+    <h1 class="sec-title">15 Complete Hands-On Projects</h1>
+  </div>
+
+  <!-- PROJECT 1 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 01</span>
+      <span class="project-title">LED Traffic Light System</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-beg">⬤ Beginner</span>
+      <span class="meta-badge time">⏱ 30 min</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Objective:</strong> Simulate a traffic light with timed LED sequences. Understand digital output and sequential logic.</p>
+      <p class="body"><strong>Components:</strong> Arduino Uno, Red + Yellow + Green LEDs, 3× 220Ω resistors, breadboard + wires</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">const int</span> RED=<span class="num">13</span>, YELLOW=<span class="num">12</span>, GREEN=<span class="num">11</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(RED, OUTPUT); <span class="fn">pinMode</span>(YELLOW, OUTPUT); <span class="fn">pinMode</span>(GREEN, OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="fn">digitalWrite</span>(GREEN,  HIGH); <span class="fn">delay</span>(<span class="num">5000</span>); <span class="fn">digitalWrite</span>(GREEN,  LOW);
+  <span class="fn">digitalWrite</span>(YELLOW, HIGH); <span class="fn">delay</span>(<span class="num">2000</span>); <span class="fn">digitalWrite</span>(YELLOW, LOW);
+  <span class="fn">digitalWrite</span>(RED,    HIGH); <span class="fn">delay</span>(<span class="num">5000</span>); <span class="fn">digitalWrite</span>(RED,    LOW);
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Digital output, delay(), sequential logic, real-world application</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 2 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 02</span>
+      <span class="project-title">Ultrasonic Distance Meter with LED Indicator</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-beg">⬤ Beginner</span>
+      <span class="meta-badge time">⏱ 45 min</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, HC-SR04 sensor, 3 LEDs (Red/Yellow/Green), 3× 220Ω, breadboard + wires</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">const int</span> TRIG=<span class="num">9</span>, ECHO=<span class="num">10</span>, RED=<span class="num">6</span>, YELLOW=<span class="num">5</span>, GREEN=<span class="num">4</span>;
+
+<span class="kw">long</span> <span class="fn">getDistance</span>() {
+  <span class="fn">digitalWrite</span>(TRIG,LOW); <span class="fn">delayMicroseconds</span>(<span class="num">2</span>);
+  <span class="fn">digitalWrite</span>(TRIG,HIGH); <span class="fn">delayMicroseconds</span>(<span class="num">10</span>);
+  <span class="fn">digitalWrite</span>(TRIG,LOW);
+  <span class="kw">return</span> (<span class="fn">pulseIn</span>(ECHO,HIGH) * <span class="num">0.034</span>)/<span class="num">2</span>;
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">long</span> dist = <span class="fn">getDistance</span>();
+  Serial.<span class="fn">println</span>(dist);
+  <span class="fn">digitalWrite</span>(RED,LOW); <span class="fn">digitalWrite</span>(YELLOW,LOW); <span class="fn">digitalWrite</span>(GREEN,LOW);
+  <span class="kw">if</span>      (dist &lt; <span class="num">15</span>) <span class="fn">digitalWrite</span>(RED,HIGH);     <span class="cm">// Danger zone</span>
+  <span class="kw">else if</span> (dist &lt; <span class="num">30</span>) <span class="fn">digitalWrite</span>(YELLOW,HIGH);  <span class="cm">// Caution zone</span>
+  <span class="kw">else</span>                 <span class="fn">digitalWrite</span>(GREEN,HIGH);   <span class="cm">// Safe zone</span>
+  <span class="fn">delay</span>(<span class="num">200</span>);
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Ultrasonic sensor, functions, conditional logic, visual feedback</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 3 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 03</span>
+      <span class="project-title">Line Following Robot</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-int">⬤ Intermediate</span>
+      <span class="meta-badge time">⏱ 2–3 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, L298N motor driver, 2× DC motors + wheels, 2× IR line sensors, chassis, 7.4V battery</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Left IR</th><th>Right IR</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>HIGH (white)</td><td>HIGH (white)</td><td>Go FORWARD</td></tr>
+            <tr><td>HIGH (white)</td><td>LOW (black)</td><td>Turn RIGHT</td></tr>
+            <tr><td>LOW (black)</td><td>HIGH (white)</td><td>Turn LEFT</td></tr>
+            <tr><td>LOW (black)</td><td>LOW (black)</td><td>STOP</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">const int</span> ENA=<span class="num">6</span>,IN1=<span class="num">7</span>,IN2=<span class="num">8</span>,ENB=<span class="num">5</span>,IN3=<span class="num">3</span>,IN4=<span class="num">4</span>;
+<span class="kw">const int</span> LEFT_IR=A0, RIGHT_IR=A1;
+<span class="kw">int</span> spd = <span class="num">180</span>;
+
+<span class="kw">void</span> <span class="fn">forward</span>()   { <span class="fn">digitalWrite</span>(IN1,HIGH);<span class="fn">digitalWrite</span>(IN2,LOW);<span class="fn">analogWrite</span>(ENA,spd);
+                    <span class="fn">digitalWrite</span>(IN3,HIGH);<span class="fn">digitalWrite</span>(IN4,LOW);<span class="fn">analogWrite</span>(ENB,spd); }
+<span class="kw">void</span> <span class="fn">turnRight</span>() { <span class="fn">digitalWrite</span>(IN1,HIGH);<span class="fn">digitalWrite</span>(IN2,LOW);<span class="fn">analogWrite</span>(ENA,spd);
+                    <span class="fn">digitalWrite</span>(IN3,LOW);<span class="fn">digitalWrite</span>(IN4,HIGH);<span class="fn">analogWrite</span>(ENB,spd); }
+<span class="kw">void</span> <span class="fn">turnLeft</span>()  { <span class="fn">digitalWrite</span>(IN1,LOW);<span class="fn">digitalWrite</span>(IN2,HIGH);<span class="fn">analogWrite</span>(ENA,spd);
+                    <span class="fn">digitalWrite</span>(IN3,HIGH);<span class="fn">digitalWrite</span>(IN4,LOW);<span class="fn">analogWrite</span>(ENB,spd); }
+<span class="kw">void</span> <span class="fn">stopRobot</span>() { <span class="fn">analogWrite</span>(ENA,<span class="num">0</span>); <span class="fn">analogWrite</span>(ENB,<span class="num">0</span>); }
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">int</span> L=<span class="fn">digitalRead</span>(LEFT_IR), R=<span class="fn">digitalRead</span>(RIGHT_IR);
+  <span class="kw">if</span>      (L==HIGH &amp;&amp; R==HIGH) <span class="fn">forward</span>();
+  <span class="kw">else if</span> (L==HIGH &amp;&amp; R==LOW)  <span class="fn">turnRight</span>();
+  <span class="kw">else if</span> (L==LOW  &amp;&amp; R==HIGH) <span class="fn">turnLeft</span>();
+  <span class="kw">else</span>                          <span class="fn">stopRobot</span>();
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Motor control, sensor logic, robot decision-making, PID concept introduction</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 4 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 04</span>
+      <span class="project-title">Obstacle Avoiding Robot</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-int">⬤ Intermediate</span>
+      <span class="meta-badge time">⏱ 2–3 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, L298N, HC-SR04, Servo motor, robot chassis + motors, battery</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;Servo.h&gt;
+<span class="tp">Servo</span> headServo;
+<span class="cm">// ... (motor functions same as Project 3)</span>
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">long</span> dist = <span class="fn">getDistance</span>();
+  <span class="kw">if</span> (dist > <span class="num">30</span>) {
+    <span class="fn">forward</span>();  <span class="cm">// Path clear — go forward</span>
+  } <span class="kw">else</span> {
+    <span class="fn">stopRobot</span>(); <span class="fn">delay</span>(<span class="num">300</span>);
+
+    <span class="cm">// Scan left and right to choose direction</span>
+    headServo.<span class="fn">write</span>(<span class="num">0</span>);   <span class="fn">delay</span>(<span class="num">500</span>); <span class="kw">long</span> leftDist  = <span class="fn">getDistance</span>();
+    headServo.<span class="fn">write</span>(<span class="num">180</span>); <span class="fn">delay</span>(<span class="num">500</span>); <span class="kw">long</span> rightDist = <span class="fn">getDistance</span>();
+    headServo.<span class="fn">write</span>(<span class="num">90</span>);  <span class="cm">// Return to center</span>
+
+    <span class="kw">if</span> (leftDist > rightDist) <span class="fn">turnLeft</span>();
+    <span class="kw">else</span>                      <span class="fn">turnRight</span>();
+    <span class="fn">delay</span>(<span class="num">400</span>);
+  }
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Autonomous decision-making, servo scanning, algorithm design</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 5 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 05</span>
+      <span class="project-title">Smart Dustbin (Automatic Lid)</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-beg">⬤ Beginner</span>
+      <span class="meta-badge time">⏱ 1 hour</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, HC-SR04 ultrasonic, Servo motor, dustbin or cardboard box</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;Servo.h&gt;
+<span class="tp">Servo</span> lidServo;
+<span class="kw">const int</span> TRIG=<span class="num">9</span>, ECHO=<span class="num">10</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(TRIG,OUTPUT); <span class="fn">pinMode</span>(ECHO,INPUT);
+  lidServo.<span class="fn">attach</span>(<span class="num">6</span>);
+  lidServo.<span class="fn">write</span>(<span class="num">0</span>);  <span class="cm">// Lid closed</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">long</span> dist = <span class="fn">getDistance</span>();
+  <span class="kw">if</span> (dist &lt; <span class="num">20</span>) {       <span class="cm">// Hand within 20 cm</span>
+    lidServo.<span class="fn">write</span>(<span class="num">90</span>);  <span class="cm">// Open lid</span>
+    <span class="fn">delay</span>(<span class="num">3000</span>);           <span class="cm">// Stay open 3 seconds</span>
+    lidServo.<span class="fn">write</span>(<span class="num">0</span>);   <span class="cm">// Close lid</span>
+  }
+  <span class="fn">delay</span>(<span class="num">100</span>);
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Real-world application, servo + sensor integration, automation</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 6 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 06</span>
+      <span class="project-title">Bluetooth-Controlled Robot</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-int">⬤ Intermediate</span>
+      <span class="meta-badge time">⏱ 2 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, L298N, HC-05 Bluetooth module, robot chassis, smartphone + "Bluetooth RC Car" app</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm">// Motor functions same as Project 3...</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="cm">// Motor pins setup...</span>
+  Serial.<span class="fn">begin</span>(<span class="num">9600</span>);  <span class="cm">// HC-05 baud rate</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">if</span> (Serial.<span class="fn">available</span>()) {
+    <span class="kw">char</span> cmd = Serial.<span class="fn">read</span>();
+    <span class="kw">switch</span> (cmd) {
+      <span class="kw">case</span> <span class="str">'F'</span>: <span class="fn">forward</span>();  <span class="kw">break</span>;
+      <span class="kw">case</span> <span class="str">'B'</span>: <span class="fn">backward</span>(); <span class="kw">break</span>;
+      <span class="kw">case</span> <span class="str">'L'</span>: <span class="fn">turnLeft</span>(); <span class="kw">break</span>;
+      <span class="kw">case</span> <span class="str">'R'</span>: <span class="fn">turnRight</span>(); <span class="kw">break</span>;
+      <span class="kw">case</span> <span class="str">'S'</span>: <span class="fn">stopRobot</span>(); <span class="kw">break</span>;
+    }
+  }
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Wireless communication, serial protocol, switch-case logic</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 7 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 07</span>
+      <span class="project-title">Gesture-Controlled Robot (MPU6050 Accelerometer)</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-adv">⬤ Advanced</span>
+      <span class="meta-badge time">⏱ 3 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> 2× Arduino Uno, MPU6050 sensor, 2× NRF24L01 wireless modules, L298N + motors</p>
+      <p class="body"><strong>Concept:</strong> Tilt hand forward → robot forward | Tilt backward → reverse | Left/Right → turn</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++ — Transmitter (Glove)</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;Wire.h&gt;
+#include &lt;MPU6050.h&gt;
+#include &lt;RF24.h&gt;
+
+<span class="tp">MPU6050</span> mpu;
+<span class="tp">RF24</span> radio(<span class="num">9</span>, <span class="num">10</span>);
+<span class="kw">const byte</span> address[<span class="num">6</span>] = <span class="str">"00001"</span>;
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">int16_t</span> ax, ay, az, gx, gy, gz;
+  mpu.<span class="fn">getMotion6</span>(&amp;ax, &amp;ay, &amp;az, &amp;gx, &amp;gy, &amp;gz);
+
+  <span class="kw">char</span> command = <span class="str">'S'</span>;  <span class="cm">// Default: Stop</span>
+  <span class="kw">if</span>      (ay &gt;  <span class="num">8000</span>) command = <span class="str">'F'</span>;  <span class="cm">// Tilt forward</span>
+  <span class="kw">else if</span> (ay &lt; -<span class="num">8000</span>) command = <span class="str">'B'</span>;  <span class="cm">// Tilt backward</span>
+  <span class="kw">else if</span> (ax &gt;  <span class="num">8000</span>) command = <span class="str">'L'</span>;  <span class="cm">// Tilt left</span>
+  <span class="kw">else if</span> (ax &lt; -<span class="num">8000</span>) command = <span class="str">'R'</span>;  <span class="cm">// Tilt right</span>
+
+  radio.<span class="fn">write</span>(&amp;command, <span class="fn">sizeof</span>(command));
+  <span class="fn">delay</span>(<span class="num">50</span>);
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> I2C communication, wireless control, sensor fusion concept</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 8 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 08</span>
+      <span class="project-title">IoT Temperature Alert System</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-int">⬤ Intermediate</span>
+      <span class="meta-badge time">⏱ 2 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> NodeMCU ESP8266, DHT22 sensor, Blynk app (free smartphone app)</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">ESP8266 + Blynk</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#define BLYNK_AUTH_TOKEN <span class="str">"your_token"</span>
+#include &lt;BlynkSimpleEsp8266.h&gt;
+#include &lt;DHT.h&gt;
+
+<span class="tp">DHT</span> dht(D4, DHT22);
+<span class="tp">BlynkTimer</span> timer;
+
+<span class="kw">void</span> <span class="fn">sendTemperature</span>() {
+  <span class="kw">float</span> temp = dht.<span class="fn">readTemperature</span>();
+  <span class="kw">float</span> hum  = dht.<span class="fn">readHumidity</span>();
+  Blynk.<span class="fn">virtualWrite</span>(V1, temp);  <span class="cm">// Update phone gauge</span>
+  Blynk.<span class="fn">virtualWrite</span>(V2, hum);
+  <span class="kw">if</span> (temp &gt; <span class="num">35</span>) Blynk.<span class="fn">logEvent</span>(<span class="str">"high_temp"</span>, <span class="str">"Alert! High Temperature!"</span>);
+}
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  Blynk.<span class="fn">begin</span>(BLYNK_AUTH_TOKEN, <span class="str">"WiFiSSID"</span>, <span class="str">"WiFiPass"</span>);
+  dht.<span class="fn">begin</span>();
+  timer.<span class="fn">setInterval</span>(<span class="num">2000L</span>, sendTemperature);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() { Blynk.<span class="fn">run</span>(); timer.<span class="fn">run</span>(); }</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> IoT concepts, cloud connectivity, remote monitoring</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 9 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 09</span>
+      <span class="project-title">Robotic Arm — 4-DOF Potentiometer Controlled</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-adv">⬤ Advanced</span>
+      <span class="meta-badge time">⏱ 4 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, 4× Servo motors (SG90/MG996R), 4× Potentiometers (10kΩ), 5V 3A power supply</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;Servo.h&gt;
+<span class="tp">Servo</span> base, shoulder, elbow, wrist;
+
+<span class="kw">int</span> <span class="fn">mapPot</span>(<span class="kw">int</span> pin) {
+  <span class="kw">return</span> <span class="fn">map</span>(<span class="fn">analogRead</span>(pin), <span class="num">0</span>, <span class="num">1023</span>, <span class="num">0</span>, <span class="num">180</span>);
+}
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  base.<span class="fn">attach</span>(<span class="num">3</span>); shoulder.<span class="fn">attach</span>(<span class="num">5</span>);
+  elbow.<span class="fn">attach</span>(<span class="num">6</span>); wrist.<span class="fn">attach</span>(<span class="num">9</span>);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  base.<span class="fn">write</span>(<span class="fn">mapPot</span>(A0));      <span class="cm">// Rotate base</span>
+  shoulder.<span class="fn">write</span>(<span class="fn">mapPot</span>(A1));  <span class="cm">// Shoulder joint</span>
+  elbow.<span class="fn">write</span>(<span class="fn">mapPot</span>(A2));     <span class="cm">// Elbow joint</span>
+  wrist.<span class="fn">write</span>(<span class="fn">mapPot</span>(A3));     <span class="cm">// Wrist joint</span>
+  <span class="fn">delay</span>(<span class="num">20</span>);
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Multi-servo control, degrees of freedom, industrial robot parallels</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 10 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 10</span>
+      <span class="project-title">Smart Plant Watering System</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-beg">⬤ Beginner</span>
+      <span class="meta-badge time">⏱ 1.5 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, soil moisture sensor, 5V relay module, mini water pump, tubing, water container</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">const int</span> MOISTURE_PIN = A0;
+<span class="kw">const int</span> RELAY_PIN    = <span class="num">8</span>;
+<span class="kw">const int</span> DRY_THRESHOLD = <span class="num">600</span>;  <span class="cm">// Adjust per sensor/soil</span>
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="fn">pinMode</span>(RELAY_PIN, OUTPUT);
+  <span class="fn">digitalWrite</span>(RELAY_PIN, HIGH);  <span class="cm">// Relay OFF (active LOW)</span>
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">int</span> moisture = <span class="fn">analogRead</span>(MOISTURE_PIN);
+  <span class="kw">if</span> (moisture &gt; DRY_THRESHOLD) {
+    <span class="fn">digitalWrite</span>(RELAY_PIN, LOW);   <span class="cm">// Pump ON</span>
+    <span class="fn">delay</span>(<span class="num">3000</span>);                      <span class="cm">// Water for 3 seconds</span>
+    <span class="fn">digitalWrite</span>(RELAY_PIN, HIGH);  <span class="cm">// Pump OFF</span>
+    <span class="fn">delay</span>(<span class="num">30000</span>);                     <span class="cm">// Wait 30s before next check</span>
+  }
+  <span class="fn">delay</span>(<span class="num">1000</span>);
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Analog sensors, relay control, real-world automation</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 11 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 11</span>
+      <span class="project-title">Sound-Reactive LED Visualizer</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-beg">⬤ Beginner</span>
+      <span class="meta-badge time">⏱ 45 min</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, KY-038 sound sensor, 10× LEDs, resistors</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="kw">const int</span> SOUND_PIN = A0;
+<span class="kw">const int</span> LED_PINS[] = {<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>,<span class="num">7</span>,<span class="num">8</span>,<span class="num">9</span>,<span class="num">10</span>,<span class="num">11</span>,<span class="num">12</span>};
+<span class="kw">const int</span> NUM_LEDS = <span class="num">10</span>;
+
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  <span class="kw">for</span> (<span class="kw">int</span> i=<span class="num">0</span>; i&lt;NUM_LEDS; i++) <span class="fn">pinMode</span>(LED_PINS[i], OUTPUT);
+}
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">int</span> level = <span class="fn">analogRead</span>(SOUND_PIN);
+  <span class="kw">int</span> lit   = <span class="fn">map</span>(level, <span class="num">0</span>, <span class="num">1023</span>, <span class="num">0</span>, NUM_LEDS);
+  <span class="kw">for</span> (<span class="kw">int</span> i=<span class="num">0</span>; i&lt;NUM_LEDS; i++)
+    <span class="fn">digitalWrite</span>(LED_PINS[i], i &lt; lit ? HIGH : LOW);
+  <span class="fn">delay</span>(<span class="num">20</span>);
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Sound sensing, map(), arrays, exciting real-time visual output</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 12 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 12</span>
+      <span class="project-title">RFID-Based Access Control System</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-int">⬤ Intermediate</span>
+      <span class="meta-badge time">⏱ 2 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, MFRC522 RFID reader, RFID cards/tags, Servo motor, Green + Red LEDs</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;SPI.h&gt;
+#include &lt;MFRC522.h&gt;
+#include &lt;Servo.h&gt;
+
+<span class="tp">MFRC522</span> rfid(<span class="num">10</span>, <span class="num">9</span>);  <span class="cm">// SS, RST</span>
+<span class="tp">Servo</span>   doorServo;
+<span class="tp">String</span>  authorizedUID = <span class="str">"A3 4F 12 B9"</span>;  <span class="cm">// Your card's UID</span>
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">if</span> (!rfid.PICC_IsNewCardPresent() || !rfid.PICC_ReadCardSerial()) <span class="kw">return</span>;
+
+  <span class="tp">String</span> uid = <span class="str">""</span>;
+  <span class="kw">for</span> (<span class="kw">byte</span> i=<span class="num">0</span>; i&lt;rfid.uid.size; i++) uid += <span class="tp">String</span>(rfid.uid.uidByte[i], HEX) + <span class="str">" "</span>;
+  uid.<span class="fn">trim</span>(); uid.<span class="fn">toUpperCase</span>();
+
+  <span class="kw">if</span> (uid == authorizedUID) {
+    Serial.<span class="fn">println</span>(<span class="str">"Access GRANTED!"</span>);
+    doorServo.<span class="fn">write</span>(<span class="num">90</span>); <span class="fn">delay</span>(<span class="num">3000</span>); doorServo.<span class="fn">write</span>(<span class="num">0</span>);
+  } <span class="kw">else</span> {
+    Serial.<span class="fn">println</span>(<span class="str">"Access DENIED!"</span>);
+  }
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> SPI protocol, security systems, UID-based authentication</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 13 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 13</span>
+      <span class="project-title">Weather Station with LCD Display</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-int">⬤ Intermediate</span>
+      <span class="meta-badge time">⏱ 1.5 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, DHT22 sensor, 16×2 LCD with I2C adapter (only 4 wires!)</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;LiquidCrystal_I2C.h&gt;
+#include &lt;DHT.h&gt;
+
+<span class="tp">LiquidCrystal_I2C</span> lcd(<span class="num">0x27</span>, <span class="num">16</span>, <span class="num">2</span>);  <span class="cm">// I2C address (0x27 or 0x3F)</span>
+<span class="tp">DHT</span> dht(<span class="num">4</span>, DHT22);
+
+<span class="kw">void</span> <span class="fn">setup</span>() { lcd.<span class="fn">init</span>(); lcd.<span class="fn">backlight</span>(); dht.<span class="fn">begin</span>(); }
+
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">float</span> temp = dht.<span class="fn">readTemperature</span>();
+  <span class="kw">float</span> hum  = dht.<span class="fn">readHumidity</span>();
+
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">0</span>);
+  lcd.<span class="fn">print</span>(<span class="str">"T:"</span>); lcd.<span class="fn">print</span>(temp,<span class="num">1</span>); lcd.<span class="fn">print</span>(<span class="str">"C "</span>);
+
+  lcd.<span class="fn">setCursor</span>(<span class="num">0</span>,<span class="num">1</span>);
+  lcd.<span class="fn">print</span>(<span class="str">"H:"</span>); lcd.<span class="fn">print</span>(hum,<span class="num">0</span>); lcd.<span class="fn">print</span>(<span class="str">"%  "</span>);
+
+  <span class="fn">delay</span>(<span class="num">2000</span>);
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> I2C protocol, LCD display, real sensor data visualization</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 14 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 14</span>
+      <span class="project-title">Maze-Solving Robot (Wall Follower Algorithm)</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-adv">⬤ Advanced</span>
+      <span class="meta-badge time">⏱ 4–6 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno, L298N, 3× HC-SR04 sensors (front, left, right), robot chassis</p>
+      <p class="body"><strong>Algorithm:</strong> Left-hand rule — always keep left wall to your side to navigate any simply-connected maze.</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm">// 3 ultrasonic sensors: front (F), left (L), right (R)</span>
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">long</span> fDist = <span class="fn">getDistance</span>(TRIG_F, ECHO_F);
+  <span class="kw">long</span> lDist = <span class="fn">getDistance</span>(TRIG_L, ECHO_L);
+  <span class="kw">long</span> rDist = <span class="fn">getDistance</span>(TRIG_R, ECHO_R);
+
+  <span class="kw">if</span>      (lDist &gt; <span class="num">25</span>) { <span class="fn">turnLeft</span>(); <span class="fn">delay</span>(<span class="num">300</span>); }  <span class="cm">// No left wall</span>
+  <span class="kw">else if</span> (fDist &gt; <span class="num">20</span>) { <span class="fn">forward</span>(); }               <span class="cm">// Path ahead clear</span>
+  <span class="kw">else if</span> (rDist &gt; <span class="num">20</span>) { <span class="fn">turnRight</span>(); <span class="fn">delay</span>(<span class="num">300</span>); } <span class="cm">// Turn right</span>
+  <span class="kw">else</span> { <span class="fn">turnRight</span>(); <span class="fn">delay</span>(<span class="num">600</span>); }                <span class="cm">// Dead end — 180°</span>
+}</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Algorithm design, multi-sensor fusion, systematic problem solving</p>
+    </div>
+  </div>
+
+  <!-- PROJECT 15 -->
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-num">PROJECT 15</span>
+      <span class="project-title">Voice-Controlled Arduino via Python</span>
+    </div>
+    <div class="project-meta">
+      <span class="meta-badge level-adv">⬤ Advanced</span>
+      <span class="meta-badge time">⏱ 3 hours</span>
+    </div>
+    <div class="project-body">
+      <p class="body"><strong>Components:</strong> Arduino Uno + USB, PC with Python, microphone</p>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Python — Voice Control Script</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm"># pip install SpeechRecognition pyserial</span>
+<span class="kw">import</span> speech_recognition <span class="kw">as</span> sr
+<span class="kw">import</span> serial, time
+
+arduino   = serial.<span class="fn">Serial</span>(<span class="str">'COM3'</span>, <span class="num">9600</span>)
+recognizer = sr.<span class="fn">Recognizer</span>()
+commands  = {<span class="str">'forward'</span>:<span class="str">'F'</span>, <span class="str">'backward'</span>:<span class="str">'B'</span>, <span class="str">'left'</span>:<span class="str">'L'</span>, <span class="str">'right'</span>:<span class="str">'R'</span>, <span class="str">'stop'</span>:<span class="str">'S'</span>}
+time.<span class="fn">sleep</span>(<span class="num">2</span>)
+<span class="fn">print</span>(<span class="str">"Voice Control Active — Say a command!"</span>)
+
+<span class="kw">while</span> <span class="kw">True</span>:
+    <span class="kw">with</span> sr.<span class="fn">Microphone</span>() <span class="kw">as</span> source:
+        <span class="fn">print</span>(<span class="str">"Listening..."</span>)
+        audio = recognizer.<span class="fn">listen</span>(source, timeout=<span class="num">3</span>)
+    <span class="kw">try</span>:
+        text = recognizer.<span class="fn">recognize_google</span>(audio).<span class="fn">lower</span>()
+        <span class="fn">print</span>(<span class="str">f"You said: {text}"</span>)
+        <span class="kw">for</span> cmd, code <span class="kw">in</span> commands.<span class="fn">items</span>():
+            <span class="kw">if</span> cmd <span class="kw">in</span> text:
+                arduino.write(code.<span class="fn">encode</span>())
+                <span class="kw">break</span>
+    <span class="kw">except</span>: <span class="fn">print</span>(<span class="str">"Could not understand"</span>)</pre>
+      </div>
+      <p class="body" style="color:var(--green)"><strong>✅ Learning Outcomes:</strong> Speech recognition, Python-Arduino integration, AI voice interfaces</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 8
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s8">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 08</span>
+    <span class="sec-icon">🎓</span>
+    <h1 class="sec-title">Teaching Methodology</h1>
+  </div>
+
+  <h2 class="sub">8.1 The 4-Stage Teaching Model</h2>
+  <div class="teach-grid">
+    <div class="teach-card">
+      <div class="teach-icon">📖</div>
+      <div class="teach-name">EXPLAIN</div>
+      <div class="teach-time">5 minutes</div>
+      <div class="teach-desc">Tell them WHAT and WHY. Start with a hook. Use analogies.</div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-icon">🎬</div>
+      <div class="teach-name">DEMO</div>
+      <div class="teach-time">10 minutes</div>
+      <div class="teach-desc">Show them HOW. Build live. Narrate every step.</div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-icon">🤝</div>
+      <div class="teach-name">GUIDE</div>
+      <div class="teach-time">15 minutes</div>
+      <div class="teach-desc">Do it TOGETHER. Walk the room. Ask, don't tell.</div>
+    </div>
+    <div class="teach-card">
+      <div class="teach-icon">🚀</div>
+      <div class="teach-name">RELEASE</div>
+      <div class="teach-time">20 minutes</div>
+      <div class="teach-desc">They do it INDEPENDENTLY. Observe. Don't direct.</div>
+    </div>
+  </div>
+
+  <h2 class="sub">8.2 Kids vs. Adults — Adapting Your Style</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Dimension</th><th>Kids (6–15 years)</th><th>Adults (16+)</th></tr></thead>
+      <tbody>
+        <tr><td>Attention span</td><td>10–15 minutes</td><td>20–30 minutes</td></tr>
+        <tr><td>Motivation</td><td>Fun, games, "cool factor"</td><td>Career relevance, practical use</td></tr>
+        <tr><td>Language</td><td>Simple analogies, stories, sounds</td><td>Technical terms OK (but explain)</td></tr>
+        <tr><td>Competition</td><td>Love friendly challenges</td><td>Prefer self-paced learning</td></tr>
+        <tr><td>Mistakes</td><td>Treat as fun, expected</td><td>May feel embarrassed — normalize gently</td></tr>
+        <tr><td>Hook strategy</td><td>"Let's build a robot that fights!"</td><td>"This is how Amazon warehouses work"</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">8.3 The Analogy Method — Making Complex Simple</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Technical Concept</th><th>Great Analogy</th></tr></thead>
+      <tbody>
+        <tr><td>Voltage</td><td>Water pressure in a pipe</td></tr>
+        <tr><td>Current</td><td>Water flow rate</td></tr>
+        <tr><td>Resistance</td><td>Narrow pipe section restricting flow</td></tr>
+        <tr><td>Capacitor</td><td>Small water tank that fills and empties</td></tr>
+        <tr><td>Microcontroller</td><td>A tiny brain that follows instructions very fast</td></tr>
+        <tr><td>PWM</td><td>A light switch flicking on/off so fast it appears dim</td></tr>
+        <tr><td>loop() function</td><td>A traffic policeman doing the same job all day</td></tr>
+        <tr><td>Variable</td><td>A labeled box where you store information</td></tr>
+        <tr><td>Function</td><td>A recipe — define once, use anytime</td></tr>
+        <tr><td>WiFi module</td><td>The robot's phone that connects to the internet</td></tr>
+        <tr><td>Servo motor</td><td>A robot joint that moves to any exact angle</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">8.4 The 3-Tier Classroom Strategy</h2>
+  <div class="qref-grid">
+    <div class="card teal">
+      <div class="card-title">Tier 1 — Fast Learners (20%)</div>
+      <ul class="styled">
+        <li>Give extension challenges</li>
+        <li>Make them peer mentors</li>
+        <li>Provide bonus code to explore</li>
+        <li>Challenge them to modify projects</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <div class="card-title">Tier 2 — Average Learners (60%)</div>
+      <ul class="styled">
+        <li>Your primary teaching audience</li>
+        <li>Pace your instruction here</li>
+        <li>Step-by-step worksheets</li>
+        <li>Check in every 10 minutes</li>
+      </ul>
+    </div>
+    <div class="card yellow">
+      <div class="card-title">Tier 3 — Struggling Learners (20%)</div>
+      <ul class="styled">
+        <li>Never single them out publicly</li>
+        <li>Visit their station first</li>
+        <li>Break instructions into smaller steps</li>
+        <li>Pair with a supportive peer</li>
+      </ul>
+    </div>
+    <div class="card orange">
+      <div class="card-title">5-Year-Old Test</div>
+      <p class="body" style="margin:0;font-style:italic">"Before every explanation, ask yourself: Could I explain this to a 5-year-old? If not, simplify further."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 9
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s9">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 09</span>
+    <span class="sec-icon">🧑‍🏫</span>
+    <h1 class="sec-title">Classroom Management Skills</h1>
+  </div>
+
+  <h2 class="sub">9.1 Day-1 Classroom Setup</h2>
+  <ul class="styled">
+    <li>Tables in clusters of 3–4 for collaboration (not rows)</li>
+    <li>Every station: components labeled and pre-sorted</li>
+    <li>"Done early?" wall: extension challenges posted</li>
+    <li>Safety rules poster prominently displayed</li>
+  </ul>
+
+  <h2 class="sub">9.2 Safety Rules — Establish on Day 1</h2>
+  <ol class="styled">
+    <li>No components connected while others are being changed</li>
+    <li>Always check polarity before powering on</li>
+    <li>Never connect battery without trainer approval (early stages)</li>
+    <li>Report damaged wires or components immediately</li>
+    <li>No running in the lab</li>
+  </ol>
+
+  <div class="card green">
+    <div class="card-title">🎯 The 3-Before-Me Rule</div>
+    <p class="body">Before asking the trainer, every student must:</p>
+    <ol class="styled">
+      <li>Re-read the instructions carefully</li>
+      <li>Check their own wiring and code</li>
+      <li>Ask a classmate for help</li>
+    </ol>
+    <p class="body" style="margin-bottom:0;color:var(--green)">This reduces constant hand-raising by 70%+ and builds independence.</p>
+  </div>
+
+  <h2 class="sub">9.3 Attention-Getting Signals</h2>
+  <ul class="styled">
+    <li>Clap pattern: you clap 3× → students echo → all stop</li>
+    <li>"Hands on heads" for instant freeze during announcements</li>
+    <li>Count down from 5 during activity transitions</li>
+  </ul>
+
+  <h2 class="sub">9.4 When a Student Is Stuck — Do This</h2>
+  <ul class="styled">
+    <li>Squat to their level (don't tower over them)</li>
+    <li>"Walk me through what you've done so far"</li>
+    <li>Socratic method: "What do you think this pin does?"</li>
+    <li>Don't touch their work — point and ask questions</li>
+    <li>If truly stuck: disconnect everything, add one wire at a time</li>
+  </ul>
+
+  <h2 class="sub">9.5 Difficult Situations</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Situation</th><th>Best Response</th></tr></thead>
+      <tbody>
+        <tr><td>"This is boring"</td><td>Ask what they find interesting and connect robotics to it</td></tr>
+        <tr><td>Code won't work</td><td>"Errors are part of programming — be a detective with me"</td></tr>
+        <tr><td>Student breaks component</td><td>Calmly: "That happens — let's learn why"</td></tr>
+        <tr><td>Defiant student</td><td>Private: "I notice frustration — how can I help you succeed?"</td></tr>
+        <tr><td>Half the class is lost</td><td>Stop lesson. "Let me try explaining this a different way."</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 10
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s10">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 10</span>
+    <span class="sec-icon">🗣️</span>
+    <h1 class="sec-title">Communication Skills</h1>
+  </div>
+
+  <h2 class="sub">10.1 The CLEAR Framework</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Letter</th><th>Step</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong style="color:var(--teal)">C</strong></td><td>Connect to prior knowledge</td><td>"You know how a light switch works..."</td></tr>
+        <tr><td><strong style="color:var(--teal)">L</strong></td><td>Lay out the concept</td><td>"A transistor works as a switch for electricity..."</td></tr>
+        <tr><td><strong style="color:var(--teal)">E</strong></td><td>Example in context</td><td>"When we press the button on pin 2..."</td></tr>
+        <tr><td><strong style="color:var(--teal)">A</strong></td><td>Ask to check understanding</td><td>"What happens when pin 13 goes HIGH?"</td></tr>
+        <tr><td><strong style="color:var(--teal)">R</strong></td><td>Repeat in different words</td><td>"In other words, think of it as..."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">10.2 Sample Teaching Scripts</h2>
+  <div class="card teal">
+    <div class="card-title">📜 Script 1: Introducing Arduino for the First Time</div>
+    <p class="body" style="font-style:italic;line-height:1.8">"Alright everyone, who here has a smartphone? [hands go up]<br>
+    Your phone has a tiny brain inside called a processor. It reads your touch and outputs to the screen.<br>
+    What we have here — [hold up Arduino] — is also a tiny brain, designed to control the <em>physical</em> world.<br>
+    In the next few minutes, you're going to PROGRAM a computer. Not just use one. Program it.<br>
+    That's something most adults can't say they've done. Ready? Let's go."</p>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">📜 Script 2: When a Circuit Doesn't Work</div>
+    <p class="body" style="font-style:italic;line-height:1.8">"OK, who's circuit isn't working? [hands go up] — Actually, that's completely normal.<br>
+    Here's the secret engineers know: the first version NEVER works. Never.<br>
+    What makes a good engineer isn't getting it right the first time — it's knowing HOW to find what's wrong.<br>
+    So let's be systematic. Step 1: Is the Arduino powered? Step 2: Is code uploaded? Step 3: One wire at a time.<br>
+    This is called debugging. It's a real skill. And you're all practicing it right now."</p>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">📜 Script 3: Introducing Sensors</div>
+    <p class="body" style="font-style:italic;line-height:1.8">"Imagine you're blindfolded in a room trying to walk without bumping into walls. What senses would you use? Touch. Maybe sound — listening for echoes.<br>
+    Our robot faces the same problem. It has no eyes. So we give it sensors — electronic senses.<br>
+    The ultrasonic sensor we're using works like a bat. It sends out a sound ping and measures the echo time.<br>
+    Bats have been doing this for millions of years. We built it in silicon. Now let's wire one up."</p>
+  </div>
+
+  <h2 class="sub">10.3 Power Phrases & Words to Avoid</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>✅ Use This</th><th>❌ Instead Of</th></tr></thead>
+      <tbody>
+        <tr><td>"Great question!"</td><td>Ignoring the question</td></tr>
+        <tr><td>"You're almost there — what could you change?"</td><td>"That's wrong"</td></tr>
+        <tr><td>"I made that same mistake when I learned this"</td><td>Showing frustration</td></tr>
+        <tr><td>"Look at what you built. That's real engineering."</td><td>Minimal acknowledgment</td></tr>
+        <tr><td>"Not quite — let's investigate together"</td><td>"It's simple" or "Obviously"</td></tr>
+        <tr><td>"Once you get it, it'll feel natural"</td><td>"This is easy"</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 11
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s11">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 11</span>
+    <span class="sec-icon">🧠</span>
+    <h1 class="sec-title">Curriculum Design (Advanced)</h1>
+  </div>
+
+  <h2 class="sub">11.1 Backward Design Approach</h2>
+  <ol class="styled">
+    <li><strong>Define End Goal:</strong> "Student can build a robot that avoids obstacles autonomously"</li>
+    <li><strong>Define Assessment:</strong> Working project + can explain it + write code from scratch</li>
+    <li><strong>Design Lessons:</strong> Work backward from goal to foundational skills</li>
+  </ol>
+
+  <h2 class="sub">11.2 Beginner Course — 8 Weeks</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Week</th><th>Topic</th><th>Project</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>What is Robotics? Electronics basics</td><td>Traffic light simulation</td></tr>
+        <tr><td>2</td><td>Arduino intro, Blink, Serial Monitor</td><td>LED patterns + SOS code</td></tr>
+        <tr><td>3</td><td>Digital I/O, buttons</td><td>Button-controlled LED</td></tr>
+        <tr><td>4</td><td>Analog input, PWM</td><td>LED dimmer, buzzer tones</td></tr>
+        <tr><td>5</td><td>Ultrasonic sensor</td><td>Distance meter with alerts</td></tr>
+        <tr><td>6</td><td>Motor control (DC motors)</td><td>Motor forward/backward</td></tr>
+        <tr><td>7</td><td>Sensors + motors combined</td><td>Obstacle avoider</td></tr>
+        <tr><td>8</td><td>Final project + showcase</td><td>Student choice project</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">11.3 Intermediate Course — 8 Weeks</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Week</th><th>Topic</th><th>Project</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Servo motors</td><td>Robotic arm (4-DOF)</td></tr>
+        <tr><td>2</td><td>Line following sensors</td><td>Autonomous line follower</td></tr>
+        <tr><td>3</td><td>Bluetooth (HC-05)</td><td>Smartphone-controlled robot</td></tr>
+        <tr><td>4</td><td>LCD display + I2C</td><td>Weather station</td></tr>
+        <tr><td>5</td><td>RFID module</td><td>Access control system</td></tr>
+        <tr><td>6</td><td>IoT (ESP8266)</td><td>Smart home sensor dashboard</td></tr>
+        <tr><td>7</td><td>Python + OpenCV basics</td><td>Camera object detection</td></tr>
+        <tr><td>8</td><td>Final project</td><td>Team competition build</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">11.4 Lesson Plan Template</h2>
+  <div class="card purple">
+    <div class="card-title">📋 Lesson Plan Structure</div>
+    <div class="code-block" style="margin:0">
+      <div class="code-header"><span class="code-lang">Template</span></div>
+<pre style="color:var(--text2)">Course: _____________ | Week: __ | Duration: __ min
+Topic: _______________________________________
+
+LEARNING OBJECTIVES (max 3):
+1. _______________________________________
+2. _______________________________________
+
+TIME BREAKDOWN:
+[5 min]  Warm-up / hook activity
+[10 min] Theory explanation (with analogies)
+[10 min] Trainer demonstration
+[5 min]  Q&A to check understanding
+[25 min] Guided hands-on activity
+[5 min]  Wrap-up + preview next class
+
+DIFFERENTIATION:
+Fast learners: __________ | Struggling: __________
+
+AFTER CLASS NOTES:
+What worked: ___________
+What to improve: ________</pre>
+    </div>
+  </div>
+
+  <h2 class="sub">11.5 Assessment Rubric</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Criteria</th><th>4 – Excellent</th><th>3 – Good</th><th>2 – Developing</th><th>1 – Beginning</th></tr></thead>
+      <tbody>
+        <tr><td>Hardware</td><td>Correctly wired, clean</td><td>Working, minor issues</td><td>Mostly correct, needed help</td><td>Significant errors</td></tr>
+        <tr><td>Code</td><td>Works, commented</td><td>Works, few comments</td><td>Partially working</td><td>Major errors</td></tr>
+        <tr><td>Understanding</td><td>Can explain + modify</td><td>Can explain</td><td>Basic understanding</td><td>Cannot explain</td></tr>
+        <tr><td>Creativity</td><td>Added own features</td><td>Met requirements</td><td>Partially met</td><td>Did not complete</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 12
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s12">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 12</span>
+    <span class="sec-icon">🏆</span>
+    <h1 class="sec-title">Competitions & Events</h1>
+  </div>
+
+  <h2 class="sub">12.1 Types of Robotics Competitions</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Competition</th><th>Age Group</th><th>Focus</th></tr></thead>
+      <tbody>
+        <tr><td>WRO (World Robot Olympiad)</td><td>8–25</td><td>Mission-based, standardized kits</td></tr>
+        <tr><td>FIRST LEGO League (FLL)</td><td>9–16</td><td>LEGO robots + research project</td></tr>
+        <tr><td>FIRST Robotics Competition</td><td>14–18</td><td>Full-scale engineering challenge</td></tr>
+        <tr><td>VEX Robotics</td><td>11–18</td><td>Engineering game challenge</td></tr>
+        <tr><td>Robocon</td><td>College</td><td>Complex collaborative tasks</td></tr>
+        <tr><td>India Robotics Olympiad</td><td>All ages</td><td>Multiple categories</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">12.2 Competition Preparation Timeline</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Timeframe</th><th>Activity</th></tr></thead>
+      <tbody>
+        <tr><td>12 weeks before</td><td>Form teams (3–5), assign roles, read rulebook together</td></tr>
+        <tr><td>8 weeks before</td><td>Design concept, begin building chassis, start basic code</td></tr>
+        <tr><td>4 weeks before</td><td>Full robot in practice arena, optimize code, timed runs</td></tr>
+        <tr><td>1 week before</td><td>Stress-test (20 restarts), pack spares, prepare presentation</td></tr>
+        <tr><td>Day of competition</td><td>Early arrival, arena check, calibration, mindset coaching</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card orange">
+    <div class="card-title">🎯 Trainer's Role at Competitions</div>
+    <ul class="styled">
+      <li>You are the COACH, not the builder — guide, don't touch the robot</li>
+      <li>Help students stay calm under pressure with positive reframing</li>
+      <li>Celebrate participation, not just winning</li>
+      <li>Debrief after every round: "What did we learn? What would we change?"</li>
+      <li><em>"The goal isn't trophies — it's learning to engineer under pressure."</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 13
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s13">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 13</span>
+    <span class="sec-icon">🔧</span>
+    <h1 class="sec-title">Troubleshooting Skills</h1>
+  </div>
+
+  <h2 class="sub">13.1 The Systematic Debugging Approach</h2>
+  <ol class="styled">
+    <li>Is Arduino powered? → Check the power LED</li>
+    <li>Is code uploaded? → Check IDE upload button, look for errors</li>
+    <li>Is Serial Monitor showing anything? → Check Serial.begin() and baud rate</li>
+    <li>Are sensor values reasonable? → Check sensor wiring and power</li>
+    <li>Is output responding? → Check motor/LED/servo wiring and driver</li>
+    <li>Logic error? → Trace your if/else conditions step by step</li>
+  </ol>
+
+  <h2 class="sub">13.2 Common Hardware Problems & Fixes</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Likely Cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Arduino not recognized by PC</td><td>Driver issue</td><td>Install CH340 or FTDI drivers</td></tr>
+        <tr><td>LED not lighting</td><td>Reversed polarity</td><td>Flip LED (long leg = positive)</td></tr>
+        <tr><td>Motor not turning</td><td>No 12V power or wiring error</td><td>Check L298N power + IN1/IN2</td></tr>
+        <tr><td>Servo jittering</td><td>Insufficient power</td><td>Use separate 5V supply for servo</td></tr>
+        <tr><td>Sensor always reads 0</td><td>VCC not connected</td><td>Check power pin on sensor</td></tr>
+        <tr><td>Ultrasonic reads garbage</td><td>Wrong trigger pulse length</td><td>Use exactly 10μs pulse</td></tr>
+        <tr><td>Bluetooth not pairing</td><td>Wrong baud rate</td><td>Set 9600 on both sides</td></tr>
+        <tr><td>ESP won't connect WiFi</td><td>Wrong credentials (case-sensitive)</td><td>Double-check SSID exactly</td></tr>
+        <tr><td>I2C device not found</td><td>Wrong I2C address</td><td>Run I2C Scanner code to find address</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">13.3 Common Code Errors</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Error Message</th><th>Meaning</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>expected ';' before '}'</td><td>Missing semicolon</td><td>Add ; at end of flagged line</td></tr>
+        <tr><td>was not declared in this scope</td><td>Variable used before declared</td><td>Declare at top of function</td></tr>
+        <tr><td>redefinition of 'int x'</td><td>Variable declared twice</td><td>Remove duplicate declaration</td></tr>
+        <tr><td>sketch too big</td><td>Code exceeds flash memory</td><td>Use Arduino Mega or optimize</td></tr>
+        <tr><td>low memory</td><td>Variables exceed SRAM</td><td>Reduce arrays, use PROGMEM</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">🐛 The "Simplify & Test" Method</div>
+    <ol class="styled">
+      <li>Remove everything except power connection</li>
+      <li>Add ONE component, test it works</li>
+      <li>Add the next component, test again</li>
+      <li>The bug appears when something breaks — that's your cause!</li>
+    </ol>
+    <p class="body" style="margin-bottom:0;color:var(--green)">Teach this as "Bug Hunt" game — students race to find the deliberately-broken circuit. They love it.</p>
+  </div>
+
+  <h2 class="sub">13.4 I2C Address Scanner (Copy & Use)</h2>
+  <div class="code-block">
+    <div class="code-header"><span class="code-lang">Arduino C++ — I2C Scanner</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre>#include &lt;Wire.h&gt;
+<span class="kw">void</span> <span class="fn">setup</span>() {
+  Wire.<span class="fn">begin</span>();
+  Serial.<span class="fn">begin</span>(<span class="num">9600</span>);
+  Serial.<span class="fn">println</span>(<span class="str">"I2C Scanner — Scanning..."</span>);
+}
+<span class="kw">void</span> <span class="fn">loop</span>() {
+  <span class="kw">for</span> (<span class="kw">byte</span> addr = <span class="num">1</span>; addr &lt; <span class="num">127</span>; addr++) {
+    Wire.<span class="fn">beginTransmission</span>(addr);
+    <span class="kw">if</span> (Wire.<span class="fn">endTransmission</span>() == <span class="num">0</span>) {
+      Serial.<span class="fn">print</span>(<span class="str">"Device found at 0x"</span>);
+      Serial.<span class="fn">println</span>(addr, HEX);
+    }
+  }
+  <span class="fn">delay</span>(<span class="num">5000</span>);
+}</pre>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 14
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s14">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 14</span>
+    <span class="sec-icon">📊</span>
+    <h1 class="sec-title">Real Classroom Scenarios (10 Complete)</h1>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Student's circuit won't work — everyone else's does. Student is frustrated and shutting down.</div>
+    <div class="scenario-response">Squat to their level. Lower your voice. "Hey, let's figure this out together — no rush. Walk me through what you've connected." [Spot the issue — reversed LED] "Interesting! See this longer leg? That's the positive leg. Try flipping it." [LED works] "There it is! You just debugged your first circuit. That skill is worth more than the LED."<br><br><strong>Key: Never grab and fix. Guide them to find it themselves.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Fast learner finishes in 5 minutes and is distracting other students.</div>
+    <div class="scenario-response">Walk over privately. "I love that you finished so fast — I need your help. See this extension challenge I wrote? Also, could you mentor Aditya who's stuck on step 3? Teaching is the best way to really learn."<br><br><strong>Key: Channel energy productively. Give them responsibility.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Student says your explanation is wrong — and they may be right.</div>
+    <div class="scenario-response">"I love that you researched this. Let's test both ideas right now and see which matches what we observe." [If student is right] "You're absolutely correct — and thank you for pushing back. The only wrong question is one not asked."<br><br><strong>Key: Never fake authority. Intellectual honesty earns lifelong student respect.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">A student connects power backwards and burns out a sensor.</div>
+    <div class="scenario-response">[Calmly] "It's OK — this happens. There's even a name for it: magic smoke." [Light humor, then learning] "This is exactly why we check polarity before connecting. Now we know why. Grab another sensor from the spare parts box — let's try again correctly."<br><br><strong>Key: No anger, no embarrassment. Make the mistake a teachable moment.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Mid-lesson realization: most students haven't understood the concept.</div>
+    <div class="scenario-response">STOP the lesson immediately. "Let me try explaining this a different way." Switch from code to physical demo with actual components. After new explanation: "Does that make more sense? Thumbs up if yes."<br><br><strong>Key: Pride in your lesson plan is the enemy of good teaching. Always adapt.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Two students in a pair both want to control the keyboard/robot simultaneously.</div>
+    <div class="scenario-response">"Engineer and Co-Engineer. You're the engineer for the next 15 minutes — make all decisions. You're the co-engineer — build and connect. Swap at the halfway point." Assign clear, rotating roles.<br><br><strong>Key: Structure eliminates conflict. Always define roles in pair work.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Parent emails saying their child "knows nothing" after 4 weeks.</div>
+    <div class="scenario-response">Schedule a brief meeting. Bring project photos. Ask the student to explain their traffic light project to the parent live. Let the student's own voice demonstrate learning. Then discuss upcoming objectives.<br><br><strong>Key: Let student work speak for itself. Parents trust what they see.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Power cuts out mid-class (common in India).</div>
+    <div class="scenario-response">"Perfect timing! Design challenge — on paper only. Draw how you would wire a system to automatically turn on a fan when temperature exceeds 30°C. No computers — just your brain." Always have 3 offline backup activities ready.<br><br><strong>Key: Preparation means never losing a teaching moment.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Advanced student asks something you genuinely don't know.</div>
+    <div class="scenario-response">"That is a phenomenal question — you just hit the limits of Arduino. Short answer: not enough processing power for real-time vision — that's why we use Raspberry Pi. Let me show you a demo, and I want YOU to research 'YOLO object detection' and present it to the class next week."<br><br><strong>Key: "I don't know — let's find out together" is a sign of intellectual honesty, not weakness.</strong></div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-problem">Student says: "I'm not smart enough for this. I want to quit."</div>
+    <div class="scenario-response">[Private, quiet] "Can I tell you something? Every robotics engineer has a story about sitting exactly where you are — frustrated, thinking they didn't belong. The ones who stuck with it are the ones with the great careers. You're not failing. You're learning. Those are the same thing." Then give them a slightly easier task that guarantees a public success win.<br><br><strong>Key: One confidence-restoring win can change everything. Find it.</strong></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 15
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s15">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 15</span>
+    <span class="sec-icon">💼</span>
+    <h1 class="sec-title">Career & Growth</h1>
+  </div>
+
+  <h2 class="sub">15.1 Career Progression Map</h2>
+  <div class="career-steps">
+    <div class="career-step">
+      <div class="career-dot">YR<br>1–2</div>
+      <div class="career-info">
+        <div class="career-role">Junior Robotics Trainer</div>
+        <div class="career-detail">Deliver beginner courses, assist senior trainers, learn classroom management</div>
+        <div class="career-salary">₹15,000–₹25,000/month</div>
+      </div>
+    </div>
+    <div class="career-step">
+      <div class="career-dot">YR<br>2–4</div>
+      <div class="career-info">
+        <div class="career-role">Robotics Trainer / Curriculum Associate</div>
+        <div class="career-detail">Design beginner-to-intermediate courses, lead workshops, mentor junior trainers</div>
+        <div class="career-salary">₹25,000–₹45,000/month</div>
+      </div>
+    </div>
+    <div class="career-step">
+      <div class="career-dot">YR<br>4–7</div>
+      <div class="career-info">
+        <div class="career-role">Senior Trainer / Curriculum Manager</div>
+        <div class="career-detail">Lead full programs, competition coaching, train new trainers</div>
+        <div class="career-salary">₹45,000–₹70,000/month</div>
+      </div>
+    </div>
+    <div class="career-step">
+      <div class="career-dot">YR<br>7+</div>
+      <div class="career-info">
+        <div class="career-role">Program Director / STEM Consultant</div>
+        <div class="career-detail">Design national curriculum, school/corporate partnerships, business development</div>
+        <div class="career-salary">₹70,000–₹1,50,000+/month</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="sub">15.2 Freelancing Opportunities</h2>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Opportunity</th><th>Platform/Channel</th><th>Earning Potential</th></tr></thead>
+      <tbody>
+        <tr><td>Online Course Creation</td><td>Udemy, Teachable</td><td>₹500–₹50,000/month passive</td></tr>
+        <tr><td>Live Online Classes</td><td>Vedantu, Whitehat Jr</td><td>₹200–₹800/hour</td></tr>
+        <tr><td>School Workshops</td><td>Direct partnerships</td><td>₹15,000–₹40,000/workshop</td></tr>
+        <tr><td>Summer STEM Camps</td><td>Camp programs</td><td>₹30,000–₹1,00,000/camp</td></tr>
+        <tr><td>Corporate IoT Training</td><td>Direct to companies</td><td>₹50,000–₹2,00,000/program</td></tr>
+        <tr><td>YouTube Robotics Channel</td><td>Ad revenue + sponsorships</td><td>Variable, long-term</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="sub">15.3 Building Your Portfolio</h2>
+  <div class="checklist">
+    <div class="chk-item"><div class="chk-box">1</div>Profile: Background, qualifications, teaching philosophy (1 page)</div>
+    <div class="chk-item"><div class="chk-box">2</div>Projects: 10+ robotics projects with photos, code, and explanations</div>
+    <div class="chk-item"><div class="chk-box">3</div>Curriculum samples: Sample lesson plan and full course outline</div>
+    <div class="chk-item"><div class="chk-box">4</div>Student work: Before/after learning examples (with permission)</div>
+    <div class="chk-item"><div class="chk-box">5</div>Testimonials: Student or parent feedback quotes</div>
+    <div class="chk-item"><div class="chk-box">6</div>GitHub: All Arduino/Python code uploaded and organized</div>
+    <div class="chk-item"><div class="chk-box">7</div>Certificates: Arduino, Raspberry Pi, Google Educator, Coursera/edX</div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  SECTION 16
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="s16">
+  <div class="sec-header">
+    <span class="sec-num">SECTION 16</span>
+    <span class="sec-icon">📅</span>
+    <h1 class="sec-title">60-Day Learning Plan</h1>
+  </div>
+
+  <div class="card teal">
+    <div class="card-title">📦 What You Need</div>
+    <ul class="styled">
+      <li><strong>Hardware:</strong> Arduino Uno starter kit (₹800–₹1,500), sensors, motors, chassis</li>
+      <li><strong>Software:</strong> Arduino IDE + Python + Thonny (all free) on laptop</li>
+      <li><strong>Materials:</strong> Notebook for daily notes and circuit diagrams</li>
+      <li><strong>Time:</strong> 1–2 hours of daily focused practice</li>
+    </ul>
+  </div>
+
+  <div class="week-block">
+    <div class="week-header">⚡ WEEK 1–2: Electronics & Arduino Fundamentals (Days 1–14)</div>
+    <div class="tbl-wrap" style="border:none;border-radius:0;margin:0">
+      <table>
+        <thead><tr><th>Day</th><th>Focus</th><th>Activity</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Setup</td><td>Install Arduino IDE, read electronics basics (Section 2), buy kit</td></tr>
+          <tr><td>2</td><td>Circuits</td><td>Breadboard layout, wire LED + resistor + Arduino</td></tr>
+          <tr><td>3</td><td>Blink</td><td>Write Blink code, modify delays, make SOS Morse code</td></tr>
+          <tr><td>4</td><td>Traffic light</td><td>3 LED traffic light — understand pinMode/digitalWrite/delay</td></tr>
+          <tr><td>5</td><td>Input</td><td>Button + LED — digitalRead() and conditional logic</td></tr>
+          <tr><td>6</td><td>Analog</td><td>Potentiometer — analogRead(), Serial Monitor output</td></tr>
+          <tr><td>7</td><td>Review</td><td>Teach Section 2 concepts to a friend or family member</td></tr>
+          <tr><td>8</td><td>PWM</td><td>LED fade with analogWrite(), buzzer tones with tone()</td></tr>
+          <tr><td>9</td><td>Ultrasonic</td><td>HC-SR04 distance measurement, print to Serial Monitor</td></tr>
+          <tr><td>10</td><td>Proximity alert</td><td>Ultrasonic + LED indicator — parking sensor</td></tr>
+          <tr><td>11</td><td>DHT11</td><td>Temperature + humidity sensor, display readings</td></tr>
+          <tr><td>12</td><td>IR sensor</td><td>Obstacle detection, LED response</td></tr>
+          <tr><td>13</td><td>LDR</td><td>Light sensor — automatic nightlight project</td></tr>
+          <tr><td>14</td><td>Rebuild</td><td>Rebuild 3 projects from memory (no instructions!)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-header">🤖 WEEK 3–4: Motors & Robot Building (Days 15–28)</div>
+    <div class="tbl-wrap" style="border:none;border-radius:0;margin:0">
+      <table>
+        <thead><tr><th>Day</th><th>Focus</th><th>Activity</th></tr></thead>
+        <tbody>
+          <tr><td>15</td><td>DC Motor</td><td>Direct motor control — understand why driver is needed</td></tr>
+          <tr><td>16</td><td>L298N</td><td>Wire and control 1 motor, then 2 motors</td></tr>
+          <tr><td>17</td><td>Chassis</td><td>Build basic robot chassis, test forward/backward</td></tr>
+          <tr><td>18</td><td>Direction</td><td>Add left/right turns, write function-based motor code</td></tr>
+          <tr><td>19</td><td>Servo</td><td>Servo sweep 0–180°, potentiometer-controlled servo</td></tr>
+          <tr><td>20</td><td>Scanning head</td><td>Servo + ultrasonic — rotating sensor head</td></tr>
+          <tr><td>21</td><td>Rest</td><td>Document all motor control with wiring diagrams</td></tr>
+          <tr><td>22</td><td>Project 3</td><td>Build complete Line Follower Robot (full project)</td></tr>
+          <tr><td>23</td><td>Tune LF</td><td>Test + tune line follower — adjust sensor thresholds</td></tr>
+          <tr><td>24</td><td>Project 4</td><td>Add ultrasonic to robot — obstacle avoider build</td></tr>
+          <tr><td>25</td><td>Tune OA</td><td>Test + tune obstacle avoider — optimize distances</td></tr>
+          <tr><td>26</td><td>Project 5</td><td>Smart Dustbin — servo + ultrasonic integration</td></tr>
+          <tr><td>27</td><td>Project 13</td><td>Weather Station — DHT22 + I2C LCD display</td></tr>
+          <tr><td>28</td><td>Record</td><td>Record 2-min video of working robot for portfolio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-header">🌐 WEEK 5–6: Python, IoT & Advanced Projects (Days 29–42)</div>
+    <div class="tbl-wrap" style="border:none;border-radius:0;margin:0">
+      <table>
+        <thead><tr><th>Day</th><th>Focus</th><th>Activity</th></tr></thead>
+        <tbody>
+          <tr><td>29</td><td>Python basics</td><td>Install Python, variables, data types, print statements</td></tr>
+          <tr><td>30</td><td>Loops/if</td><td>Loops and conditionals — sensor simulation script</td></tr>
+          <tr><td>31</td><td>Functions</td><td>Write calculate_distance() and robotics utility functions</td></tr>
+          <tr><td>32</td><td>Serial</td><td>Python serial to Arduino — send F/B/L/R commands</td></tr>
+          <tr><td>33</td><td>OpenCV</td><td>Install OpenCV, live webcam capture, display video</td></tr>
+          <tr><td>34</td><td>Color detect</td><td>Detect a colored ball using HSV color range</td></tr>
+          <tr><td>35</td><td>Review</td><td>Practice explaining each Python concept in 60 seconds</td></tr>
+          <tr><td>36</td><td>NodeMCU</td><td>Install ESP8266 board, intro to NodeMCU setup</td></tr>
+          <tr><td>37</td><td>WiFi</td><td>Connect ESP8266 to WiFi, print IP address</td></tr>
+          <tr><td>38</td><td>ThingSpeak</td><td>Send DHT11 data to ThingSpeak cloud dashboard</td></tr>
+          <tr><td>39</td><td>Blynk</td><td>Set up Blynk app, control LED from smartphone</td></tr>
+          <tr><td>40</td><td>Project 8</td><td>Complete Smart Home Monitor IoT project</td></tr>
+          <tr><td>41</td><td>Project 6</td><td>Bluetooth robot — HC-05 + smartphone control</td></tr>
+          <tr><td>42</td><td>Portfolio</td><td>Create ThingSpeak dashboard screenshot for portfolio</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-header">🎓 WEEK 7–8: Teaching Skills & Curriculum Design (Days 43–56)</div>
+    <div class="tbl-wrap" style="border:none;border-radius:0;margin:0">
+      <table>
+        <thead><tr><th>Day</th><th>Focus</th><th>Activity</th></tr></thead>
+        <tbody>
+          <tr><td>43</td><td>Methodology</td><td>Read Section 8 fully, write your own teaching philosophy (1 page)</td></tr>
+          <tr><td>44</td><td>Lesson plan</td><td>Design a complete 60-minute beginner lesson</td></tr>
+          <tr><td>45</td><td>Practice teach</td><td>Teach your lesson to a friend — record it on phone</td></tr>
+          <tr><td>46</td><td>Self-review</td><td>Watch your recording, note 3 specific improvements</td></tr>
+          <tr><td>47</td><td>Analogies</td><td>Practice explaining Ohm's Law with 3 different analogies</td></tr>
+          <tr><td>48</td><td>Audience adapt</td><td>Script for 10-year-old vs 25-year-old (different styles)</td></tr>
+          <tr><td>49</td><td>Scenarios</td><td>Role-play 3 classroom scenarios from Section 14</td></tr>
+          <tr><td>50</td><td>Course design</td><td>Design a full 8-week beginner course outline</td></tr>
+          <tr><td>51</td><td>Assessment</td><td>Create grading rubric for Line Follower project</td></tr>
+          <tr><td>52</td><td>Competitions</td><td>Study WRO/FLL formats, create a mock challenge problem</td></tr>
+          <tr><td>53</td><td>Debug guide</td><td>Write troubleshooting guide for top 10 personal errors</td></tr>
+          <tr><td>54</td><td>LinkedIn</td><td>Update LinkedIn profile with robotics trainer focus</td></tr>
+          <tr><td>55</td><td>Portfolio</td><td>Build portfolio page — 5 projects with photos + code</td></tr>
+          <tr><td>56</td><td>Scripts</td><td>Practice all teaching scripts from Section 10 aloud</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="week-block">
+    <div class="week-header">🏁 WEEK 9 — Final: Integration & Job Readiness (Days 57–60)</div>
+    <div class="tbl-wrap" style="border:none;border-radius:0;margin:0">
+      <table>
+        <thead><tr><th>Day</th><th>Activity</th></tr></thead>
+        <tbody>
+          <tr><td>Day 57</td><td>Build ONE capstone project from scratch — no instructions. Document everything yourself.</td></tr>
+          <tr><td>Day 58</td><td>Write a complete 2-hour lesson plan for teaching that project to absolute beginners.</td></tr>
+          <tr><td>Day 59</td><td>Deliver the lesson to a test audience (even 1 person). Collect written feedback.</td></tr>
+          <tr><td>Day 60</td><td>Final self-assessment against all 6 job-readiness checkpoints below.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card green">
+    <div class="card-title">✅ Day 60 — Job-Readiness Checklist</div>
+    <div class="checklist">
+      <div class="chk-item"><div class="chk-box">✓</div>Can you explain all electronics basics clearly with analogies?</div>
+      <div class="chk-item"><div class="chk-box">✓</div>Can you write Arduino code for motors + sensors from scratch?</div>
+      <div class="chk-item"><div class="chk-box">✓</div>Can you build the 5 core projects independently without instructions?</div>
+      <div class="chk-item"><div class="chk-box">✓</div>Can you explain Python basics and run a basic OpenCV script?</div>
+      <div class="chk-item"><div class="chk-box">✓</div>Can you design a lesson plan and deliver it confidently?</div>
+      <div class="chk-item"><div class="chk-box">✓</div>Is your portfolio updated with at least 5 documented projects?</div>
+    </div>
+    <p class="body" style="margin-top:10px;margin-bottom:0;color:var(--green);font-size:15px;font-weight:600">If YES to all 6 → You are job-ready as a Robotics Trainer! 🎉</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  QUICK REFERENCE
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<section class="sec" id="quickref">
+  <div class="sec-header">
+    <span class="sec-num">QUICK REF</span>
+    <span class="sec-icon">⚡</span>
+    <h1 class="sec-title">Quick Reference Cards</h1>
+  </div>
+
+  <div class="qref-grid">
+    <div>
+      <h3 class="sub3">Arduino Essential Commands</h3>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Arduino C++</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm">// SETUP</span>
+<span class="fn">pinMode</span>(pin, INPUT/OUTPUT);
+Serial.<span class="fn">begin</span>(<span class="num">9600</span>);
+
+<span class="cm">// DIGITAL I/O</span>
+<span class="fn">digitalWrite</span>(pin, HIGH/LOW);
+<span class="kw">int</span> val = <span class="fn">digitalRead</span>(pin);
+
+<span class="cm">// ANALOG</span>
+<span class="kw">int</span> val = <span class="fn">analogRead</span>(A0);      <span class="cm">// 0-1023</span>
+<span class="fn">analogWrite</span>(pin, <span class="num">0</span>-<span class="num">255</span>);        <span class="cm">// PWM</span>
+
+<span class="cm">// TIMING</span>
+<span class="fn">delay</span>(ms);
+<span class="fn">delayMicroseconds</span>(us);
+<span class="kw">unsigned long</span> t = <span class="fn">millis</span>();
+
+<span class="cm">// SERIAL</span>
+Serial.<span class="fn">print</span>(<span class="str">"text"</span>);
+Serial.<span class="fn">println</span>(value);
+<span class="kw">char</span> c = Serial.<span class="fn">read</span>();
+
+<span class="cm">// SERVO</span>
+#include &lt;Servo.h&gt;
+<span class="tp">Servo</span> s; s.<span class="fn">attach</span>(pin); s.<span class="fn">write</span>(<span class="num">90</span>);
+
+<span class="cm">// MATH</span>
+<span class="fn">map</span>(val, <span class="num">0</span>, <span class="num">1023</span>, <span class="num">0</span>, <span class="num">180</span>);
+<span class="fn">constrain</span>(val, <span class="num">0</span>, <span class="num">255</span>);</pre>
+      </div>
+    </div>
+    <div>
+      <h3 class="sub3">Python for Robotics Essentials</h3>
+      <div class="code-block">
+        <div class="code-header"><span class="code-lang">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+<pre><span class="cm"># Data types</span>
+x = <span class="num">10</span>; y = <span class="num">3.14</span>; s = <span class="str">'text'</span>
+lst = [<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>]
+
+<span class="cm"># Control flow</span>
+<span class="kw">if</span> x &gt; <span class="num">5</span>: <span class="fn">print</span>(<span class="str">'big'</span>)
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">10</span>): <span class="fn">print</span>(i)
+<span class="kw">while</span> <span class="kw">True</span>: <span class="kw">break</span>
+
+<span class="cm"># Functions</span>
+<span class="kw">def</span> <span class="fn">greet</span>(name):
+    <span class="kw">return</span> <span class="str">f'Hello {name}'</span>
+
+<span class="cm"># Arduino Serial</span>
+<span class="kw">import</span> serial
+a = serial.<span class="fn">Serial</span>(<span class="str">'COM3'</span>, <span class="num">9600</span>)
+a.write(<span class="kw">b</span><span class="str">'F'</span>)
+line = a.<span class="fn">readline</span>().<span class="fn">decode</span>()
+
+<span class="cm"># OpenCV</span>
+<span class="kw">import</span> cv2
+cap = cv2.<span class="fn">VideoCapture</span>(<span class="num">0</span>)
+ret, frame = cap.<span class="fn">read</span>()
+gray = cv2.<span class="fn">cvtColor</span>(frame,
+       cv2.COLOR_BGR2GRAY)</pre>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub3">Component Wiring Cheat Sheet</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>Key Pins</th><th>Common Error</th></tr></thead>
+      <tbody>
+        <tr><td>HC-SR04</td><td>VCC→5V, GND, TRIG→D9, ECHO→D10</td><td>Trigger pulse not 10μs</td></tr>
+        <tr><td>DHT11/22</td><td>VCC→5V, GND, DATA→D4</td><td>No pull-up on data pin</td></tr>
+        <tr><td>L298N</td><td>12V→battery, GND, ENA→PWM pin</td><td>Missing 12V supply</td></tr>
+        <tr><td>Servo SG90</td><td>Red→5V, Brown→GND, Orange→D9</td><td>Insufficient power source</td></tr>
+        <tr><td>HC-05 BT</td><td>VCC→5V, GND, TX→D0, RX→D1</td><td>RX needs 5V→3.3V divider</td></tr>
+        <tr><td>ESP8266</td><td>VCC→3.3V(!), GND, TX, RX</td><td>Using 5V destroys it!</td></tr>
+        <tr><td>I2C LCD</td><td>VCC→5V, GND, SDA→A4, SCL→A5</td><td>Wrong I2C address</td></tr>
+        <tr><td>MFRC522</td><td>VCC→3.3V, GND, SDA→D10, SCK, MOSI, MISO</td><td>Using 5V destroys it!</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+  FOOTER
+══════════════════════════════════════════════════════════════ -->
+<hr class="divider">
+<div style="text-align:center;padding:30px 0 20px;">
+  <div style="font-family:'Orbitron',sans-serif;font-size:20px;color:var(--teal);margin-bottom:10px">🤖</div>
+  <p style="font-size:14px;color:var(--text2);font-style:italic;line-height:1.7;max-width:600px;margin:0 auto 12px">
+    "The best robotics trainers are not the ones who know the most — they're the ones who inspire the next generation to learn more than they ever did."
+  </p>
+  <p style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text3)">
+    Complete Robotics Trainer Study Notes · Edition 2024–2025 · Sections: 16 · Projects: 15 · Career-Ready: Day 60
+  </p>
+</div>
+
+  </div><!-- end #content -->
+</div><!-- end #main -->
+
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<script>
+// ── Progress Bar ─────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('progress-bar').style.width = scrolled + '%';
+});
+
+// ── Active Nav Highlight ─────────────────────────────────────────
+const sections = document.querySelectorAll('.sec, #quickref');
+const navLinks  = document.querySelectorAll('.sb-section');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { threshold: 0.15, rootMargin: '-80px 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// ── Sidebar Toggle ───────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const sidebar = document.getElementById('sidebar');
+  const btn = document.getElementById('menu-btn');
+  if (!sidebar.contains(e.target) && !btn.contains(e.target)) {
+    sidebar.classList.remove('open');
+  }
+});
+
+// ── Search Filter ────────────────────────────────────────────────
+function filterNav(query) {
+  const links = document.querySelectorAll('.sb-section');
+  const q = query.toLowerCase();
+  links.forEach(link => {
+    link.style.display = link.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+// ── Copy Code ────────────────────────────────────────────────────
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copied!';
+    btn.style.borderColor = 'var(--green)';
+    btn.style.color = 'var(--green)';
+    setTimeout(() => { btn.textContent = 'copy'; btn.style.borderColor = ''; btn.style.color = ''; }, 2000);
+  });
+}
+
+// ── Smooth link close sidebar on mobile ─────────────────────────
+navLinks.forEach(a => {
+  a.addEventListener('click', () => {
+    if (window.innerWidth <= 900) {
+      document.getElementById('sidebar').classList.remove('open');
+    }
+  });
+});
+</script>
+</body>
+</html>

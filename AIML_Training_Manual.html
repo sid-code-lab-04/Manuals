@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI/ML Internship Training Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<style>
+:root {
+  --sidebar-bg: #060d1f;
+  --sidebar-width: 290px;
+  --accent: #00d4ff;
+  --accent2: #7c3aed;
+  --accent3: #10b981;
+  --accent-warm: #f59e0b;
+  --text-primary: #e2e8f0;
+  --text-muted: #8892a4;
+  --content-bg: #f8fafc;
+  --content-text: #1e293b;
+  --card-bg: #fff;
+  --border: #e2e8f0;
+  --code-bg: #0d1117;
+  --tag-blue: #dbeafe;
+  --tag-blue-text: #1d4ed8;
+  --tag-green: #dcfce7;
+  --tag-green-text: #15803d;
+  --tag-orange: #ffedd5;
+  --tag-orange-text: #c2410c;
+  --tag-purple: #f3e8ff;
+  --tag-purple-text: #7e22ce;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--content-bg);
+  color:var(--content-text);
+  display:flex;
+  min-height:100vh;
+  font-size:15px;
+  line-height:1.7;
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar{
+  position:fixed;
+  top:0;left:0;
+  width:var(--sidebar-width);
+  height:100vh;
+  background:var(--sidebar-bg);
+  overflow-y:auto;
+  z-index:100;
+  display:flex;
+  flex-direction:column;
+  border-right:1px solid rgba(255,255,255,0.05);
+  scrollbar-width:thin;
+  scrollbar-color:rgba(0,212,255,0.2) transparent;
+}
+#sidebar::-webkit-scrollbar{width:4px}
+#sidebar::-webkit-scrollbar-track{background:transparent}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(0,212,255,0.2);border-radius:2px}
+
+.sidebar-header{
+  padding:24px 20px 20px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  background:linear-gradient(135deg,rgba(0,212,255,0.08),rgba(124,58,237,0.08));
+  flex-shrink:0;
+}
+.sidebar-logo{
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;
+}
+.logo-icon{
+  width:36px;height:36px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,212,255,0.25);
+}
+.logo-text{
+  font-family:'Sora',sans-serif;
+  font-size:14px;font-weight:700;
+  color:#fff;line-height:1.2;
+}
+.logo-text span{
+  display:block;font-size:10px;font-weight:400;
+  color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;
+}
+.sidebar-tagline{
+  font-size:11px;color:var(--text-muted);
+  line-height:1.5;
+}
+
+.search-box{
+  padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.search-box input{
+  width:100%;background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;padding:8px 12px;
+  color:#fff;font-size:12px;font-family:'DM Sans',sans-serif;
+  outline:none;transition:all 0.2s;
+}
+.search-box input::placeholder{color:rgba(255,255,255,0.3)}
+.search-box input:focus{
+  border-color:rgba(0,212,255,0.4);
+  background:rgba(0,212,255,0.05);
+}
+
+.nav-section{padding:12px 0}
+.nav-section-title{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.25);font-weight:600;
+  padding:6px 20px;margin-bottom:4px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 16px 8px 20px;
+  color:var(--text-muted);
+  text-decoration:none;cursor:pointer;
+  border-left:2px solid transparent;
+  transition:all 0.18s;font-size:12.5px;
+  border-radius:0 6px 6px 0;margin:1px 8px 1px 0;
+}
+.nav-item:hover{
+  background:rgba(255,255,255,0.04);
+  color:#fff;border-left-color:rgba(0,212,255,0.4);
+}
+.nav-item.active{
+  background:rgba(0,212,255,0.08);
+  color:var(--accent);border-left-color:var(--accent);
+  font-weight:500;
+}
+.nav-item .nav-num{
+  font-size:10px;font-weight:700;
+  width:20px;height:20px;
+  background:rgba(255,255,255,0.06);
+  border-radius:5px;display:flex;
+  align-items:center;justify-content:center;
+  flex-shrink:0;color:rgba(255,255,255,0.4);
+  font-family:'JetBrains Mono',monospace;
+}
+.nav-item.active .nav-num{
+  background:rgba(0,212,255,0.15);color:var(--accent);
+}
+.nav-item .nav-icon{font-size:13px;flex-shrink:0}
+.nav-label{line-height:1.3}
+
+.sidebar-footer{
+  padding:16px 20px;margin-top:auto;
+  border-top:1px solid rgba(255,255,255,0.06);
+  flex-shrink:0;
+}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.skill-tag{
+  font-size:10px;font-weight:600;letter-spacing:0.5px;
+  padding:3px 8px;border-radius:20px;
+  background:rgba(0,212,255,0.1);color:var(--accent);
+  border:1px solid rgba(0,212,255,0.2);
+  font-family:'JetBrains Mono',monospace;
+}
+.footer-note{font-size:10px;color:rgba(255,255,255,0.2);line-height:1.5}
+
+/* ===== MAIN CONTENT ===== */
+#main{
+  margin-left:var(--sidebar-width);
+  flex:1;min-width:0;
+}
+
+/* Top bar */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(248,250,252,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:10px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.topbar-breadcrumb{
+  font-size:12px;color:var(--text-muted);
+  display:flex;align-items:center;gap:6px;
+}
+.topbar-breadcrumb span.current{color:var(--content-text);font-weight:500}
+.topbar-stats{display:flex;gap:16px}
+.stat-pill{
+  font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:20px;
+  display:flex;align-items:center;gap:5px;
+}
+.stat-pill.blue{background:var(--tag-blue);color:var(--tag-blue-text)}
+.stat-pill.green{background:var(--tag-green);color:var(--tag-green-text)}
+.stat-pill.purple{background:var(--tag-purple);color:var(--tag-purple-text)}
+
+/* Hero section */
+.hero{
+  background:linear-gradient(135deg,#060d1f 0%,#0f1f3d 50%,#0d1a35 100%);
+  padding:72px 48px 56px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 20%,rgba(0,212,255,0.12),transparent),
+    radial-gradient(ellipse 40% 40% at 10% 80%,rgba(124,58,237,0.1),transparent);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
+  color:var(--accent);font-size:11px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:6px 14px;border-radius:20px;margin-bottom:20px;
+  font-family:'JetBrains Mono',monospace;
+}
+.hero-badge::before{content:'●';animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero h1{
+  font-family:'Sora',sans-serif;
+  font-size:48px;font-weight:800;color:#fff;
+  line-height:1.1;margin-bottom:16px;
+  max-width:700px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(90deg,var(--accent),#7c3aed);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:16px;color:rgba(255,255,255,0.55);
+  max-width:580px;line-height:1.7;margin-bottom:32px;
+}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .num{
+  font-family:'Sora',sans-serif;font-size:28px;font-weight:800;
+  background:linear-gradient(135deg,var(--accent),#7c3aed);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  display:block;
+}
+.hero-stat .lbl{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.5px}
+
+/* Content */
+.content{padding:0 48px 80px}
+
+/* Section */
+.section{
+  padding-top:64px;margin-bottom:16px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:8px;
+}
+.section-header{
+  display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;
+}
+.section-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;color:var(--accent);
+  background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);
+  padding:4px 8px;border-radius:6px;flex-shrink:0;margin-top:4px;
+}
+.section h2{
+  font-family:'Sora',sans-serif;
+  font-size:28px;font-weight:700;color:var(--content-text);
+  line-height:1.2;
+}
+.section h3{
+  font-family:'Sora',sans-serif;
+  font-size:19px;font-weight:600;color:var(--content-text);
+  margin:32px 0 14px;display:flex;align-items:center;gap:8px;
+}
+.section h3::before{
+  content:'';width:3px;height:20px;
+  background:linear-gradient(var(--accent),var(--accent2));
+  border-radius:2px;flex-shrink:0;
+}
+.section h4{
+  font-size:15px;font-weight:600;color:var(--content-text);
+  margin:20px 0 10px;
+}
+.section p{
+  color:#374151;line-height:1.8;margin-bottom:14px;
+  font-size:14.5px;
+}
+.section ul,.section ol{
+  padding-left:20px;margin-bottom:14px;
+}
+.section li{
+  color:#374151;line-height:1.8;margin-bottom:6px;font-size:14.5px;
+}
+.section li::marker{color:var(--accent)}
+
+/* Code blocks */
+.code-block{
+  background:var(--code-bg);
+  border-radius:12px;margin:18px 0;
+  border:1px solid rgba(255,255,255,0.06);
+  overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.12);
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;background:rgba(255,255,255,0.04);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.code-header .dots{display:flex;gap:6px}
+.code-header .dots span{
+  width:10px;height:10px;border-radius:50%;
+}
+.dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
+.code-lang{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;font-weight:600;color:rgba(255,255,255,0.3);
+  letter-spacing:1px;text-transform:uppercase;
+}
+.copy-btn{
+  font-size:10px;color:rgba(255,255,255,0.3);cursor:pointer;
+  background:none;border:none;font-family:'DM Sans',sans-serif;
+  padding:3px 8px;border-radius:4px;transition:all 0.2s;
+}
+.copy-btn:hover{background:rgba(255,255,255,0.1);color:#fff}
+.code-block pre{margin:0!important;border-radius:0!important}
+.code-block pre code{
+  font-family:'JetBrains Mono',monospace!important;
+  font-size:12.5px!important;line-height:1.7!important;
+  padding:20px!important;
+}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:18px 0;border-radius:10px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+thead{background:linear-gradient(135deg,#1e293b,#0f172a)}
+thead th{
+  color:#fff;font-size:12px;font-weight:600;
+  padding:12px 16px;text-align:left;letter-spacing:0.3px;
+  font-family:'Sora',sans-serif;
+}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border:none}
+tbody tr:hover{background:#f1f5f9}
+tbody td{padding:10px 16px;font-size:13.5px;color:#374151;vertical-align:top}
+tbody td:first-child{font-weight:500;color:var(--content-text)}
+tbody tr:nth-child(even){background:#f8fafc}
+tbody tr:nth-child(even):hover{background:#f1f5f9}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+.card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:12px;padding:20px;
+  transition:all 0.2s;position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+.card:hover{box-shadow:0 8px 24px rgba(0,0,0,0.08);transform:translateY(-2px)}
+.card-icon{font-size:22px;margin-bottom:10px}
+.card h4{font-size:14px;font-weight:700;color:var(--content-text);margin-bottom:6px}
+.card p{font-size:13px;color:#6b7280;line-height:1.6;margin:0}
+
+/* Info boxes */
+.info-box{
+  border-radius:10px;padding:16px 20px;margin:18px 0;
+  border-left:4px solid;display:flex;gap:14px;align-items:flex-start;
+}
+.info-box .box-icon{font-size:18px;flex-shrink:0;margin-top:1px}
+.info-box .box-content{flex:1}
+.info-box .box-title{font-weight:700;font-size:13px;margin-bottom:4px;font-family:'Sora',sans-serif}
+.info-box p{font-size:13.5px;line-height:1.6;margin:0;color:inherit}
+.info-box.tip{background:#ecfdf5;border-color:#10b981;color:#065f46}
+.info-box.warn{background:#fffbeb;border-color:#f59e0b;color:#78350f}
+.info-box.note{background:#eff6ff;border-color:#3b82f6;color:#1e3a8a}
+.info-box.danger{background:#fef2f2;border-color:#ef4444;color:#991b1b}
+
+/* Tags */
+.tag{
+  display:inline-block;font-size:11px;font-weight:600;
+  padding:2px 8px;border-radius:4px;margin:2px;
+  font-family:'JetBrains Mono',monospace;
+}
+.tag.blue{background:var(--tag-blue);color:var(--tag-blue-text)}
+.tag.green{background:var(--tag-green);color:var(--tag-green-text)}
+.tag.orange{background:var(--tag-orange);color:var(--tag-orange-text)}
+.tag.purple{background:var(--tag-purple);color:var(--tag-purple-text)}
+
+/* Formula box */
+.formula-box{
+  background:linear-gradient(135deg,#0d1117,#1a1f2e);
+  border:1px solid rgba(0,212,255,0.15);
+  border-radius:10px;padding:20px 24px;margin:18px 0;
+  font-family:'JetBrains Mono',monospace;color:#e2e8f0;
+  font-size:13px;line-height:2;
+}
+.formula-box .f-label{
+  font-size:9px;letter-spacing:2px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px;font-family:'Sora',sans-serif;
+}
+
+/* Step list */
+.step-list{margin:16px 0;padding:0;list-style:none}
+.step-item{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.step-item:last-child{border:none}
+.step-num{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:12px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Sora',sans-serif;margin-top:1px;
+}
+.step-content h5{font-size:14px;font-weight:600;margin-bottom:4px}
+.step-content p{font-size:13.5px;color:#6b7280;margin:0;line-height:1.6}
+
+/* Project card */
+.project-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:14px;margin:24px 0;overflow:hidden;
+}
+.project-header{
+  padding:20px 24px;
+  background:linear-gradient(135deg,#0d1117,#1a1f2e);
+  display:flex;align-items:center;gap:14px;
+}
+.project-num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  font-weight:700;color:var(--accent);
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);
+  padding:4px 10px;border-radius:6px;
+}
+.project-title{
+  font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:#fff;
+}
+.project-subtitle{font-size:12px;color:rgba(255,255,255,0.45)}
+.project-body{padding:24px}
+
+/* Case study */
+.case-card{
+  background:var(--card-bg);border:1px solid var(--border);
+  border-radius:12px;padding:22px;margin:16px 0;
+  border-left:4px solid var(--accent);
+}
+.case-num{
+  font-size:10px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:8px;
+  font-family:'JetBrains Mono',monospace;
+}
+.case-title{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;margin-bottom:10px}
+.case-row{display:flex;gap:8px;margin-bottom:8px;align-items:baseline}
+.case-label{
+  font-size:11px;font-weight:700;color:var(--accent2);
+  min-width:80px;font-family:'Sora',sans-serif;text-transform:uppercase;
+  letter-spacing:0.5px;
+}
+.case-val{font-size:13.5px;color:#374151;line-height:1.6}
+
+/* Interview Q&A */
+.qa-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:10px;margin:14px 0;overflow:hidden;
+}
+.qa-question{
+  background:#f8fafc;padding:14px 18px;
+  font-weight:600;font-size:14px;color:var(--content-text);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:10px;
+}
+.qa-question::before{
+  content:'Q';font-family:'JetBrains Mono',monospace;font-size:11px;
+  font-weight:700;color:var(--accent);background:rgba(0,212,255,0.1);
+  border:1px solid rgba(0,212,255,0.2);padding:2px 7px;border-radius:4px;
+  flex-shrink:0;margin-top:1px;
+}
+.qa-answer{
+  padding:14px 18px;font-size:13.5px;
+  color:#374151;line-height:1.7;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.qa-answer::before{
+  content:'A';font-family:'JetBrains Mono',monospace;font-size:11px;
+  font-weight:700;color:var(--accent3);background:rgba(16,185,129,0.08);
+  border:1px solid rgba(16,185,129,0.2);padding:2px 7px;border-radius:4px;
+  flex-shrink:0;margin-top:1px;
+}
+
+/* Timeline/roadmap */
+.timeline{position:relative;padding-left:32px;margin:20px 0}
+.timeline::before{
+  content:'';position:absolute;left:10px;top:0;bottom:0;
+  width:2px;background:linear-gradient(var(--accent),var(--accent2));
+  border-radius:1px;
+}
+.tl-item{position:relative;margin-bottom:20px}
+.tl-dot{
+  position:absolute;left:-27px;top:4px;
+  width:14px;height:14px;border-radius:50%;
+  background:var(--accent);border:3px solid var(--content-bg);
+  box-shadow:0 0 0 2px var(--accent);
+}
+.tl-item h5{font-size:14px;font-weight:600;margin-bottom:4px}
+.tl-item p{font-size:13px;color:#6b7280;line-height:1.6;margin:0}
+
+/* Cheat sheet */
+.cheat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+@media(max-width:768px){.cheat-grid{grid-template-columns:1fr}}
+.cheat-card{
+  background:var(--code-bg);border-radius:10px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.cheat-title{
+  padding:10px 16px;
+  background:rgba(0,212,255,0.08);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  font-family:'Sora',sans-serif;font-size:12px;font-weight:700;
+  color:var(--accent);letter-spacing:0.5px;
+}
+.cheat-body pre{
+  margin:0!important;border-radius:0!important;background:transparent!important;
+}
+.cheat-body pre code{
+  font-size:11.5px!important;padding:14px 16px!important;line-height:1.6!important;
+}
+
+/* Day plan table */
+.plan-grid{display:grid;grid-template-columns:80px 1fr 1fr;gap:0;margin:16px 0;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.plan-header{background:linear-gradient(135deg,#1e293b,#0f172a);color:#fff;padding:10px 14px;font-size:12px;font-weight:700;font-family:'Sora',sans-serif}
+.plan-cell{padding:10px 14px;border-top:1px solid var(--border);font-size:13px;color:#374151}
+.plan-cell.day{font-weight:700;color:var(--accent);font-family:'JetBrains Mono',monospace;background:#f8fafc}
+
+/* Algo comparison */
+.algo-card{
+  background:#fff;border:1px solid var(--border);border-radius:12px;
+  padding:20px;margin:14px 0;
+}
+.algo-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.algo-icon{font-size:24px}
+.algo-name{font-family:'Sora',sans-serif;font-size:16px;font-weight:700}
+.algo-type{font-size:11px;font-weight:600;padding:3px 8px;border-radius:4px}
+.algo-type.class{background:var(--tag-blue);color:var(--tag-blue-text)}
+.algo-type.reg{background:var(--tag-orange);color:var(--tag-orange-text)}
+.algo-type.cluster{background:var(--tag-purple);color:var(--tag-purple-text)}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pros,.cons{font-size:13px;line-height:1.7}
+.pros-title{color:var(--accent3);font-weight:700;font-size:12px;margin-bottom:4px;font-family:'Sora',sans-serif}
+.cons-title{color:#ef4444;font-weight:700;font-size:12px;margin-bottom:4px;font-family:'Sora',sans-serif}
+.pros li::marker{color:var(--accent3)}
+.cons li::marker{color:#ef4444}
+
+/* Section divider */
+hr.divider{
+  border:none;border-top:1px solid var(--border);margin:40px 0;
+}
+
+/* Scrollspy highlight */
+.section[data-active]{
+  transition:background 0.3s;
+}
+
+/* Back to top */
+.back-top{
+  position:fixed;bottom:30px;right:30px;z-index:200;
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;font-size:18px;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(0,212,255,0.3);
+  transition:all 0.2s;text-decoration:none;
+}
+.back-top:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,212,255,0.4)}
+
+/* Responsive */
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);transition:transform 0.3s}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .hero{padding:40px 24px}
+  .hero h1{font-size:32px}
+  .content{padding:0 24px 60px}
+  .topbar{padding:10px 24px}
+  .cheat-grid{grid-template-columns:1fr}
+  .pros-cons{grid-template-columns:1fr}
+}
+
+/* Print */
+@media print{
+  #sidebar{display:none}
+  #main{margin-left:0}
+  .topbar{position:static}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🤖</div>
+      <div class="logo-text">
+        AI/ML Manual
+        <span>Internship Playbook</span>
+      </div>
+    </div>
+    <div class="sidebar-tagline">Zero → Job-Ready AI/ML Intern</div>
+  </div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍  Search topics..." oninput="filterNav(this.value)"/>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Getting Started</div>
+    <a class="nav-item active" href="#s1" onclick="setActive(this)">
+      <span class="nav-num">01</span><span class="nav-icon">🎯</span><span class="nav-label">Role Understanding</span>
+    </a>
+    <a class="nav-item" href="#s2" onclick="setActive(this)">
+      <span class="nav-num">02</span><span class="nav-icon">🐍</span><span class="nav-label">Python Foundations</span>
+    </a>
+    <a class="nav-item" href="#s3" onclick="setActive(this)">
+      <span class="nav-num">03</span><span class="nav-icon">📐</span><span class="nav-label">Math for ML</span>
+    </a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Core Libraries</div>
+    <a class="nav-item" href="#s4" onclick="setActive(this)">
+      <span class="nav-num">04</span><span class="nav-icon">🔢</span><span class="nav-label">NumPy</span>
+    </a>
+    <a class="nav-item" href="#s5" onclick="setActive(this)">
+      <span class="nav-num">05</span><span class="nav-icon">🐼</span><span class="nav-label">Pandas</span>
+    </a>
+    <a class="nav-item" href="#s6" onclick="setActive(this)">
+      <span class="nav-num">06</span><span class="nav-icon">📊</span><span class="nav-label">Matplotlib &amp; Seaborn</span>
+    </a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Machine Learning</div>
+    <a class="nav-item" href="#s7" onclick="setActive(this)">
+      <span class="nav-num">07</span><span class="nav-icon">⚙️</span><span class="nav-label">ML Fundamentals</span>
+    </a>
+    <a class="nav-item" href="#s8" onclick="setActive(this)">
+      <span class="nav-num">08</span><span class="nav-icon">🌲</span><span class="nav-label">Core ML Algorithms</span>
+    </a>
+    <a class="nav-item" href="#s9" onclick="setActive(this)">
+      <span class="nav-num">09</span><span class="nav-icon">📏</span><span class="nav-label">Model Evaluation</span>
+    </a>
+    <a class="nav-item" href="#s10" onclick="setActive(this)">
+      <span class="nav-num">10</span><span class="nav-icon">🧠</span><span class="nav-label">Deep Learning</span>
+    </a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Deployment</div>
+    <a class="nav-item" href="#s11" onclick="setActive(this)">
+      <span class="nav-num">11</span><span class="nav-icon">🌐</span><span class="nav-label">Django for AI Apps</span>
+    </a>
+    <a class="nav-item" href="#s12" onclick="setActive(this)">
+      <span class="nav-num">12</span><span class="nav-icon">🔄</span><span class="nav-label">End-to-End Pipeline</span>
+    </a>
+    <a class="nav-item" href="#s13" onclick="setActive(this)">
+      <span class="nav-num">13</span><span class="nav-icon">🛠️</span><span class="nav-label">Tools &amp; Environment</span>
+    </a>
+    <a class="nav-item" href="#s14" onclick="setActive(this)">
+      <span class="nav-num">14</span><span class="nav-icon">🐛</span><span class="nav-label">Debugging</span>
+    </a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-section-title">Projects &amp; Career</div>
+    <a class="nav-item" href="#s15" onclick="setActive(this)">
+      <span class="nav-num">15</span><span class="nav-icon">🚀</span><span class="nav-label">Real-World Projects</span>
+    </a>
+    <a class="nav-item" href="#s16" onclick="setActive(this)">
+      <span class="nav-num">16</span><span class="nav-icon">🏢</span><span class="nav-label">Case Studies</span>
+    </a>
+    <a class="nav-item" href="#s17" onclick="setActive(this)">
+      <span class="nav-num">17</span><span class="nav-icon">💬</span><span class="nav-label">Interview Prep</span>
+    </a>
+    <a class="nav-item" href="#s18" onclick="setActive(this)">
+      <span class="nav-num">18</span><span class="nav-icon">📁</span><span class="nav-label">Portfolio Building</span>
+    </a>
+    <a class="nav-item" href="#s19" onclick="setActive(this)">
+      <span class="nav-num">19</span><span class="nav-icon">📅</span><span class="nav-label">60-Day Plan</span>
+    </a>
+    <a class="nav-item" href="#s20" onclick="setActive(this)">
+      <span class="nav-num">20</span><span class="nav-icon">📋</span><span class="nav-label">Cheat Sheets</span>
+    </a>
+    <a class="nav-item" href="#s21" onclick="setActive(this)">
+      <span class="nav-num">21</span><span class="nav-icon">⭐</span><span class="nav-label">Expert Edge</span>
+    </a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="skill-tags">
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">NumPy</span>
+      <span class="skill-tag">Pandas</span>
+      <span class="skill-tag">sklearn</span>
+      <span class="skill-tag">Keras</span>
+      <span class="skill-tag">Django</span>
+    </div>
+    <div class="footer-note">AI/ML Internship — Ahmedabad<br/>Complete Training Playbook v1.0</div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="topbar-breadcrumb">
+      <span>AI/ML Manual</span> › <span class="current" id="currentSection">Role Understanding</span>
+    </div>
+    <div class="topbar-stats">
+      <span class="stat-pill blue">21 Sections</span>
+      <span class="stat-pill green">5 Projects</span>
+      <span class="stat-pill purple">10 Case Studies</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-badge">🟢 Complete Internship Playbook</div>
+    <h1>AI/ML Internship<br/><em>Training Manual</em></h1>
+    <p class="hero-sub">The complete bootcamp — from Python basics to deploying real ML models with Django. Built for students joining an AI/ML internship in Ahmedabad.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">21</span><span class="lbl">Sections</span></div>
+      <div class="hero-stat"><span class="num">5</span><span class="lbl">Projects</span></div>
+      <div class="hero-stat"><span class="num">10</span><span class="lbl">Case Studies</span></div>
+      <div class="hero-stat"><span class="num">60</span><span class="lbl">Day Plan</span></div>
+      <div class="hero-stat"><span class="num">7</span><span class="lbl">Libraries</span></div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- SECTION 1 -->
+    <div class="section" id="s1">
+      <div class="section-header">
+        <span class="section-num">SECTION 01</span>
+        <h2>🎯 Role Understanding — The Big Picture</h2>
+      </div>
+
+      <h3>What Does an AI/ML Intern Actually Do Daily?</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🌅</div>
+          <h4>Morning</h4>
+          <p>Pull latest code from GitHub, review assigned tasks (data cleaning, model improvement), read documentation on assigned topics.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <h4>Afternoon</h4>
+          <p>Write Python code: clean data, train models, evaluate results. Experiment with algorithms. Attend team standups.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📖</div>
+          <h4>Evening</h4>
+          <p>Document your findings. Push code to GitHub. Read & learn new concepts for tomorrow's tasks.</p>
+        </div>
+      </div>
+      <div class="info-box note">
+        <span class="box-icon">💡</span>
+        <div class="box-content">
+          <div class="box-title">Intern Mindset</div>
+          <p>You are NOT expected to know everything from Day 1. You ARE expected to be curious, consistent, and coachable.</p>
+        </div>
+      </div>
+
+      <h3>AI vs ML vs Deep Learning</h3>
+      <p>Think of it as Russian nesting dolls — each concept lives inside the previous one.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Term</th><th>What It Means</th><th>Real-World Example</th></tr></thead>
+          <tbody>
+            <tr><td>Artificial Intelligence</td><td>Making machines "smart" — broad concept including rule-based systems</td><td>Chess program following rules</td></tr>
+            <tr><td>Machine Learning</td><td>AI systems that LEARN from data instead of hard-coded rules</td><td>Spam filter that learns from emails</td></tr>
+            <tr><td>Deep Learning</td><td>ML using multi-layered neural networks, excels at images/audio/text</td><td>Face recognition, ChatGPT</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Real-World ML Project Workflow</h3>
+      <ol class="step-list">
+        <li class="step-item"><div class="step-num">1</div><div class="step-content"><h5>Define the Problem</h5><p>What exactly are we predicting? Classification or Regression? What does success look like?</p></div></li>
+        <li class="step-item"><div class="step-num">2</div><div class="step-content"><h5>Collect Data</h5><p>From databases, APIs, web scraping, sensors, public datasets (Kaggle, UCI ML Repository)</p></div></li>
+        <li class="step-item"><div class="step-num">3</div><div class="step-content"><h5>EDA — Explore & Clean</h5><p>Understand distributions, correlations, missing values, outliers BEFORE modeling</p></div></li>
+        <li class="step-item"><div class="step-num">4</div><div class="step-content"><h5>Feature Engineering</h5><p>Transform raw data into meaningful inputs. This is where experience matters most.</p></div></li>
+        <li class="step-item"><div class="step-num">5</div><div class="step-content"><h5>Train & Evaluate</h5><p>Start simple (linear model), then try complex. Use cross-validation, not single split.</p></div></li>
+        <li class="step-item"><div class="step-num">6</div><div class="step-content"><h5>Tune & Deploy</h5><p>Hyperparameter tuning, then serve via API/web app for real users.</p></div></li>
+        <li class="step-item"><div class="step-num">7</div><div class="step-content"><h5>Monitor</h5><p>Models degrade as data changes. Monitor and retrain periodically.</p></div></li>
+      </ol>
+
+      <h3>Industry Use Cases</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Domain</th><th>Problem</th><th>ML Solution</th></tr></thead>
+          <tbody>
+            <tr><td>🛒 E-commerce</td><td>"What should I buy next?"</td><td>Recommendation System</td></tr>
+            <tr><td>🏦 Banking</td><td>"Is this transaction fraudulent?"</td><td>Fraud Detection (Classification)</td></tr>
+            <tr><td>🏥 Healthcare</td><td>"Does this X-ray show cancer?"</td><td>Image Classification (Deep Learning)</td></tr>
+            <tr><td>💼 HR</td><td>"Will this employee resign?"</td><td>Churn Prediction</td></tr>
+            <tr><td>🏠 Real Estate</td><td>"What's this house worth?"</td><td>Price Prediction (Regression)</td></tr>
+            <tr><td>📧 Email</td><td>"Is this message spam?"</td><td>NLP Classification</td></tr>
+            <tr><td>🏭 Manufacturing</td><td>"Will this machine fail?"</td><td>Predictive Maintenance</td></tr>
+            <tr><td>🛍️ Marketing</td><td>"Which customers are similar?"</td><td>Customer Segmentation (Clustering)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section" id="s2">
+      <div class="section-header">
+        <span class="section-num">SECTION 02</span>
+        <h2>🐍 Python Foundations — From Scratch to Advanced</h2>
+      </div>
+
+      <h3>Variables & Data Types</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python"># Variables — containers for storing data
+name      = "Rahul"        # str (text)
+age       = 22             # int (whole number)
+gpa       = 8.5            # float (decimal)
+is_intern = True           # bool (True/False)
+nothing   = None           # NoneType
+
+# Type checking & conversion
+print(type(name))          # &lt;class 'str'&gt;
+age_str  = str(age)        # 22  → "22"
+gpa_int  = int(gpa)        # 8.5 → 8  (truncates!)
+num_str  = float("3.14")   # "3.14" → 3.14
+
+# f-strings (best way to format)
+print(f"Student {name} scored {gpa:.1f} GPA")</code></pre>
+      </div>
+
+      <h3>Lists — The Workhorse</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">fruits = ["apple", "banana", "cherry"]
+fruits.append("mango")            # Add to end
+fruits.insert(1, "orange")        # Insert at index
+fruits.remove("banana")           # Remove by value
+
+# Slicing
+print(fruits[0])     # apple
+print(fruits[-1])    # last element
+print(fruits[1:3])   # ['orange', 'cherry']
+
+# List comprehension — VERY important in ML
+squares     = [x**2 for x in range(1, 6)]
+even_sqrs   = [x**2 for x in range(1,11) if x%2==0]
+adult_ages  = [a for a in [23,17,15,31] if a >= 18]</code></pre>
+      </div>
+
+      <h3>Dictionaries & Sets</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python"># Dictionary — key-value storage
+student = {"name": "Amit", "age": 21, "gpa": 8.2}
+print(student["name"])                    # Amit
+print(student.get("salary", 0))           # 0 (default)
+
+for key, value in student.items():
+    print(f"{key}: {value}")
+
+# Dict comprehension
+word_lengths = {w: len(w) for w in ["python","ml","ai"]}
+# {'python': 6, 'ml': 2, 'ai': 2}
+
+# Sets — unordered, no duplicates
+labels = ["cat","dog","cat","bird","dog"]
+unique = set(labels)   # {'cat','dog','bird'}
+print(len(unique))     # 3</code></pre>
+      </div>
+
+      <h3>Functions</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">def power(base, exponent=2):
+    """Default parameter — exponent defaults to 2."""
+    return base ** exponent
+
+print(power(3))       # 9  (uses default)
+print(power(3, 3))    # 27
+
+# *args — variable positional arguments
+def sum_all(*numbers):
+    return sum(numbers)
+
+print(sum_all(1, 2, 3, 4, 5))   # 15
+
+# Lambda — anonymous one-liner
+square = lambda x: x ** 2
+evens  = list(filter(lambda x: x%2==0, [1,2,3,4,5,6]))</code></pre>
+      </div>
+
+      <h3>Object-Oriented Programming (OOP)</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">class MLModel:
+    framework = "scikit-learn"        # Class variable (shared)
+
+    def __init__(self, name, algorithm):
+        self.name       = name        # Instance variable
+        self.algorithm  = algorithm
+        self.is_trained = False
+
+    def train(self, X, y):
+        self.is_trained = True
+        print(f"Model '{self.name}' trained!")
+
+    def predict(self, X):
+        if not self.is_trained:
+            raise ValueError("Train the model first!")
+
+    def __str__(self):
+        status = "Trained" if self.is_trained else "Untrained"
+        return f"{self.name} ({self.algorithm}) — {status}"
+
+# Inheritance
+class NeuralNetwork(MLModel):
+    def __init__(self, name, layers):
+        super().__init__(name, "Neural Network")
+        self.layers = layers
+
+    def summary(self):
+        print(f"Architecture: {self.layers}")
+
+model = MLModel("Classifier", "Random Forest")
+model.train(None, None)
+print(model)   # Classifier (Random Forest) — Trained</code></pre>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>OOP Concept</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Encapsulation</td><td>Bundle data + methods together</td><td><code>self.accuracy</code> inside class</td></tr>
+            <tr><td>Inheritance</td><td>Child gets parent's features</td><td><code>NeuralNetwork(MLModel)</code></td></tr>
+            <tr><td>Polymorphism</td><td>Same method, different behavior</td><td>Override <code>predict()</code> in child</td></tr>
+            <tr><td>Abstraction</td><td>Hide complexity, expose interface</td><td>Call <code>.train()</code> without knowing internals</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Virtual Environments</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-bash">python -m venv aiml_env          # Create environment
+source aiml_env/bin/activate     # Activate (Linux/Mac)
+aiml_env\Scripts\activate        # Activate (Windows)
+
+pip install numpy pandas scikit-learn matplotlib seaborn django
+pip freeze > requirements.txt    # Save all dependencies
+pip install -r requirements.txt  # Restore in new env
+deactivate                       # Exit environment</code></pre>
+      </div>
+
+      <div class="info-box warn">
+        <span class="box-icon">⚠️</span>
+        <div class="box-content">
+          <div class="box-title">Common Beginner Mistakes</div>
+          <p><strong>1.</strong> Adding strings and integers without converting: <code>"22" + 5</code> raises TypeError.<br/>
+          <strong>2.</strong> Modifying a list while iterating over it.<br/>
+          <strong>3.</strong> Using mutable default arguments: <code>def f(x=[]):</code> — use <code>None</code> instead.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section" id="s3">
+      <div class="section-header">
+        <span class="section-num">SECTION 03</span>
+        <h2>📐 Mathematics for Machine Learning</h2>
+      </div>
+
+      <div class="info-box note">
+        <span class="box-icon">💡</span>
+        <div class="box-content">
+          <div class="box-title">Mentor's Note</div>
+          <p>You don't need a PhD in mathematics. But you DO need enough math to understand <em>why</em> your model behaves the way it does.</p>
+        </div>
+      </div>
+
+      <h3>Linear Algebra — The Language of Data</h3>
+      <div class="formula-box">
+        <div class="f-label">Data Structures in ML</div>
+        Scalar   = single number (temperature = 36.6)<br/>
+        Vector   = 1D array  [age, gpa, hours_studied]  → shape (3,)<br/>
+        Matrix   = 2D array  [[1,2,3],[4,5,6]]          → shape (2,3)<br/>
+        Tensor   = N-D array (batch of images)           → shape (32,224,224,3)
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">import numpy as np
+
+# Matrix multiplication — the heart of every neural network layer
+# Rule: (m×n) @ (n×p) = (m×p)  ← inner dimensions must match!
+A = np.array([[1, 2, 3]])    # Shape (1, 3)
+B = np.array([[4], [5], [6]]) # Shape (3, 1)
+C = A @ B                    # Shape (1, 1) → [[32]]
+
+# Every NN layer computes:  output = input @ weights + bias
+# This IS matrix multiplication under the hood!</code></pre>
+      </div>
+
+      <h3>Probability & Statistics</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">import numpy as np
+
+scores = np.array([72, 85, 91, 68, 79, 85, 93, 77, 85, 62])
+
+mean   = np.mean(scores)    # 79.7 — arithmetic average
+median = np.median(scores)  # 82.0 — middle value (robust to outliers)
+std    = np.std(scores)     # standard deviation
+
+q1 = np.percentile(scores, 25)   # Q1 = 25th percentile
+q3 = np.percentile(scores, 75)   # Q3 = 75th percentile
+iqr = q3 - q1                    # Interquartile range
+
+# Which measure to use?
+# Mean   → balanced data, no extreme outliers
+# Median → skewed data, outliers present (income data)
+# Mode   → categorical data (most common category)</code></pre>
+      </div>
+
+      <h3>Bayes' Theorem</h3>
+      <div class="formula-box">
+        <div class="f-label">Bayes' Theorem</div>
+        P(A | B) = P(B | A) × P(A) / P(B)<br/><br/>
+        Intuition: How do we UPDATE our belief about A when we observe evidence B?
+      </div>
+
+      <h3>Calculus — Gradient Descent Intuition</h3>
+      <div class="info-box tip">
+        <span class="box-icon">🏔️</span>
+        <div class="box-content">
+          <div class="box-title">Gradient Descent Analogy</div>
+          <p>Imagine you're blindfolded on a hilly landscape. You want to reach the lowest point (valley). You feel the slope under your feet and take a small step downhill. Repeat until you stop moving. That's gradient descent — the engine that trains every neural network.</p>
+        </div>
+      </div>
+      <div class="formula-box">
+        <div class="f-label">Gradient Descent Update Rule</div>
+        w = w − α × (∂L / ∂w)<br/><br/>
+        where: w = weight,  α = learning rate,  L = loss function<br/>
+        Negative sign = move OPPOSITE to gradient = move downhill
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section" id="s4">
+      <div class="section-header">
+        <span class="section-num">SECTION 04</span>
+        <h2>🔢 NumPy — The Engine of Numerical Computing</h2>
+      </div>
+
+      <h3>Why NumPy? Speed Comparison</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">import numpy as np, time
+
+size = 1_000_000
+lst = list(range(size))
+arr = np.arange(size)
+
+t0 = time.time(); r1 = [x*2 for x in lst]; print(f"List: {time.time()-t0:.3f}s")
+t0 = time.time(); r2 = arr * 2;             print(f"NumPy:{time.time()-t0:.3f}s")
+# NumPy is typically 50-100x faster — uses C under the hood!</code></pre>
+      </div>
+
+      <h3>Creating Arrays</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">import numpy as np
+
+a = np.array([1, 2, 3, 4, 5])              # From list
+m = np.array([[1,2,3],[4,5,6]])             # 2D matrix
+
+# Special arrays
+zeros = np.zeros((3, 4))                   # All zeros
+ones  = np.ones((2, 3))                    # All ones
+eye   = np.eye(4)                          # 4×4 identity matrix
+rand  = np.random.randn(3, 3)             # Standard normal
+full  = np.full((2, 3), 7)                # Filled with 7
+
+# Sequences
+arange   = np.arange(0, 10, 2)            # [0, 2, 4, 6, 8]
+linspace = np.linspace(0, 1, 5)           # [0, 0.25, 0.5, 0.75, 1.0]
+
+# Array properties
+print(m.shape)     # (2, 3)
+print(m.ndim)      # 2
+print(m.size)      # 6
+print(m.dtype)     # int64</code></pre>
+      </div>
+
+      <h3>Indexing, Slicing & Boolean Indexing</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">a = np.array([10, 20, 30, 40, 50])
+print(a[0])         # 10
+print(a[-1])        # 50
+print(a[1:4])       # [20, 30, 40]
+
+m = np.array([[1,2,3],[4,5,6],[7,8,9]])
+print(m[1, :])      # [4, 5, 6] — entire row 1
+print(m[:, 2])      # [3, 6, 9] — entire column 2
+print(m[0:2, 1:3])  # [[2,3],[5,6]] — submatrix
+
+# Boolean indexing — CRUCIAL in ML data filtering
+scores = np.array([72, 85, 91, 68, 93])
+high   = scores[scores > 80]     # [85, 91, 93]
+idx    = np.argmax(scores)        # 4 — index of maximum</code></pre>
+      </div>
+
+      <h3>Broadcasting — NumPy's Superpower</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">a = np.array([[1,2,3],[4,5,6]])  # Shape (2,3)
+b = np.array([10, 20, 30])       # Shape (3,)
+
+# NumPy broadcasts b across rows automatically!
+print(a + b)   # [[11,22,33],[14,25,36]]
+
+# Real ML use: feature normalization (zero-mean, unit-variance)
+data = np.array([[150, 60],[180, 90],[160, 75]])
+mean = data.mean(axis=0)     # Mean per column
+std  = data.std(axis=0)      # Std per column
+normalized = (data - mean) / std   # Broadcasting!</code></pre>
+      </div>
+
+      <div class="info-box warn">
+        <span class="box-icon">🔑</span>
+        <div class="box-content">
+          <div class="box-title">Reproducibility Rule</div>
+          <p>Always set <code>np.random.seed(42)</code> at the top of every notebook so your results are reproducible. Anyone running your code gets the same "random" numbers.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section" id="s5">
+      <div class="section-header">
+        <span class="section-num">SECTION 05</span>
+        <h2>🐼 Pandas — Data Handling & Analysis</h2>
+      </div>
+
+      <h3>Loading & Exploring Data — First Steps</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">import pandas as pd
+
+df = pd.read_csv("titanic.csv")
+
+# The EDA checklist — do these EVERY time
+print(df.shape)                          # (891, 12)
+print(df.head())                         # First 5 rows
+print(df.dtypes)                         # Column data types
+print(df.describe())                     # Stats: mean,std,min,max
+print(df.isnull().sum())                 # Missing values per column
+print(df.isnull().sum()/len(df)*100)     # % missing
+print(df["Sex"].value_counts())          # Frequency of categories
+print(df.duplicated().sum())             # Duplicate rows</code></pre>
+      </div>
+
+      <h3>Selecting, Filtering & Querying</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python"># Selecting columns
+col   = df["Name"]                        # Series (single column)
+sub   = df[["Name","Age","Sex"]]          # DataFrame (multi-column)
+
+# iloc = integer position,  loc = label-based
+df.iloc[0]                               # First row
+df.loc[0, "Name"]                        # Row 0, column "Name"
+
+# Filtering rows
+adults   = df[df["Age"] >= 18]
+females  = df[df["Sex"] == "female"]
+
+# Multiple conditions — use & and |, NOT 'and'/'or'
+female_survivors = df[(df["Sex"]=="female") & (df["Survived"]==1)]
+
+# .query() — most readable
+female_survivors = df.query("Sex == 'female' and Survived == 1")</code></pre>
+      </div>
+
+      <h3>Handling Missing Values — Critical for ML</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python"># Strategy 1: Drop (only if very few missing)
+df_clean = df.dropna(subset=["Age"])
+
+# Strategy 2: Mean (normally distributed numeric)
+df["Age"].fillna(df["Age"].mean(), inplace=True)
+
+# Strategy 3: Median (skewed data / outliers present)
+df["Age"].fillna(df["Age"].median(), inplace=True)
+
+# Strategy 4: Mode (categorical)
+df["Embarked"].fillna(df["Embarked"].mode()[0], inplace=True)
+
+# Strategy 5: Group-level median (BEST for structured data)
+df["Age"] = df.groupby("Pclass")["Age"].transform(
+    lambda x: x.fillna(x.median())
+)</code></pre>
+      </div>
+
+      <h3>Feature Engineering & Encoding</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python"># Creating new features
+df["FamilySize"]    = df["SibSp"] + df["Parch"] + 1
+df["IsAlone"]       = (df["FamilySize"] == 1).astype(int)
+df["FarePerPerson"] = df["Fare"] / df["FamilySize"]
+
+# Label Encoding — for ordinal/binary categories
+from sklearn.preprocessing import LabelEncoder
+df["Sex_enc"] = LabelEncoder().fit_transform(df["Sex"])
+
+# One-Hot Encoding — for nominal categories (no inherent order)
+df_ohe = pd.get_dummies(df, columns=["Embarked"], drop_first=True)
+
+# Feature Scaling — CRITICAL for distance-based algorithms
+from sklearn.preprocessing import StandardScaler, MinMaxScaler
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)    # Fit + transform
+X_test_s  = scaler.transform(X_test)         # ONLY transform!
+
+# ⚠️ NEVER fit scaler on test data — that's data leakage!</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section" id="s6">
+      <div class="section-header">
+        <span class="section-num">SECTION 06</span>
+        <h2>📊 Matplotlib & Seaborn — Data Visualization</h2>
+      </div>
+
+      <h3>When to Use Which Chart</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Chart Type</th><th>Use When</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>📈 Line</td><td>Trend over time / continuous variable</td><td>Stock prices, accuracy over epochs</td></tr>
+            <tr><td>📊 Bar</td><td>Compare discrete categories</td><td>Sales by region, accuracy by model</td></tr>
+            <tr><td>📉 Histogram</td><td>Distribution of one numeric variable</td><td>Age distribution, salary histogram</td></tr>
+            <tr><td>⚬ Scatter</td><td>Relationship between 2 numeric variables</td><td>Height vs weight</td></tr>
+            <tr><td>🟥 Heatmap</td><td>Correlation matrix, confusion matrix</td><td>Feature correlations</td></tr>
+            <tr><td>📦 Box Plot</td><td>Distribution + outliers across groups</td><td>Salary by department</td></tr>
+            <tr><td>🎻 Violin</td><td>Detailed distribution shape across groups</td><td>Scores by category</td></tr>
+            <tr><td>🔵 Pair Plot</td><td>All pairwise relationships at once</td><td>Iris dataset EDA</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Essential Plots with Code</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">import matplotlib.pyplot as plt
+import seaborn as sns
+import numpy as np
+sns.set_theme(style="whitegrid", palette="muted")
+
+titanic = sns.load_dataset("titanic")
+
+# ── Correlation Heatmap ── (must-do for every ML project)
+fig, ax = plt.subplots(figsize=(10, 8))
+corr = titanic.corr(numeric_only=True)
+sns.heatmap(corr, annot=True, fmt=".2f",
+            cmap="coolwarm", center=0, square=True, ax=ax)
+ax.set_title("Feature Correlation Matrix")
+plt.tight_layout(); plt.show()
+
+# ── Distribution by group ──
+fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+sns.kdeplot(data=titanic, x="age", hue="survived",
+            fill=True, ax=axes[0])
+sns.countplot(data=titanic, x="pclass",
+              hue="survived", ax=axes[1])
+plt.tight_layout(); plt.show()
+
+# ── Pair Plot — all pairwise relationships ──
+iris = sns.load_dataset("iris")
+sns.pairplot(iris, hue="species", diag_kind="kde")
+plt.show()</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="section" id="s7">
+      <div class="section-header">
+        <span class="section-num">SECTION 07</span>
+        <h2>⚙️ Machine Learning Fundamentals with Scikit-learn</h2>
+      </div>
+
+      <h3>Types of Machine Learning</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🏷️</div>
+          <h4>Supervised Learning</h4>
+          <p><strong>Labeled data:</strong> you have (X, y) pairs. The model learns mapping f(X) → y. Split into <strong>Classification</strong> (categories) and <strong>Regression</strong> (numbers).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <h4>Unsupervised Learning</h4>
+          <p><strong>No labels:</strong> only inputs X. Find hidden structure or patterns. Includes <strong>Clustering</strong> and <strong>Dimensionality Reduction</strong>.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎮</div>
+          <h4>Reinforcement Learning</h4>
+          <p>Agent learns by interacting with an environment, receiving <strong>rewards</strong> for good actions. Used in games, robots, trading bots.</p>
+        </div>
+      </div>
+
+      <h3>The Scikit-learn Universal API</h3>
+      <div class="info-box tip">
+        <span class="box-icon">✨</span>
+        <div class="box-content">
+          <div class="box-title">The Beautiful Consistency of Scikit-learn</div>
+          <p>Every single algorithm follows the exact same 4-step API: <strong>Create → Fit → Predict → Score</strong>. Learn it once, use it for 50+ algorithms.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import classification_report
+import pandas as pd
+
+# ── Step 1: Prepare Data ──
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)   # Fit + transform
+X_test_s  = scaler.transform(X_test)         # ONLY transform!
+
+# ── Step 2-5: The Universal API ──
+model = RandomForestClassifier(n_estimators=100, random_state=42)
+model.fit(X_train_s, y_train)               # TRAIN
+y_pred  = model.predict(X_test_s)           # PREDICT CLASSES
+y_proba = model.predict_proba(X_test_s)     # PREDICT PROBABILITIES
+
+print(classification_report(y_test, y_pred))
+print(f"Accuracy: {model.score(X_test_s, y_test):.4f}")</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="section" id="s8">
+      <div class="section-header">
+        <span class="section-num">SECTION 08</span>
+        <h2>🌲 Core ML Algorithms — Deep Understanding</h2>
+      </div>
+
+      <!-- Linear Regression -->
+      <div class="algo-card">
+        <div class="algo-header">
+          <span class="algo-icon">📈</span>
+          <div>
+            <div class="algo-name">Linear Regression</div>
+            <span class="algo-type reg">Regression</span>
+          </div>
+        </div>
+        <p>Finds the best-fit line through data. Predicts a <strong>continuous number</strong>.</p>
+        <div class="formula-box" style="padding:12px 16px;font-size:12px;margin:10px 0">
+          y = m₁x₁ + m₂x₂ + ... + mₙxₙ + b &nbsp;&nbsp;&nbsp; Loss: MSE = (1/n)×Σ(y−ŷ)²
+        </div>
+        <div class="pros-cons">
+          <ul class="pros"><div class="pros-title">✅ Pros</div><li>Simple & interpretable</li><li>Fast training</li><li>Works well on linear problems</li></ul>
+          <ul class="cons"><div class="cons-title">❌ Cons</div><li>Assumes linear relationship</li><li>Sensitive to outliers</li><li>Can't capture complex patterns</li></ul>
+        </div>
+      </div>
+
+      <!-- Logistic Regression -->
+      <div class="algo-card">
+        <div class="algo-header">
+          <span class="algo-icon">🔀</span>
+          <div>
+            <div class="algo-name">Logistic Regression</div>
+            <span class="algo-type class">Classification</span>
+          </div>
+        </div>
+        <p>Despite the name, this is a <strong>classifier</strong>. Applies sigmoid to linear output to get probability between 0 and 1.</p>
+        <div class="formula-box" style="padding:12px 16px;font-size:12px;margin:10px 0">
+          P(y=1) = sigmoid(Wx + b) &nbsp;&nbsp;&nbsp; sigmoid(z) = 1 / (1 + e⁻ᶻ)
+        </div>
+        <div class="pros-cons">
+          <ul class="pros"><div class="pros-title">✅ Pros</div><li>Outputs probabilities</li><li>Highly interpretable coefficients</li><li>Baseline for any binary task</li></ul>
+          <ul class="cons"><div class="cons-title">❌ Cons</div><li>Only linear decision boundary</li><li>Can't capture complex patterns</li></ul>
+        </div>
+      </div>
+
+      <!-- Decision Tree -->
+      <div class="algo-card">
+        <div class="algo-header">
+          <span class="algo-icon">🌳</span>
+          <div>
+            <div class="algo-name">Decision Trees</div>
+            <span class="algo-type class">Classification / Regression</span>
+          </div>
+        </div>
+        <p>Makes decisions by asking a series of yes/no questions — like the 20 Questions game! Highly interpretable but prone to overfitting.</p>
+        <div class="pros-cons">
+          <ul class="pros"><div class="pros-title">✅ Pros</div><li>Highly interpretable rules</li><li>No scaling needed</li><li>Handles non-linearity</li></ul>
+          <ul class="cons"><div class="cons-title">❌ Cons</div><li>Prone to overfitting</li><li>Unstable (small changes → different tree)</li></ul>
+        </div>
+      </div>
+
+      <!-- Random Forest -->
+      <div class="algo-card">
+        <div class="algo-header">
+          <span class="algo-icon">🌲</span>
+          <div>
+            <div class="algo-name">Random Forest</div>
+            <span class="algo-type class">Classification / Regression</span>
+          </div>
+        </div>
+        <p>"Wisdom of the crowd" for decision trees. Trains 100s of trees on random subsets of data and features, then votes. Individual overfitting errors cancel out.</p>
+        <div class="code-block" style="margin:10px 0">
+          <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
+
+rf = RandomForestClassifier(
+    n_estimators=100,      # Number of trees
+    max_features="sqrt",   # Features per split (sqrt of total)
+    class_weight="balanced",
+    n_jobs=-1,             # Use ALL CPU cores
+    random_state=42
+)
+rf.fit(X_train, y_train)
+
+# Feature importance — FREE from Random Forest!
+import pandas as pd
+importance = pd.Series(rf.feature_importances_, index=feature_names)
+print(importance.sort_values(ascending=False).head(10))</code></pre>
+        </div>
+        <div class="pros-cons">
+          <ul class="pros"><div class="pros-title">✅ Pros</div><li>High accuracy, robust to overfitting</li><li>Built-in feature importance</li><li>Handles missing values well</li></ul>
+          <ul class="cons"><div class="cons-title">❌ Cons</div><li>Less interpretable than single tree</li><li>Slower to train</li><li>Memory intensive</li></ul>
+        </div>
+      </div>
+
+      <!-- KNN -->
+      <div class="algo-card">
+        <div class="algo-header">
+          <span class="algo-icon">👥</span>
+          <div>
+            <div class="algo-name">K-Nearest Neighbors (KNN)</div>
+            <span class="algo-type class">Classification / Regression</span>
+          </div>
+        </div>
+        <p>"Birds of a feather flock together." To classify a new point: find K nearest training points, take majority vote of their classes. <strong>Always scale features!</strong></p>
+        <div class="pros-cons">
+          <ul class="pros"><div class="pros-title">✅ Pros</div><li>No training phase</li><li>Intuitive, simple</li><li>Adapts to any boundary shape</li></ul>
+          <ul class="cons"><div class="cons-title">❌ Cons</div><li>Slow prediction on large data</li><li>Requires feature scaling</li><li>Bad with high dimensions</li></ul>
+        </div>
+      </div>
+
+      <!-- K-Means -->
+      <div class="algo-card">
+        <div class="algo-header">
+          <span class="algo-icon">🫧</span>
+          <div>
+            <div class="algo-name">K-Means Clustering</div>
+            <span class="algo-type cluster">Unsupervised</span>
+          </div>
+        </div>
+        <p>Groups data into K clusters. Iterates: assign points to nearest centroid → recompute centroids → repeat until convergence.</p>
+        <div class="code-block" style="margin:10px 0">
+          <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code class="language-python">from sklearn.cluster import KMeans
+
+# Find optimal K with the Elbow Method
+inertias = []
+for k in range(1, 11):
+    km = KMeans(n_clusters=k, random_state=42, n_init=10)
+    km.fit(X)
+    inertias.append(km.inertia_)
+# Plot inertias vs K — look for the "elbow"!
+
+# Train with optimal K (e.g., K=4)
+kmeans = KMeans(n_clusters=4, random_state=42, n_init=10)
+labels = kmeans.fit_predict(X)</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 9 -->
+    <div class="section" id="s9">
+      <div class="section-header">
+        <span class="section-num">SECTION 09</span>
+        <h2>📏 Model Evaluation & Improvement</h2>
+      </div>
+
+      <h3>Classification Metrics Explained</h3>
+      <div class="formula-box">
+        <div class="f-label">Confusion Matrix → Metrics</div>
+        Accuracy  = (TP + TN) / (TP + TN + FP + FN)  ← balanced classes<br/>
+        Precision = TP / (TP + FP)   ← "of all I predicted positive, how many were?"<br/>
+        Recall    = TP / (TP + FN)   ← "of all actual positives, how many did I catch?"<br/>
+        F1 Score  = 2 × (P × R) / (P + R)  ← harmonic mean, for imbalanced data
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>Use When</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Accuracy</td><td>Balanced class distribution</td><td>Digit recognition (equal classes)</td></tr>
+            <tr><td>Precision</td><td>FP is costly (annoying wrong positives)</td><td>Spam filter — don't block legit email</td></tr>
+            <tr><td>Recall</td><td>FN is costly (missed positives are dangerous)</td><td>Cancer detection — don't miss real cases</td></tr>
+            <tr><td>F1 Score</td><td>Imbalanced data, need balance of P & R</td><td>Fraud detection (0.1% fraud)</td></tr>
+            <tr><td>ROC-AUC</td><td>Overall model discrimination ability</td><td>Any binary classification</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Overfitting vs Underfitting</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">😴</div>
+          <h4>Underfitting (High Bias)</h4>
+          <p>Model is <strong>too simple</strong>. Can't capture patterns. High train error AND high test error.<br/><strong>Fix:</strong> More complex model, more features, less regularization.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <h4>Good Fit</h4>
+          <p>Model generalizes well. Low training error AND low test error. Train ≈ Test performance. This is the goal!</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <h4>Overfitting (High Variance)</h4>
+          <p>Model <strong>memorizes</strong> training data. Low train error, HIGH test error.<br/><strong>Fix:</strong> More data, regularization, simpler model, dropout.</p>
+        </div>
+      </div>
+
+      <h3>K-Fold Cross-Validation</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">from sklearn.model_selection import cross_val_score, StratifiedKFold
+
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+scores = cross_val_score(model, X, y, cv=cv, scoring="f1")
+
+print(f"F1 per fold: {scores}")
+print(f"Mean F1:  {scores.mean():.4f}")
+print(f"Std F1:   {scores.std():.4f}")  # Low std = stable model</code></pre>
+      </div>
+
+      <h3>Hyperparameter Tuning</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">from sklearn.model_selection import GridSearchCV
+
+param_grid = {
+    "n_estimators":       [50, 100, 200],
+    "max_depth":          [3, 5, None],
+    "min_samples_split":  [2, 5, 10],
+}
+
+gs = GridSearchCV(
+    RandomForestClassifier(random_state=42),
+    param_grid, cv=5, scoring="f1",
+    n_jobs=-1, verbose=1
+)
+gs.fit(X_train, y_train)
+
+print(f"Best params: {gs.best_params_}")
+print(f"Best CV F1:  {gs.best_score_:.4f}")
+best_model = gs.best_estimator_</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 10 -->
+    <div class="section" id="s10">
+      <div class="section-header">
+        <span class="section-num">SECTION 10</span>
+        <h2>🧠 Deep Learning Basics</h2>
+      </div>
+
+      <h3>Activation Functions</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Function</th><th>Formula</th><th>Output Range</th><th>Use Case</th></tr></thead>
+          <tbody>
+            <tr><td>Sigmoid</td><td>1/(1+e⁻ˣ)</td><td>(0, 1)</td><td>Binary output layer</td></tr>
+            <tr><td>Tanh</td><td>(eˣ−e⁻ˣ)/(eˣ+e⁻ˣ)</td><td>(−1, 1)</td><td>Hidden layers (zero-centered)</td></tr>
+            <tr><td><strong>ReLU</strong></td><td>max(0, x)</td><td>[0, ∞)</td><td>Most popular hidden layers</td></tr>
+            <tr><td>Leaky ReLU</td><td>max(0.01x, x)</td><td>(−∞, ∞)</td><td>Fix "dying ReLU" problem</td></tr>
+            <tr><td>Softmax</td><td>eˣᵢ/Σeˣⱼ</td><td>(0,1), sums to 1</td><td>Multi-class output layer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Neural Network with Keras</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+# Build model
+model = keras.Sequential([
+    layers.Input(shape=(X_train.shape[1],)),
+    layers.Dense(128, activation="relu"),
+    layers.Dropout(0.3),         # Drop 30% of neurons → regularization
+    layers.Dense(64, activation="relu"),
+    layers.Dropout(0.3),
+    layers.Dense(1, activation="sigmoid")  # Binary output
+])
+
+model.compile(
+    optimizer="adam",                       # Adaptive learning rate
+    loss="binary_crossentropy",             # For binary classification
+    metrics=["accuracy"]
+)
+model.summary()
+
+# Train with early stopping
+from tensorflow.keras.callbacks import EarlyStopping
+early_stop = EarlyStopping(monitor="val_loss", patience=10,
+                            restore_best_weights=True)
+
+history = model.fit(
+    X_train_s, y_train,
+    epochs=100, batch_size=32,
+    validation_split=0.2,
+    callbacks=[early_stop]
+)
+
+test_loss, test_acc = model.evaluate(X_test_s, y_test)
+print(f"Test Accuracy: {test_acc:.4f}")</code></pre>
+      </div>
+
+      <h3>Loss Functions Reference</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Problem</th><th>Loss Function</th><th>Keras Name</th></tr></thead>
+          <tbody>
+            <tr><td>Binary Classification</td><td>Binary Cross-Entropy</td><td><code>binary_crossentropy</code></td></tr>
+            <tr><td>Multi-class Classification</td><td>Categorical Cross-Entropy</td><td><code>categorical_crossentropy</code></td></tr>
+            <tr><td>Regression</td><td>Mean Squared Error</td><td><code>mse</code></td></tr>
+            <tr><td>Regression (robust)</td><td>Mean Absolute Error</td><td><code>mae</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION 11 -->
+    <div class="section" id="s11">
+      <div class="section-header">
+        <span class="section-num">SECTION 11</span>
+        <h2>🌐 Django for AI Applications</h2>
+      </div>
+
+      <h3>Django Architecture (MTV Pattern)</h3>
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">📋</div><h4>Model</h4><p>Defines database structure as Python classes. Auto-generates SQL.</p></div>
+        <div class="card"><div class="card-icon">🎨</div><h4>Template</h4><p>HTML files — what the user sees. Uses Django template language for dynamic content.</p></div>
+        <div class="card"><div class="card-icon">👁️</div><h4>View</h4><p>Python functions — business logic. Connects Models to Templates. Also handles ML predictions.</p></div>
+      </div>
+
+      <h3>Setup & Project Structure</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-bash">pip install django djangorestframework
+django-admin startproject ml_webapp
+cd ml_webapp
+python manage.py startapp ml_app
+python manage.py runserver      # http://127.0.0.1:8000</code></pre>
+      </div>
+
+      <h3>View — The ML Prediction Logic</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python"># ml_app/views.py
+import pickle, numpy as np
+from django.shortcuts import render
+from django.http import JsonResponse
+
+# Load model ONCE when server starts
+with open("ml_app/model.pkl", "rb") as f:
+    model = pickle.load(f)
+
+CLASS_NAMES = ["Setosa", "Versicolor", "Virginica"]
+
+def predict(request):
+    if request.method == "POST":
+        # Get values from HTML form
+        features = np.array([[
+            float(request.POST["sepal_length"]),
+            float(request.POST["sepal_width"]),
+            float(request.POST["petal_length"]),
+            float(request.POST["petal_width"]),
+        ]])
+        pred       = model.predict(features)[0]
+        proba      = model.predict_proba(features)[0]
+        confidence = float(proba[pred] * 100)
+
+        return render(request, "result.html", {
+            "species":    CLASS_NAMES[pred],
+            "confidence": f"{confidence:.1f}"
+        })
+    return render(request, "home.html")</code></pre>
+      </div>
+
+      <h3>URL Configuration</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python"># ml_app/urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("",         views.home,    name="home"),
+    path("predict/", views.predict, name="predict"),
+]
+
+# ml_webapp/urls.py (main)
+from django.urls import path, include
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("",       include("ml_app.urls")),
+]</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 12 -->
+    <div class="section" id="s12">
+      <div class="section-header">
+        <span class="section-num">SECTION 12</span>
+        <h2>🔄 End-to-End ML Pipeline</h2>
+      </div>
+
+      <h3>Scikit-learn Pipelines — Prevent Data Leakage</h3>
+      <div class="info-box danger">
+        <span class="box-icon">🚨</span>
+        <div class="box-content">
+          <div class="box-title">Critical Rule: No Leakage!</div>
+          <p>Always fit preprocessors (scalers, encoders, imputers) ONLY on training data. Use <code>Pipeline</code> to enforce this automatically and make deployment seamless.</p>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">from sklearn.pipeline import Pipeline
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.impute import SimpleImputer
+from sklearn.ensemble import RandomForestClassifier
+import pickle
+
+num_features = ["Age", "Fare"]
+cat_features = ["Pclass", "Sex", "Embarked"]
+
+num_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler",  StandardScaler())
+])
+cat_pipeline = Pipeline([
+    ("imputer", SimpleImputer(strategy="most_frequent")),
+    ("encoder", OneHotEncoder(handle_unknown="ignore"))
+])
+preprocessor = ColumnTransformer([
+    ("num", num_pipeline, num_features),
+    ("cat", cat_pipeline, cat_features)
+])
+full_pipeline = Pipeline([
+    ("preprocessor", preprocessor),
+    ("model",        RandomForestClassifier(random_state=42))
+])
+
+full_pipeline.fit(X_train, y_train)   # Preprocessing + training in ONE call!
+y_pred = full_pipeline.predict(X_test)
+
+# Save entire pipeline — preprocessing + model together
+with open("ml_pipeline.pkl", "wb") as f:
+    pickle.dump(full_pipeline, f)
+
+# In production — just call predict() on raw data!
+with open("ml_pipeline.pkl", "rb") as f:
+    pipeline = pickle.load(f)
+prediction = pipeline.predict(new_raw_data)</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 13 -->
+    <div class="section" id="s13">
+      <div class="section-header">
+        <span class="section-num">SECTION 13</span>
+        <h2>🛠️ Tools & Development Environment</h2>
+      </div>
+
+      <h3>Essential Jupyter Magic Commands</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">%matplotlib inline    # Show plots inline
+%time your_code()     # Time a single statement
+%%time                # Time entire cell
+%timeit func()        # Benchmark (runs multiple times)
+%who                  # List all variables
+!pip install seaborn  # Run shell commands with !
+
+from tqdm import tqdm
+for i in tqdm(range(100), desc="Training"):
+    pass              # Progress bar for loops</code></pre>
+      </div>
+
+      <h3>Git Workflow</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-bash">git init                                      # Initialize repo
+git clone https://github.com/user/repo.git   # Clone existing
+
+# Daily workflow
+git status                                    # See changes
+git add .                                     # Stage all changes
+git commit -m "feat: Add Random Forest with 92% accuracy"
+git push origin main                          # Push to GitHub
+
+# Create branch for new feature
+git checkout -b feature/spam-detector
+# ... work, add, commit ...
+git push origin feature/spam-detector</code></pre>
+      </div>
+
+      <h3>Dataset Sources</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Source</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>🏆 Kaggle (kaggle.com)</td><td>Competitions, diverse datasets, notebooks</td></tr>
+            <tr><td>🎓 UCI ML Repository</td><td>Classic ML benchmarks</td></tr>
+            <tr><td>🔍 Google Dataset Search</td><td>Finding any type of dataset</td></tr>
+            <tr><td>🤗 HuggingFace</td><td>NLP datasets, pre-trained models</td></tr>
+            <tr><td>🐍 Seaborn Built-in</td><td>Quick practice: titanic, iris, tips</td></tr>
+            <tr><td>🔬 Sklearn Built-in</td><td>load_iris(), load_digits(), make_blobs()</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SECTION 14 -->
+    <div class="section" id="s14">
+      <div class="section-header">
+        <span class="section-num">SECTION 14</span>
+        <h2>🐛 Debugging & Problem Solving</h2>
+      </div>
+
+      <h3>Common Errors & Fixes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Error</th><th>Cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td><code>ValueError: NaN</code></td><td>Missing values in features</td><td><code>SimpleImputer</code> or <code>fillna()</code></td></tr>
+            <tr><td><code>could not convert str to float</code></td><td>Categorical columns not encoded</td><td>Label/One-Hot Encoding first</td></tr>
+            <tr><td>100% train, 50% test accuracy</td><td>Overfitting or data leakage</td><td>Check pipeline, use CV, regularize</td></tr>
+            <tr><td>Model predicts one class only</td><td>Severe class imbalance</td><td><code>class_weight="balanced"</code></td></tr>
+            <tr><td>Shape mismatch in predict()</td><td>Feature count differs from training</td><td>Store feature names, align columns</td></tr>
+            <tr><td>Memory Error</td><td>Dataset too large</td><td>Use chunks, optimize dtypes</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python"># Memory optimization
+df = pd.read_csv("large_file.csv", dtype={
+    "age":      "int8",       # int8 instead of int64 (saves 8x memory)
+    "category": "category"    # category instead of object
+})
+
+# Always set all seeds for reproducibility
+import random, numpy as np
+SEED = 42
+random.seed(SEED); np.random.seed(SEED)
+import tensorflow as tf; tf.random.set_seed(SEED)</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 15 -->
+    <div class="section" id="s15">
+      <div class="section-header">
+        <span class="section-num">SECTION 15</span>
+        <h2>🚀 Real-World Projects</h2>
+      </div>
+
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-num">PROJECT 01</span>
+          <div>
+            <div class="project-title">🏠 House Price Prediction</div>
+            <div class="project-subtitle">Regression · Scikit-learn · Feature Engineering</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Predict house sale prices based on features (size, location, age, etc.) to help real estate agents give accurate valuations.</p>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code class="language-python">import pandas as pd, numpy as np
+from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
+from sklearn.linear_model import Ridge
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_absolute_error, r2_score
+
+# Feature engineering
+df["TotalRooms"]   = df["Bedrooms"] + df["Bathrooms"]
+df["IsNew"]        = (df["Age_years"] <= 5).astype(int)
+df["Price_log"]    = np.log1p(df["Price"])   # Log-transform skewed target
+
+X = df[["SquareFeet","Bedrooms","Bathrooms","Age_years",
+         "Distance_km","HasGarage","TotalRooms","IsNew"]]
+y = df["Price_log"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+# Compare models
+for name, model in [("Ridge", Ridge()),
+                     ("RF",    RandomForestRegressor(n_estimators=100)),
+                     ("GBM",   GradientBoostingRegressor(n_estimators=100))]:
+    model.fit(X_train, y_train)
+    y_pred = np.expm1(model.predict(X_test))
+    y_true = np.expm1(y_test)
+    print(f"{name:5s} | MAE:₹{mean_absolute_error(y_true,y_pred):,.0f} | R²:{r2_score(y_true,y_pred):.3f}")</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-num">PROJECT 02</span>
+          <div>
+            <div class="project-title">📧 Spam Email Detector</div>
+            <div class="project-subtitle">NLP · TF-IDF · Logistic Regression / Naive Bayes</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Classify SMS/email messages as spam or ham using NLP techniques.</p>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code class="language-python">import re
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.naive_bayes import MultinomialNB
+
+def preprocess(text):
+    text = text.lower()
+    text = re.sub(r"http\S+", "", text)     # Remove URLs
+    text = re.sub(r"\d+", "", text)          # Remove numbers
+    text = re.sub(r"[^\w\s]", "", text)      # Remove punctuation
+    return text.strip()
+
+df["clean"] = df["message"].apply(preprocess)
+
+# TF-IDF: words common in one doc but rare across all = most informative
+vectorizer = TfidfVectorizer(
+    max_features=5000, ngram_range=(1,2),   # Unigrams + bigrams
+    stop_words="english", min_df=2
+)
+X_tfidf = vectorizer.fit_transform(df["clean"])
+
+# Naive Bayes — gold standard for text classification
+nb = MultinomialNB(alpha=0.1)
+nb.fit(X_train_tfidf, y_train)
+print(classification_report(y_test, nb.predict(X_test_tfidf)))</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-num">PROJECT 03</span>
+          <div>
+            <div class="project-title">📉 Customer Churn Prediction</div>
+            <div class="project-subtitle">Classification · Imbalanced Data · Business Impact</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Telecom company wants to identify customers likely to cancel their subscription so they can proactively retain them.</p>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import roc_auc_score, classification_report
+
+rf = RandomForestClassifier(
+    n_estimators=200,
+    class_weight="balanced",    # Handles class imbalance!
+    max_depth=10,
+    random_state=42, n_jobs=-1
+)
+rf.fit(X_train, y_train)
+
+y_proba = rf.predict_proba(X_test)[:, 1]
+print(f"ROC-AUC: {roc_auc_score(y_test, y_proba):.4f}")
+print(classification_report(y_test, rf.predict(X_test)))
+
+# Business insight: rank customers by churn probability
+high_risk = pd.DataFrame({"Churn_Prob": y_proba})
+high_risk = high_risk[high_risk["Churn_Prob"] > 0.70]
+print(f"High-risk customers to target: {len(high_risk)}")</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-num">PROJECT 04</span>
+          <div>
+            <div class="project-title">🔢 Handwritten Digit Recognition (MNIST)</div>
+            <div class="project-subtitle">Deep Learning · CNN · Keras · TensorFlow</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Build a CNN that recognizes handwritten digits 0–9. The "Hello World" of deep learning — 99%+ accuracy is achievable.</p>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code class="language-python">from tensorflow import keras
+from tensorflow.keras import layers
+
+(X_train, y_train), (X_test, y_test) = keras.datasets.mnist.load_data()
+X_train = X_train[..., None].astype("float32") / 255.0
+X_test  = X_test[..., None].astype("float32") / 255.0
+
+cnn = keras.Sequential([
+    layers.Input(shape=(28,28,1)),
+    layers.Conv2D(32, 3, activation="relu", padding="same"),
+    layers.BatchNormalization(),
+    layers.MaxPooling2D(2),
+    layers.Conv2D(64, 3, activation="relu", padding="same"),
+    layers.BatchNormalization(),
+    layers.MaxPooling2D(2),
+    layers.Flatten(),
+    layers.Dense(128, activation="relu"),
+    layers.Dropout(0.5),
+    layers.Dense(10, activation="softmax")   # 10 digit classes
+])
+cnn.compile(optimizer="adam",
+             loss="sparse_categorical_crossentropy",
+             metrics=["accuracy"])
+cnn.fit(X_train, y_train, epochs=15, batch_size=128, validation_split=0.1)
+test_acc = cnn.evaluate(X_test, y_test)[1]
+print(f"Test Accuracy: {test_acc:.4f}")  # ~99%</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card">
+        <div class="project-header">
+          <span class="project-num">PROJECT 05</span>
+          <div>
+            <div class="project-title">🎬 Movie Recommendation System</div>
+            <div class="project-subtitle">Collaborative Filtering · Cosine Similarity · Unsupervised</div>
+          </div>
+        </div>
+        <div class="project-body">
+          <p><strong>Problem:</strong> Recommend movies to users based on the ratings of similar users (User-Based Collaborative Filtering).</p>
+          <div class="code-block">
+            <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+            <pre><code class="language-python">from sklearn.metrics.pairwise import cosine_similarity
+import pandas as pd, numpy as np
+
+def recommend(ratings_df, target_user, n=5):
+    """User-based collaborative filtering."""
+    filled = ratings_df.replace(0, np.nan).fillna(ratings_df.mean())
+    sim_matrix = pd.DataFrame(
+        cosine_similarity(filled),
+        index=ratings_df.index, columns=ratings_df.index
+    )
+    similar = sim_matrix[target_user].drop(target_user).nlargest(5).index
+    already_rated = ratings_df.loc[target_user]
+    already_rated = already_rated[already_rated > 0].index
+
+    scores = {}
+    for movie in ratings_df.columns:
+        if movie in already_rated: continue
+        weighted = sum(sim_matrix.loc[u, target_user] *
+                       ratings_df.loc[u, movie]
+                       for u in similar if ratings_df.loc[u, movie] > 0)
+        scores[movie] = weighted
+    return pd.Series(scores).sort_values(ascending=False).head(n)</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 16 -->
+    <div class="section" id="s16">
+      <div class="section-header">
+        <span class="section-num">SECTION 16</span>
+        <h2>🏢 Real-World Case Studies</h2>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">Case Study 01</div>
+        <div class="case-title">Netflix Recommendation Engine</div>
+        <div class="case-row"><span class="case-label">Problem</span><span class="case-val">Millions of shows → users can't find what to watch. Engagement drops.</span></div>
+        <div class="case-row"><span class="case-label">Approach</span><span class="case-val">Collaborative Filtering + Content-Based + Matrix Factorization (SVD) + A/B Testing</span></div>
+        <div class="case-row"><span class="case-label">Model</span><span class="case-val">Ensemble: collaborative filtering + deep learning</span></div>
+        <div class="case-row"><span class="case-label">Outcome</span><span class="case-val">Saves $1B/year preventing cancellations. 80% of content watched comes from recommendations.</span></div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">Case Study 02</div>
+        <div class="case-title">Credit Card Fraud Detection (Banks)</div>
+        <div class="case-row"><span class="case-label">Problem</span><span class="case-val">Fraudulent transactions cause billions in losses. Extreme imbalance (0.1% fraud). Real-time requirement (&lt;100ms).</span></div>
+        <div class="case-row"><span class="case-label">Approach</span><span class="case-val">Transaction features + SMOTE for imbalance + XGBoost + real-time feature engineering</span></div>
+        <div class="case-row"><span class="case-label">Outcome</span><span class="case-val">95%+ fraud detection rate, &lt;0.5% false positive rate</span></div>
+        <div class="case-row"><span class="case-label">Key Lesson</span><span class="case-val">Recall &gt; Precision in fraud detection. Business context defines the right metric.</span></div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">Case Study 03</div>
+        <div class="case-title">Predictive Maintenance (Manufacturing)</div>
+        <div class="case-row"><span class="case-label">Problem</span><span class="case-val">Machine failures cost thousands/hour in downtime. Predict failures 48 hours ahead.</span></div>
+        <div class="case-row"><span class="case-label">Model</span><span class="case-val">LSTM Neural Network on sensor time series + Random Forest classifier</span></div>
+        <div class="case-row"><span class="case-label">Outcome</span><span class="case-val">30% reduction in unplanned downtime. 5x ROI in first year.</span></div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">Case Study 04</div>
+        <div class="case-title">Hospital Readmission Prediction</div>
+        <div class="case-row"><span class="case-label">Problem</span><span class="case-val">Identify high-risk patients before discharge to prevent 30-day readmission.</span></div>
+        <div class="case-row"><span class="case-label">Model</span><span class="case-val">Logistic Regression (for interpretability) + SHAP values for explanations</span></div>
+        <div class="case-row"><span class="case-label">Outcome</span><span class="case-val">15% reduction in readmissions. Saved ~$3.5M/year for 500-bed hospital.</span></div>
+        <div class="case-row"><span class="case-label">Key Lesson</span><span class="case-val">In healthcare, interpretability often matters more than raw accuracy. Doctors need to understand WHY.</span></div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">Case Study 05</div>
+        <div class="case-title">Customer Segmentation — Retail</div>
+        <div class="case-row"><span class="case-label">Problem</span><span class="case-val">Same marketing to all customers → low ROI. Need personalized campaigns.</span></div>
+        <div class="case-row"><span class="case-label">Approach</span><span class="case-val">RFM Analysis (Recency, Frequency, Monetary) + K-Means (K=5 segments)</span></div>
+        <div class="case-row"><span class="case-label">Outcome</span><span class="case-val">Email click-through rate 4x higher. Revenue per campaign 2.5x.</span></div>
+      </div>
+
+      <div class="case-card">
+        <div class="case-num">Case Study 06 — 10</div>
+        <div class="case-title">More Industry Cases</div>
+        <div class="case-row"><span class="case-label">Zillow</span><span class="case-val">House price prediction (Zestimate) — Gradient Boosting + geographic features. Within 2% for 50% of homes.</span></div>
+        <div class="case-row"><span class="case-label">Google Mail</span><span class="case-val">Spam detection with BERT + rule-based hybrid. 99.9% accuracy, evolving with new patterns.</span></div>
+        <div class="case-row"><span class="case-label">Smart Cities</span><span class="case-val">Traffic prediction with LSTM on sensor data. 22% reduction in commute time.</span></div>
+        <div class="case-row"><span class="case-label">HR Tech</span><span class="case-val">Resume screening with TF-IDF + cosine similarity. 5 days → 4 hours to shortlist. Bias detection required.</span></div>
+        <div class="case-row"><span class="case-label">E-commerce</span><span class="case-val">Sentiment analysis on product reviews with BERT. Identified top issues → rating improved 3.8 → 4.4 stars.</span></div>
+      </div>
+    </div>
+
+    <!-- SECTION 17 -->
+    <div class="section" id="s17">
+      <div class="section-header">
+        <span class="section-num">SECTION 17</span>
+        <h2>💬 Interview Preparation</h2>
+      </div>
+
+      <h3>Python Questions</h3>
+      <div class="qa-card">
+        <div class="qa-question">What's the difference between a list and a tuple?</div>
+        <div class="qa-answer">Lists are <strong>mutable</strong> (can be changed after creation), tuples are <strong>immutable</strong> (cannot be changed). Tuples are faster and can be used as dictionary keys. Use tuples for data that shouldn't change (coordinates, RGB values, database records).</div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-question">What is a generator and why use it?</div>
+        <div class="qa-answer">A generator uses <code>yield</code> to produce values one at a time, keeping only one value in memory. Crucial for large datasets — instead of loading 1M rows at once, yield one row at a time. Created with <code>yield</code> keyword or generator expressions: <code>(x**2 for x in range(1_000_000))</code>.</div>
+      </div>
+
+      <h3>ML Theory Questions</h3>
+      <div class="qa-card">
+        <div class="qa-question">Explain the bias-variance tradeoff.</div>
+        <div class="qa-answer"><strong>Bias</strong> = error from wrong assumptions (model too simple → underfitting). <strong>Variance</strong> = sensitivity to small fluctuations in training data (model too complex → overfitting). Goal: find the sweet spot. High Bias: Linear model on non-linear data. High Variance: Deep tree memorizing training labels.</div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-question">What is data leakage and how do you prevent it?</div>
+        <div class="qa-answer">Data leakage = information from test/future data "leaks" into training, giving falsely high performance that won't hold in production. Prevention: (1) fit preprocessors ONLY on training data, (2) never look at test data until final evaluation, (3) use sklearn <code>Pipeline</code> to enforce correct ordering automatically.</div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-question">Explain precision vs recall with an example.</div>
+        <div class="qa-answer">Cancer Detection: <strong>Recall</strong> = "of all patients who actually have cancer, what % did we correctly identify?" → Want HIGH (missing real cancer cases = death). <strong>Precision</strong> = "of all patients we flagged, what % actually have cancer?" → Want HIGH (unnecessary alarm = anxiety + cost). Lowering threshold increases recall but decreases precision — always a tradeoff.</div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-question">Your model has 99% accuracy but the business team is unhappy. Why?</div>
+        <div class="qa-answer">Almost certainly <strong>class imbalance</strong>. If 99% of data is class 0, a model that always predicts class 0 gets 99% accuracy — without learning anything. Always check class distribution first. Use F1-score, ROC-AUC, or confusion matrix as better metrics for imbalanced problems.</div>
+      </div>
+      <div class="qa-card">
+        <div class="qa-question">Great test results but model fails in production. What could be wrong?</div>
+        <div class="qa-answer">(1) <strong>Data drift</strong>: production data distribution has changed from training. (2) <strong>Data leakage</strong>: test contamination gave falsely optimistic results. (3) <strong>Train/prod skew</strong>: features computed differently. (4) <strong>Missing values</strong>: unseen NaN patterns. (5) <strong>Concept drift</strong>: the relationship between features and target has changed over time.</div>
+      </div>
+
+      <h3>Coding Challenge: K-Means from Scratch</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">def k_means(X, k, max_iter=100):
+    """K-Means from scratch — classic interview question."""
+    np.random.seed(42)
+    centroids = X[np.random.choice(len(X), k, replace=False)]
+
+    for _ in range(max_iter):
+        # Step 1: Assign each point to nearest centroid
+        dists  = np.linalg.norm(X[:, None] - centroids[None], axis=2)
+        labels = dists.argmin(axis=1)
+
+        # Step 2: Update centroids to mean of assigned points
+        new_c = np.array([X[labels==j].mean(axis=0) for j in range(k)])
+
+        # Step 3: Check convergence
+        if np.allclose(centroids, new_c): break
+        centroids = new_c
+
+    return labels, centroids</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 18 -->
+    <div class="section" id="s18">
+      <div class="section-header">
+        <span class="section-num">SECTION 18</span>
+        <h2>📁 Portfolio Building</h2>
+      </div>
+
+      <h3>GitHub Project Structure</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">bash</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-bash">my-ml-project/
+├── README.md              ← MOST IMPORTANT — professional description
+├── notebooks/
+│   ├── 01_EDA.ipynb
+│   ├── 02_Preprocessing.ipynb
+│   └── 03_Modeling.ipynb
+├── src/
+│   ├── preprocessing.py
+│   ├── train.py
+│   └── predict.py
+├── data/
+│   └── README.md          ← Describe dataset (don't commit large files!)
+├── models/
+│   └── model.pkl
+├── requirements.txt
+└── .gitignore             ← Exclude: venv/, *.pkl, *.csv, __pycache__</code></pre>
+      </div>
+
+      <h3>5 Must-Build Portfolio Projects</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Project</th><th>Skills Demonstrated</th><th>Difficulty</th></tr></thead>
+          <tbody>
+            <tr><td>🏠 House Price Prediction</td><td>Regression, feature engineering, ensemble models</td><td><span class="tag green">Beginner</span></td></tr>
+            <tr><td>📧 Spam Classifier</td><td>NLP, TF-IDF, text preprocessing</td><td><span class="tag blue">Intermediate</span></td></tr>
+            <tr><td>🔢 MNIST Digit Classifier</td><td>CNN, deep learning, Keras</td><td><span class="tag blue">Intermediate</span></td></tr>
+            <tr><td>📉 Customer Churn</td><td>Business impact, imbalanced data, model deployment</td><td><span class="tag orange">Advanced</span></td></tr>
+            <tr><td>🌐 Django ML App</td><td>End-to-end deployment, REST API, web interface</td><td><span class="tag orange">Advanced</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Resume Tips</h3>
+      <div class="info-box note">
+        <span class="box-icon">✅</span>
+        <div class="box-content">
+          <div class="box-title">Write Results, Not Tasks</div>
+          <p><strong>Bad:</strong> "Made a machine learning project that classified spam emails."<br/>
+          <strong>Good:</strong> "Developed a spam detection system using TF-IDF and Logistic Regression, achieving <strong>97% F1-score</strong> on SMS Spam Collection dataset. Deployed as REST API using Django."</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 19 -->
+    <div class="section" id="s19">
+      <div class="section-header">
+        <span class="section-num">SECTION 19</span>
+        <h2>📅 60-Day Hands-On Practice Plan</h2>
+      </div>
+
+      <h3>Phase 1: Foundation (Days 1–15)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 1–7: Python Core</h5><p>Variables → OOP → File handling → Virtual environment. Build a word frequency counter. Write 30 Python exercises.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 8–11: NumPy</h5><p>Array creation → indexing → broadcasting → linear algebra. 30 NumPy exercises. Visualize array operations.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 12–15: Pandas + Matplotlib</h5><p>Full EDA pipeline on Titanic dataset. Create 10 different visualizations. Handle all missing values. Push to GitHub.</p></div>
+      </div>
+      <div class="info-box tip"><span class="box-icon">🏁</span><div class="box-content"><div class="box-title">Week 2 Milestone</div><p>Complete Titanic EDA notebook with 8+ visualizations and comprehensive data cleaning. Push to GitHub with README.</p></div></div>
+
+      <h3>Phase 2: Machine Learning (Days 16–35)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 16–25: Core Algorithms</h5><p>Linear Regression → Logistic Regression → Decision Trees → Random Forest → KNN → K-Means. Compare on real datasets.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 26–30: Evaluation & Tuning</h5><p>Confusion matrix, ROC-AUC, cross-validation, GridSearchCV. Pipelines and saving models.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 31–35: Project 1</h5><p>Complete House Price Prediction project. Feature engineering, model comparison, final deployment prep. Push to GitHub.</p></div>
+      </div>
+
+      <h3>Phase 3: Deep Learning (Days 36–50)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 36–39: Neural Network Basics</h5><p>Build a NN from scratch with NumPy. Then implement same thing in Keras. Understand each line.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 40–50: CNN + Projects</h5><p>MNIST CNN → CIFAR-10 → Spam Detection NLP project. All pushed to GitHub with READMEs.</p></div>
+      </div>
+
+      <h3>Phase 4: Deployment & Career (Days 51–60)</h3>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 51–56: Django App</h5><p>Build and deploy Iris Classifier as a Django web app. Add prediction history to database.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><h5>Days 57–60: Career Prep</h5><p>Polish all GitHub repos. Write resume. Update LinkedIn. Practice 20 interview Q&A. Apply!</p></div>
+      </div>
+
+      <h3>Daily Routine</h3>
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">🌅</div><h4>Morning (1–2 hrs)</h4><p>Review yesterday's code. Study new concept with notes. Sketch what you'll build today.</p></div>
+        <div class="card"><div class="card-icon">💻</div><h4>Afternoon (2–3 hrs)</h4><p>Hands-on coding. Follow examples then MODIFY them. Build from scratch without copying.</p></div>
+        <div class="card"><div class="card-icon">🌙</div><h4>Evening (30–60 min)</h4><p><strong>Push to GitHub every single day.</strong> Read a blog post. Note what you didn't understand.</p></div>
+      </div>
+    </div>
+
+    <!-- SECTION 20 -->
+    <div class="section" id="s20">
+      <div class="section-header">
+        <span class="section-num">SECTION 20</span>
+        <h2>📋 Cheat Sheets & Quick Revision</h2>
+      </div>
+
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <div class="cheat-title">NumPy Essentials</div>
+          <div class="cheat-body"><pre><code class="language-python">np.array([1,2,3])         # From list
+np.zeros((3,4))           # All zeros
+np.random.randn(3,3)      # Normal random
+a.shape; a.reshape(-1,4)  # Shape & reshape
+a.sum(axis=0)             # Column sums
+a.mean(axis=1)            # Row means
+a[a > 5]                  # Boolean index
+np.dot(A, B); A @ B       # Matrix multiply</code></pre>
+          </div>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-title">Pandas Essentials</div>
+          <div class="cheat-body"><pre><code class="language-python">pd.read_csv("f.csv")
+df.head(); df.describe()
+df.isnull().sum()
+df[df["col"] > 5]
+df.query("col == 'A'")
+df["col"].fillna(df["col"].mean())
+pd.get_dummies(df, columns=["cat"])
+df.groupby("col")["y"].mean()</code></pre>
+          </div>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-title">Scikit-learn Template</div>
+          <div class="cheat-body"><pre><code class="language-python">X_train,X_test,y_train,y_test = \
+  train_test_split(X,y,test_size=0.2)
+scaler = StandardScaler()
+X_tr = scaler.fit_transform(X_train)
+X_te = scaler.transform(X_test)
+model.fit(X_tr, y_train)
+y_pred = model.predict(X_te)
+print(classification_report(y_test,y_pred))</code></pre>
+          </div>
+        </div>
+        <div class="cheat-card">
+          <div class="cheat-title">ML Formulas</div>
+          <div class="cheat-body"><pre><code class="language-python"># Accuracy  = (TP+TN)/(TP+TN+FP+FN)
+# Precision = TP/(TP+FP)
+# Recall    = TP/(TP+FN)
+# F1        = 2*(P*R)/(P+R)
+# MSE       = mean((y - y_pred)**2)
+# RMSE      = sqrt(MSE)
+# R²        = 1 - SS_res/SS_tot
+# sigmoid   = 1/(1+exp(-z))
+# GD update: w = w - lr * grad_L</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <h3>Common Import Block</h3>
+      <div class="code-block">
+        <div class="code-header"><div class="dots"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span></div><span class="code-lang">python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+        <pre><code class="language-python">import numpy as np, pandas as pd
+import matplotlib.pyplot as plt, seaborn as sns
+sns.set_theme(style="whitegrid")
+
+from sklearn.model_selection import train_test_split, cross_val_score, GridSearchCV
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LinearRegression, LogisticRegression, Ridge
+from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor, GradientBoostingClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.cluster import KMeans
+from sklearn.metrics import (accuracy_score, precision_score, recall_score,
+                              f1_score, mean_squared_error, r2_score,
+                              classification_report, confusion_matrix, roc_auc_score)
+import tensorflow as tf
+from tensorflow import keras
+from tensorflow.keras import layers
+
+SEED = 42
+import random; random.seed(SEED); np.random.seed(SEED); tf.random.set_seed(SEED)</code></pre>
+      </div>
+    </div>
+
+    <!-- SECTION 21 -->
+    <div class="section" id="s21">
+      <div class="section-header">
+        <span class="section-num">SECTION 21</span>
+        <h2>⭐ Expert Edge — Advanced Tips</h2>
+      </div>
+
+      <h3>How to Stand Out as an Intern</h3>
+      <div class="card-grid">
+        <div class="card"><div class="card-icon">📝</div><h4>Write Documentation</h4><p>Comment your code, write README files, document your experiments. 90% of interns don't. This immediately sets you apart.</p></div>
+        <div class="card"><div class="card-icon">🧠</div><h4>Ask Smart Questions</h4><p>Try for 30 min first. Then ask: "I tried X and Y. I think the issue is Z. Can you help verify?" Shows independence + initiative.</p></div>
+        <div class="card"><div class="card-icon">💼</div><h4>Learn the Business</h4><p>Understanding WHY you're building a model makes your feature engineering 10x better. Bridge technical and business thinking.</p></div>
+        <div class="card"><div class="card-icon">📊</div><h4>Track Experiments</h4><p>Log every model: parameters, metrics, notes. Use MLflow or even a spreadsheet. Never lose context on what you tried.</p></div>
+        <div class="card"><div class="card-icon">🎤</div><h4>Communicate Clearly</h4><p>Translate "87% F1 score" to "for every 100 fraud cases, our system catches 87." Non-technical stakeholders must understand.</p></div>
+        <div class="card"><div class="card-icon">🔍</div><h4>Own Your Work</h4><p>When you find a bug or suboptimal approach, flag it and propose a fix proactively. Don't just code what you're told.</p></div>
+      </div>
+
+      <h3>Critical Mistakes to Avoid</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Mistake</th><th>Consequence</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Not scaling features</td><td>KNN, SVM, Neural Nets perform terribly</td><td>Always scale for distance-based algorithms</td></tr>
+            <tr><td>Data leakage</td><td>Falsely high test accuracy; fails in production</td><td>Use Pipeline; fit scalers only on train data</td></tr>
+            <tr><td>Ignoring class imbalance</td><td>Model predicts majority class only</td><td>Use class_weight="balanced" or SMOTE</td></tr>
+            <tr><td>No random seed</td><td>Non-reproducible results</td><td>Set SEED=42 everywhere at top of notebook</td></tr>
+            <tr><td>Single train/test split</td><td>Results depend on lucky/unlucky split</td><td>Use 5-fold cross-validation</td></tr>
+            <tr><td>Not saving the scaler</td><td>Can't make predictions in production</td><td>Save scaler WITH model using Pipeline</td></tr>
+            <tr><td>Committing large files to Git</td><td>Slow, bloated repository</td><td>Use .gitignore for *.pkl, *.csv, venv/</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Learning Strategy — The 70-20-10 Rule</h3>
+      <div class="info-box note">
+        <span class="box-icon">🎓</span>
+        <div class="box-content">
+          <div class="box-title">How Experts Actually Learn</div>
+          <p><strong>70%</strong> from doing (coding projects, building things from scratch)<br/>
+          <strong>20%</strong> from others (code review, reading GitHub repos, mentorship)<br/>
+          <strong>10%</strong> from formal learning (books, lectures, tutorials)</p>
+        </div>
+      </div>
+
+      <h3>Best Free Resources</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Resource</th><th>Best For</th></tr></thead>
+          <tbody>
+            <tr><td>fast.ai</td><td>Practical deep learning, top-down approach, excellent for beginners</td></tr>
+            <tr><td>StatQuest (YouTube)</td><td>Statistics & ML explained visually — best ML channel on YouTube</td></tr>
+            <tr><td>Kaggle Learn</td><td>Free micro-courses + real datasets + competitions</td></tr>
+            <tr><td>scikit-learn docs</td><td>Best ML documentation ever written — read examples carefully</td></tr>
+            <tr><td>TensorFlow tutorials</td><td>Official deep learning guide with executable Colab notebooks</td></tr>
+            <tr><td>distill.pub</td><td>Beautiful, interactive deep learning explanations</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Final message -->
+      <div style="background:linear-gradient(135deg,#060d1f,#0f1f3d);border-radius:16px;padding:40px;margin-top:40px;text-align:center;position:relative;overflow:hidden;">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(0,212,255,0.1),transparent);pointer-events:none;"></div>
+        <div style="font-size:40px;margin-bottom:16px">🎓</div>
+        <h3 style="font-family:'Sora',sans-serif;font-size:22px;color:#fff;margin-bottom:16px;font-weight:700">A Final Word From Your Mentor</h3>
+        <p style="color:rgba(255,255,255,0.65);max-width:600px;margin:0 auto 20px;line-height:1.8;font-size:15px">
+          The path from beginner to confident ML intern is not about knowing every algorithm. It's about <strong style="color:var(--accent)">building the habit of coding every day</strong>, understanding the WHY behind every technique, and being honest about what you don't know yet.
+        </p>
+        <p style="color:rgba(255,255,255,0.45);font-size:14px;margin-bottom:24px">
+          Your first model will be bad. Your first README will be terrible. Your first code review will have 50 comments. <br/>
+          <strong style="color:#fff">That's fine. Every expert was once where you are now.</strong>
+        </p>
+        <div style="background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.2);border-radius:10px;padding:16px;display:inline-block;">
+          <span style="font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:15px;font-weight:700">
+            Close this manual. Open your code editor. Start building. 🚀
+          </span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+</div><!-- end main -->
+
+<!-- Back to top -->
+<a href="#" class="back-top" title="Back to top">↑</a>
+
+<script>
+hljs.highlightAll();
+
+function setActive(el) {
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+  const label = el.querySelector('.nav-label');
+  if (label) document.getElementById('currentSection').textContent = label.textContent;
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('code');
+  navigator.clipboard.writeText(pre.innerText).then(() => {
+    btn.textContent = 'Copied!';
+    btn.style.color = '#10b981';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.style.color = ''; }, 2000);
+  });
+}
+
+function filterNav(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.nav-item').forEach(item => {
+    const text = item.textContent.toLowerCase();
+    item.style.display = (!q || text.includes(q)) ? '' : 'none';
+  });
+}
+
+// Scrollspy
+const sections = document.querySelectorAll('.section[id]');
+const navItems = document.querySelectorAll('.nav-item');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navItems.forEach(item => {
+        item.classList.toggle('active', item.getAttribute('href') === '#' + id);
+      });
+      const active = [...navItems].find(i => i.getAttribute('href') === '#' + id);
+      if (active) {
+        const label = active.querySelector('.nav-label');
+        if (label) document.getElementById('currentSection').textContent = label.textContent;
+        active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    }
+  });
+}, { rootMargin: '-20% 0px -75% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

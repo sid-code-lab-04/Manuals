@@ -1,0 +1,2689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L1 Support Engineer — Complete Training Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1f2937;
+    --border: #30363d;
+    --accent: #f97316;
+    --accent2: #fb923c;
+    --accent-soft: rgba(249,115,22,0.12);
+    --green: #22c55e;
+    --green-soft: rgba(34,197,94,0.12);
+    --blue: #38bdf8;
+    --blue-soft: rgba(56,189,248,0.12);
+    --red: #f87171;
+    --red-soft: rgba(248,113,113,0.12);
+    --yellow: #fbbf24;
+    --yellow-soft: rgba(251,191,36,0.12);
+    --purple: #a78bfa;
+    --purple-soft: rgba(167,139,250,0.12);
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --text3: #6e7681;
+    --sidebar-w: 290px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: var(--sidebar-w);
+    min-height: 100vh;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    top: 0; left: 0;
+    overflow-y: auto;
+    z-index: 100;
+    padding-bottom: 40px;
+  }
+  .sidebar-header {
+    padding: 24px 20px 18px;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0;
+    background: var(--bg2);
+    z-index: 10;
+  }
+  .sidebar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .sidebar-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .sidebar-subtitle { font-size: 11px; color: var(--text3); margin-top: 4px; letter-spacing: 0.3px; }
+  .sidebar-nav { padding: 12px 0; }
+  .nav-section-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 10px 20px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+  }
+  .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.04); border-left-color: var(--accent); }
+  .nav-item.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 600; }
+  .nav-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    min-width: 20px;
+  }
+  .nav-item.active .nav-num { color: var(--accent); }
+
+  /* MAIN */
+  #main {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 0 0 80px;
+    max-width: calc(100vw - var(--sidebar-w));
+  }
+  .page-hero {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 40%, #1a1f2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 60px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+  .hero-title em { color: var(--accent); font-style: italic; }
+  .hero-desc { color: var(--text2); font-size: 16px; max-width: 620px; line-height: 1.7; margin-bottom: 28px; }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { display: flex; flex-direction: column; gap: 2px; }
+  .hero-stat-num { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--accent); }
+  .hero-stat-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SECTIONS */
+  .section {
+    padding: 56px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-top: 6px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .section-subtitle { color: var(--text2); font-size: 15px; margin-top: 6px; }
+
+  h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 36px 0 14px;
+    padding-left: 14px;
+    border-left: 3px solid var(--accent);
+  }
+  h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent2);
+    margin: 24px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  p { color: var(--text2); margin-bottom: 14px; }
+  strong { color: var(--text); font-weight: 600; }
+  em { color: var(--accent2); font-style: normal; }
+
+  ul, ol { padding-left: 0; margin-bottom: 16px; }
+  li {
+    color: var(--text2);
+    margin-bottom: 7px;
+    padding-left: 24px;
+    position: relative;
+    list-style: none;
+  }
+  ul li::before {
+    content: '▸';
+    color: var(--accent);
+    position: absolute;
+    left: 6px;
+    font-size: 11px;
+    top: 3px;
+  }
+  ol { counter-reset: ol-counter; }
+  ol li { counter-increment: ol-counter; }
+  ol li::before {
+    content: counter(ol-counter) '.';
+    color: var(--accent);
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    top: 3px;
+  }
+  li strong { color: var(--text); }
+
+  /* CODE */
+  code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    background: var(--bg3);
+    color: var(--green);
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    overflow-x: auto;
+    margin: 18px 0;
+    position: relative;
+  }
+  pre::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--border);
+    color: var(--text3);
+    font-size: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 3px 10px;
+    border-radius: 0 9px 0 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text2);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre;
+  }
+  .cmd { color: var(--blue); }
+  .cmt { color: var(--text3); }
+  .kw  { color: var(--purple); }
+  .str { color: var(--green); }
+  .num { color: var(--yellow); }
+
+  /* CALLOUTS */
+  .callout {
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-title { font-weight: 700; font-size: 14px; margin-bottom: 5px; }
+  .callout-text { font-size: 13.5px; color: var(--text2); line-height: 1.65; }
+  .callout-text strong { color: var(--text); }
+  .tip  { background: var(--green-soft);  border: 1px solid rgba(34,197,94,0.3);  }
+  .tip  .callout-title  { color: var(--green); }
+  .warn { background: var(--yellow-soft); border: 1px solid rgba(251,191,36,0.3); }
+  .warn .callout-title  { color: var(--yellow); }
+  .info { background: var(--blue-soft);   border: 1px solid rgba(56,189,248,0.3);  }
+  .info .callout-title  { color: var(--blue); }
+  .danger { background: var(--red-soft);  border: 1px solid rgba(248,113,113,0.3); }
+  .danger .callout-title { color: var(--red); }
+  .expert { background: var(--purple-soft); border: 1px solid rgba(167,139,250,0.3); }
+  .expert .callout-title { color: var(--purple); }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; margin: 20px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--bg3); }
+  th {
+    padding: 12px 16px;
+    text-align: left;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 11px 16px;
+    color: var(--text2);
+    border-bottom: 1px solid rgba(48,54,61,0.5);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  td strong { color: var(--text); }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--accent); }
+  .card-icon { font-size: 24px; margin-bottom: 10px; }
+  .card-title { font-weight: 700; font-size: 14px; color: var(--text); margin-bottom: 8px; }
+  .card-body { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* STEPS */
+  .steps { margin: 20px 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .step::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 40px;
+    bottom: -16px;
+    width: 2px;
+    background: var(--border);
+  }
+  .step:last-child::before { display: none; }
+  .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .step-content { flex: 1; padding-top: 6px; padding-bottom: 10px; }
+  .step-title { font-weight: 700; color: var(--text); font-size: 14px; margin-bottom: 5px; }
+  .step-body { font-size: 13.5px; color: var(--text2); line-height: 1.65; }
+  .step-body code { font-size: 12px; }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin: 0 2px;
+  }
+  .badge-green  { background: var(--green-soft);  color: var(--green);  border: 1px solid rgba(34,197,94,0.3); }
+  .badge-orange { background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(249,115,22,0.3); }
+  .badge-red    { background: var(--red-soft);    color: var(--red);    border: 1px solid rgba(248,113,113,0.3); }
+  .badge-blue   { background: var(--blue-soft);   color: var(--blue);   border: 1px solid rgba(56,189,248,0.3); }
+  .badge-purple { background: var(--purple-soft); color: var(--purple); border: 1px solid rgba(167,139,250,0.3); }
+  .badge-yellow { background: var(--yellow-soft); color: var(--yellow); border: 1px solid rgba(251,191,36,0.3); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 30px 0; }
+
+  /* SCENARIO CARD */
+  .scenario {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+  .scenario-header {
+    background: var(--bg3);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .scenario-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(249,115,22,0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .scenario-title { font-weight: 700; color: var(--text); font-size: 15px; }
+  .scenario-body { padding: 20px; }
+  .scenario-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px 16px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    align-items: baseline;
+  }
+  .scenario-label { color: var(--text3); font-weight: 600; text-transform: uppercase; font-size: 10px; letter-spacing: 1px; padding-top: 3px; }
+  .scenario-value { color: var(--text2); line-height: 1.6; }
+
+  /* Q&A */
+  .qa-item { margin-bottom: 24px; }
+  .qa-q {
+    background: var(--bg3);
+    border-left: 4px solid var(--blue);
+    padding: 13px 16px;
+    border-radius: 0 8px 0 0;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 0;
+  }
+  .qa-a {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-top: none;
+    padding: 14px 16px;
+    border-radius: 0 0 8px 8px;
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+  .qa-a strong { color: var(--green); }
+
+  /* CHEATSHEET */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .cheat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .cheat-header {
+    background: var(--bg3);
+    padding: 10px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .cheat-body { padding: 14px 16px; }
+  .cheat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 10px;
+    margin-bottom: 6px;
+    align-items: center;
+  }
+  .cheat-cmd { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--green); }
+  .cheat-desc { font-size: 12px; color: var(--text3); }
+
+  /* ROADMAP */
+  .roadmap { margin: 24px 0; }
+  .roadmap-week {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .roadmap-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(249,115,22,0.3);
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    min-width: 80px;
+    text-align: center;
+    font-weight: 700;
+  }
+  .roadmap-content { flex: 1; }
+  .roadmap-title { font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .roadmap-items { font-size: 13.5px; color: var(--text2); }
+
+  /* PRIORITY TABLE */
+  .p1 { color: var(--red); font-weight: 700; }
+  .p2 { color: var(--yellow); font-weight: 700; }
+  .p3 { color: var(--blue); font-weight: 700; }
+  .p4 { color: var(--green); font-weight: 700; }
+
+  /* PROGRESS BAR */
+  .progress-item { margin-bottom: 14px; }
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 13px; }
+  .progress-label span:first-child { color: var(--text); }
+  .progress-label span:last-child { color: var(--text3); font-family: 'IBM Plex Mono', monospace; font-size: 11px; }
+  .progress-bar { height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+
+  /* DECISION TREE */
+  .dtree {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    font-size: 13.5px;
+    line-height: 1.8;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text2);
+  }
+  .dtree .node { color: var(--text); font-weight: 600; }
+  .dtree .yes  { color: var(--green); }
+  .dtree .no   { color: var(--red); }
+  .dtree .action { color: var(--accent); }
+  .dtree .indent1 { margin-left: 24px; }
+  .dtree .indent2 { margin-left: 48px; }
+  .dtree .indent3 { margin-left: 72px; }
+
+  /* FLOW */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .flow-item {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 600;
+    text-align: center;
+    min-width: 100px;
+  }
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 20px;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+
+  /* TEMPLATE */
+  .template {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 10px 10px 0;
+    padding: 20px 22px;
+    margin: 18px 0;
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.8;
+  }
+  .template-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .tmpl-field { color: var(--yellow); }
+  .tmpl-note { color: var(--text3); font-style: italic; font-size: 12px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    #sidebar { transform: translateX(-100%); }
+    #main { margin-left: 0; max-width: 100%; }
+    .section { padding: 36px 24px; }
+    .page-hero { padding: 40px 24px; }
+    .hero-title { font-size: 34px; }
+  }
+
+  /* SCROLL */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  /* ANCHOR OFFSET */
+  .anchor-target { scroll-margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-badge">📘 Training Manual</div>
+    <div class="sidebar-title">L1 Support Engineer<br>Complete Guide</div>
+    <div class="sidebar-subtitle">15 Sections · Job-Ready · Expert Level</div>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section-label">Foundation</div>
+    <a class="nav-item" href="#s1"><span class="nav-num">01</span> Role Understanding</a>
+    <a class="nav-item" href="#s2"><span class="nav-num">02</span> Technical Foundations</a>
+    <div class="nav-section-label">Daily Work</div>
+    <a class="nav-item" href="#s3"><span class="nav-num">03</span> Daily L1 Tasks</a>
+    <a class="nav-item" href="#s4"><span class="nav-num">04</span> Ticketing Systems</a>
+    <a class="nav-item" href="#s5"><span class="nav-num">05</span> Monitoring & Alerts</a>
+    <div class="nav-section-label">Process</div>
+    <a class="nav-item" href="#s6"><span class="nav-num">06</span> Troubleshooting Framework</a>
+    <a class="nav-item" href="#s7"><span class="nav-num">07</span> Escalation Process</a>
+    <a class="nav-item" href="#s8"><span class="nav-num">08</span> Documentation</a>
+    <div class="nav-section-label">Skills & Tools</div>
+    <a class="nav-item" href="#s9"><span class="nav-num">09</span> Soft Skills</a>
+    <a class="nav-item" href="#s10"><span class="nav-num">10</span> Tools & Technologies</a>
+    <div class="nav-section-label">Career</div>
+    <a class="nav-item" href="#s11"><span class="nav-num">11</span> Real-World Scenarios</a>
+    <a class="nav-item" href="#s12"><span class="nav-num">12</span> Interview Preparation</a>
+    <a class="nav-item" href="#s13"><span class="nav-num">13</span> Hands-On Practice Plan</a>
+    <a class="nav-item" href="#s14"><span class="nav-num">14</span> Cheat Sheets</a>
+    <a class="nav-item" href="#s15"><span class="nav-num">15</span> Advanced Tips</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-eyebrow">// Complete Training Manual · L1 IT Support Engineer</div>
+  <h1 class="hero-title">From <em>Zero</em> to<br>Job-Ready L1 Engineer</h1>
+  <p class="hero-desc">A comprehensive, expert-crafted training manual covering everything from absolute basics to advanced real-world scenarios. Built for beginners, refined for professionals.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span class="hero-stat-num">15</span><span class="hero-stat-label">Core Sections</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">10+</span><span class="hero-stat-label">Case Studies</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">60</span><span class="hero-stat-label">Day Roadmap</span></div>
+    <div class="hero-stat"><span class="hero-stat-num">A→Z</span><span class="hero-stat-label">Coverage</span></div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: ROLE UNDERSTANDING -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div>
+      <div class="section-title">Role Understanding</div>
+      <div class="section-subtitle">The big picture — what you actually do, where you fit, and how a day looks</div>
+    </div>
+  </div>
+
+  <h3>What Does an L1 Support Engineer Actually Do?</h3>
+  <p>Think of an L1 Support Engineer as the <strong>front desk of a hospital</strong>. When someone walks in with a problem, the front desk staff assesses the situation, handles minor issues (like directing someone to a waiting room), and calls for a specialist when things get serious. You are that first line of defence in IT.</p>
+
+  <div class="callout info">
+    <span class="callout-icon">💡</span>
+    <div class="callout-body">
+      <div class="callout-title">Analogy That Sticks</div>
+      <div class="callout-text">L1 is to IT what a <strong>General Practitioner (GP)</strong> is to medicine. You handle 80% of all cases. The remaining 20% go to specialists (L2/L3). Your job is speed, accuracy, and knowing your limits.</div>
+    </div>
+  </div>
+
+  <p><strong>In a typical day, an L1 engineer:</strong></p>
+  <ul>
+    <li>Answers incoming calls, emails, and live chats from users with IT problems</li>
+    <li>Logs every interaction as a ticket in the ticketing system (ServiceNow, Jira, Freshdesk, etc.)</li>
+    <li>Resets passwords, unlocks accounts, and sets up new users</li>
+    <li>Helps users install software, configure applications, and connect to printers/networks</li>
+    <li>Runs basic diagnostics (ping tests, checking disk space, restarting services)</li>
+    <li>Monitors system dashboards for alerts (CPU spikes, low disk space)</li>
+    <li>Escalates unresolvable issues to L2/L3 with full context</li>
+    <li>Documents every resolution in the knowledge base</li>
+  </ul>
+
+  <h3>The IT Support Hierarchy (L1 → L2 → L3)</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Level</th><th>Who</th><th>What They Handle</th><th>Response Time</th><th>Tools</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong class="p1">L1</strong></td>
+          <td>Help Desk / Service Desk Engineer</td>
+          <td>Password resets, account setup, basic software install, printer issues, FAQ-level problems</td>
+          <td>Minutes to 1 hour</td>
+          <td>Ticketing tool, remote desktop, basic CLI</td>
+        </tr>
+        <tr>
+          <td><strong class="p2">L2</strong></td>
+          <td>Technical Support Specialist</td>
+          <td>Complex software issues, OS-level debugging, advanced network config, hardware replacement</td>
+          <td>Hours to 1 day</td>
+          <td>Advanced diagnostic tools, system admin access</td>
+        </tr>
+        <tr>
+          <td><strong class="p3">L3</strong></td>
+          <td>Senior Engineer / Architect / Developer</td>
+          <td>Root cause analysis, infrastructure issues, code-level bugs, vendor escalations</td>
+          <td>Hours to days</td>
+          <td>Full system access, vendor support, code repos</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠️</span>
+    <div class="callout-body">
+      <div class="callout-title">Key Insight</div>
+      <div class="callout-text">L1 resolves approximately <strong>70–80% of all issues</strong> without escalation. Your goal is fast, first-contact resolution (FCR). The better your FCR rate, the more valuable you are.</div>
+    </div>
+  </div>
+
+  <h3>Real-Life Workflow of a Support Ticket</h3>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">User Reports Issue</div>
+        <div class="step-body">User calls/emails/chats: <em>"My laptop won't connect to the office Wi-Fi."</em><br>You greet them professionally, gather their name, employee ID, device info, and OS version.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Log the Ticket</div>
+        <div class="step-body">Open your ticketing tool (e.g., ServiceNow). Create a ticket with: user name, contact, issue description, device details, priority level, and timestamp.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Initial Diagnosis</div>
+        <div class="step-body">Ask guided questions: "Did it ever work?" "Any recent changes?" "Any error messages?" Check the knowledge base for known solutions.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Attempt Resolution</div>
+        <div class="step-body">Follow SOP (Standard Operating Procedure). Example: Forget network → re-connect → check IP assignment (<code>ipconfig</code>) → restart network adapter.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Verify Fix</div>
+        <div class="step-body">Ask user to confirm the issue is resolved. Do not close the ticket until they confirm. Run a test if needed (e.g., ping 8.8.8.8).</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">Document & Close</div>
+        <div class="step-body">Update ticket: root cause, steps taken, resolution. Add to knowledge base if it's a new issue. Close ticket and send closure email.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-content">
+        <div class="step-title">Escalate if Needed</div>
+        <div class="step-body">If unresolved after standard steps, escalate to L2 with full ticket history, steps attempted, error messages, and urgency level.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: TECHNICAL FOUNDATIONS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div>
+      <div class="section-title">Core Technical Foundations</div>
+      <div class="section-subtitle">OS, hardware, and networking — from scratch to practical mastery</div>
+    </div>
+  </div>
+
+  <h3>2.1 Operating Systems</h3>
+
+  <h4>🪟 Windows — The Basics</h4>
+  <p>Windows is the most common OS in corporate environments. As an L1 engineer, you'll spend most of your time here. Think of Windows as a city — the OS is the city infrastructure, and apps are buildings. When something breaks, you fix the infrastructure, not just the building.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Windows Concept</th><th>What It Is</th><th>Why L1 Needs It</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Control Panel / Settings</strong></td><td>Central hub for system configuration</td><td>Configure user accounts, display, network, printers</td></tr>
+        <tr><td><strong>Task Manager</strong></td><td>Shows running processes, CPU/RAM usage</td><td>Kill hung processes, check resource usage</td></tr>
+        <tr><td><strong>Device Manager</strong></td><td>Lists all hardware drivers</td><td>Identify driver issues (yellow ⚠️ = problem)</td></tr>
+        <tr><td><strong>Event Viewer</strong></td><td>System log of errors and warnings</td><td>Find root cause of crashes or errors</td></tr>
+        <tr><td><strong>Services.msc</strong></td><td>List of Windows background services</td><td>Start/stop/restart services (e.g., Print Spooler)</td></tr>
+        <tr><td><strong>Registry Editor (regedit)</strong></td><td>Database of system settings</td><td>Advanced fixes — only with caution</td></tr>
+        <tr><td><strong>Group Policy (gpedit.msc)</strong></td><td>System policy management</td><td>L2+ mostly, but L1 should know what it is</td></tr>
+        <tr><td><strong>Active Directory</strong></td><td>Centralised user/device management</td><td>Reset passwords, unlock accounts, manage groups</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Windows Admin Tools — Practical Commands</h4>
+<pre data-label="CMD / PowerShell">
+<code><span class="cmt"># System Information</span>
+<span class="cmd">systeminfo</span>              <span class="cmt"># Full system details (OS, RAM, uptime)</span>
+<span class="cmd">msinfo32</span>               <span class="cmt"># Opens System Information GUI</span>
+<span class="cmd">winver</span>                 <span class="cmt"># Shows Windows version</span>
+
+<span class="cmt"># Disk and Storage</span>
+<span class="cmd">diskpart</span>               <span class="cmt"># Disk partitioning tool</span>
+<span class="cmd">chkdsk C: /f /r</span>        <span class="cmt"># Check and repair disk errors</span>
+<span class="cmd">cleanmgr</span>               <span class="cmt"># Disk Cleanup utility</span>
+
+<span class="cmt"># Network</span>
+<span class="cmd">ipconfig /all</span>          <span class="cmt"># Full network adapter info</span>
+<span class="cmd">ipconfig /flushdns</span>     <span class="cmt"># Clear DNS cache</span>
+<span class="cmd">ipconfig /release</span>      <span class="cmt"># Release IP address</span>
+<span class="cmd">ipconfig /renew</span>        <span class="cmt"># Renew IP from DHCP server</span>
+<span class="cmd">netstat -ano</span>           <span class="cmt"># Show active connections + PIDs</span>
+<span class="cmd">ping 8.8.8.8</span>           <span class="cmt"># Test internet connectivity</span>
+<span class="cmd">tracert google.com</span>     <span class="cmt"># Trace route to destination</span>
+<span class="cmd">nslookup google.com</span>    <span class="cmt"># DNS lookup</span>
+
+<span class="cmt"># User Management</span>
+<span class="cmd">net user</span>               <span class="cmt"># List local users</span>
+<span class="cmd">net user username /active:yes</span>   <span class="cmt"># Enable a user account</span>
+<span class="cmd">net localgroup administrators</span>  <span class="cmt"># List admins</span>
+
+<span class="cmt"># Services</span>
+<span class="cmd">net start "Print Spooler"</span>       <span class="cmt"># Start a service</span>
+<span class="cmd">net stop  "Print Spooler"</span>       <span class="cmt"># Stop a service</span>
+<span class="cmd">sc query type= all</span>     <span class="cmt"># List all services and status</span>
+
+<span class="cmt"># Processes</span>
+<span class="cmd">tasklist</span>               <span class="cmt"># List running processes</span>
+<span class="cmd">taskkill /PID 1234 /F</span>  <span class="cmt"># Force kill a process by PID</span>
+
+<span class="cmt"># File System</span>
+<span class="cmd">sfc /scannow</span>           <span class="cmt"># System File Checker - repairs corrupt files</span>
+<span class="cmd">DISM /Online /Cleanup-Image /RestoreHealth</span>   <span class="cmt"># Repair Windows image</span>
+</code></pre>
+
+  <h4>Common Windows Issues & L1 Fixes</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Issue</th><th>Likely Cause</th><th>L1 Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Slow computer</td><td>Too many startup programs, low RAM, full disk</td><td>Task Manager → Startup tab → disable unnecessary items; run Disk Cleanup</td></tr>
+        <tr><td>Blue Screen (BSOD)</td><td>Driver issue, RAM failure, system file corruption</td><td>Note error code; run <code>sfc /scannow</code>; check Event Viewer; escalate if recurring</td></tr>
+        <tr><td>App won't open</td><td>Corrupt install, missing DLL, permission issue</td><td>Restart app; run as admin; reinstall; check Event Viewer for specific error</td></tr>
+        <tr><td>Can't print</td><td>Print Spooler stopped, wrong driver, offline printer</td><td>Restart Print Spooler; check printer status; reinstall driver</td></tr>
+        <tr><td>Windows Update stuck</td><td>Update service issue, download error</td><td>Restart Windows Update service; run Windows Update troubleshooter</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <h4>🐧 Linux — Essential Knowledge for L1</h4>
+  <p>Linux powers most servers, network devices, and increasingly end-user machines. You don't need to be a Linux expert at L1, but you need to navigate it confidently.</p>
+
+  <p><strong>Analogy:</strong> Linux is like a kitchen where everything is open — you can modify any ingredient. Windows is like a restaurant meal — pre-packaged and polished. Linux gives you full control but requires more knowledge.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Directory</th><th>Purpose</th><th>Analogy</th></tr></thead>
+      <tbody>
+        <tr><td><code>/</code></td><td>Root — top of the file system</td><td>C:\ in Windows</td></tr>
+        <tr><td><code>/home</code></td><td>User home directories</td><td>C:\Users\</td></tr>
+        <tr><td><code>/etc</code></td><td>System configuration files</td><td>Windows Registry / Control Panel</td></tr>
+        <tr><td><code>/var/log</code></td><td>Log files (system, app, auth)</td><td>Windows Event Viewer logs</td></tr>
+        <tr><td><code>/tmp</code></td><td>Temporary files</td><td>C:\Windows\Temp</td></tr>
+        <tr><td><code>/bin</code> & <code>/usr/bin</code></td><td>Essential commands/programs</td><td>C:\Windows\System32</td></tr>
+        <tr><td><code>/proc</code></td><td>Virtual filesystem — running processes</td><td>Task Manager data</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<pre data-label="Linux Commands">
+<code><span class="cmt"># Navigation</span>
+<span class="cmd">pwd</span>                    <span class="cmt"># Print working directory (where am I?)</span>
+<span class="cmd">ls -la</span>                 <span class="cmt"># List all files with permissions</span>
+<span class="cmd">cd /var/log</span>            <span class="cmt"># Change directory</span>
+<span class="cmd">mkdir foldername</span>       <span class="cmt"># Make directory</span>
+
+<span class="cmt"># File Operations</span>
+<span class="cmd">cat filename.txt</span>       <span class="cmt"># Display file contents</span>
+<span class="cmd">tail -f /var/log/syslog</span>  <span class="cmt"># Live-view log file</span>
+<span class="cmd">grep "error" syslog</span>   <span class="cmt"># Search for "error" in log</span>
+<span class="cmd">cp source dest</span>         <span class="cmt"># Copy file</span>
+<span class="cmd">mv source dest</span>         <span class="cmt"># Move/rename file</span>
+<span class="cmd">rm filename</span>            <span class="cmt"># Delete file (irreversible!)</span>
+
+<span class="cmt"># System Info</span>
+<span class="cmd">uname -a</span>               <span class="cmt"># OS and kernel info</span>
+<span class="cmd">df -h</span>                  <span class="cmt"># Disk usage (human-readable)</span>
+<span class="cmd">free -h</span>                <span class="cmt"># RAM usage</span>
+<span class="cmd">top</span>                    <span class="cmt"># Live process monitor (like Task Manager)</span>
+<span class="cmd">htop</span>                   <span class="cmt"># Better version of top</span>
+<span class="cmd">uptime</span>                 <span class="cmt"># How long system has been running</span>
+<span class="cmd">who</span>                    <span class="cmt"># Who is logged in</span>
+
+<span class="cmt"># Processes</span>
+<span class="cmd">ps aux</span>                 <span class="cmt"># All running processes</span>
+<span class="cmd">kill -9 PID</span>            <span class="cmt"># Force kill process</span>
+<span class="cmd">pkill firefox</span>          <span class="cmt"># Kill by name</span>
+
+<span class="cmt"># Permissions</span>
+<span class="cmd">chmod 755 script.sh</span>    <span class="cmt"># rwx for owner, r-x for others</span>
+<span class="cmd">chown user:group file</span>  <span class="cmt"># Change file ownership</span>
+
+<span class="cmt"># Network</span>
+<span class="cmd">ip addr show</span>           <span class="cmt"># IP address info (like ipconfig)</span>
+<span class="cmd">ping -c 4 8.8.8.8</span>     <span class="cmt"># Ping 4 times</span>
+<span class="cmd">ss -tuln</span>               <span class="cmt"># Open ports and listening services</span>
+<span class="cmd">curl -I google.com</span>     <span class="cmt"># HTTP header check</span>
+
+<span class="cmt"># Services (systemd)</span>
+<span class="cmd">systemctl status nginx</span>         <span class="cmt"># Check service status</span>
+<span class="cmd">systemctl restart nginx</span>        <span class="cmt"># Restart service</span>
+<span class="cmd">systemctl enable nginx</span>         <span class="cmt"># Start on boot</span>
+<span class="cmd">journalctl -u nginx --since today</span>  <span class="cmt"># View service logs</span>
+</code></pre>
+
+  <h4>Linux File Permissions — Demystified</h4>
+  <div class="callout info">
+    <span class="callout-icon">🔐</span>
+    <div class="callout-body">
+      <div class="callout-title">Read This Like a Sentence</div>
+      <div class="callout-text">When you see <code>-rwxr-xr--</code> on a file:<br>
+      <strong>Position 1</strong> = File type (<code>-</code>=file, <code>d</code>=directory)<br>
+      <strong>Positions 2–4</strong> = Owner permissions (rwx = read, write, execute)<br>
+      <strong>Positions 5–7</strong> = Group permissions (r-x = read, no write, execute)<br>
+      <strong>Positions 8–10</strong> = Others permissions (r-- = read only)<br><br>
+      <strong>chmod 755</strong> = Owner: 7(rwx), Group: 5(r-x), Others: 5(r-x)</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>2.2 Hardware Fundamentals</h3>
+  <p>You don't need to build computers, but you need to know what each component does so you can diagnose failures and talk intelligently to users and vendors.</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">CPU (Processor)</div>
+      <div class="card-body">The "brain" of the computer. Executes all instructions. High CPU usage (>90% sustained) = slowness. Check Task Manager → Performance → CPU. <strong>L1 fix:</strong> Kill hanging processes, check for malware, escalate if hardware-level.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💾</div>
+      <div class="card-title">RAM (Memory)</div>
+      <div class="card-body">Short-term "working memory." Low RAM = apps slow down or crash. Check: Task Manager → Performance → Memory. <strong>L1 fix:</strong> Close unnecessary apps, restart, check which process uses most RAM.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">💿</div>
+      <div class="card-title">Hard Disk / SSD</div>
+      <div class="card-body">Long-term storage. HDD = mechanical (slower, fragile). SSD = solid state (faster, durable). Full disk = major slowdowns. <strong>L1 fix:</strong> Run Disk Cleanup, uninstall unused apps, advise upgrade if &lt;10% free.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🖥️</div>
+      <div class="card-title">Peripherals</div>
+      <div class="card-body">Keyboard, mouse, monitor, printer, webcam. Most issues = driver problems or cable issues. <strong>L1 fix:</strong> Unplug/replug, update driver via Device Manager, test on another port/machine.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔌</div>
+      <div class="card-title">Network Interface Card (NIC)</div>
+      <div class="card-body">Physical or wireless adapter connecting PC to network. <strong>L1 fix:</strong> Disable/re-enable adapter, update drivers, check Device Manager for errors.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔋</div>
+      <div class="card-title">Power Supply (PSU)</div>
+      <div class="card-body">Powers all components. Random shutdowns/reboots can be PSU failure. <strong>L1 action:</strong> Log issue, escalate for hardware inspection or replacement.</div>
+    </div>
+  </div>
+
+  <h4>Common Hardware Failures & L1 Response</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptom</th><th>Likely Hardware</th><th>L1 Action</th><th>Escalate?</th></tr></thead>
+      <tbody>
+        <tr><td>PC won't turn on</td><td>PSU, motherboard, power cable</td><td>Check power cable, test outlet, try different power strip</td><td>Yes if hardware fault</td></tr>
+        <tr><td>Blue Screen (BSOD)</td><td>RAM, HDD, drivers</td><td>Note error code, run sfc, check Event Viewer</td><td>Yes if recurring</td></tr>
+        <tr><td>No display</td><td>Monitor, GPU, cable</td><td>Check cable, try different port (HDMI/DP), test monitor on another PC</td><td>Yes if GPU issue</td></tr>
+        <tr><td>Overheating / loud fan</td><td>CPU fan, thermal paste, vents</td><td>Check vents for dust, ensure room temp OK, report to hardware team</td><td>Yes</td></tr>
+        <tr><td>HDD clicking noise</td><td>Hard Drive failing</td><td><strong>URGENT:</strong> back up data immediately, escalate for replacement</td><td>Immediately</td></tr>
+        <tr><td>Keyboard not working</td><td>USB port, driver, keyboard</td><td>Try different USB port, test another keyboard, update/reinstall driver</td><td>If hardware dead</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>2.3 Networking Basics</h3>
+
+  <h4>The Big Picture — How the Internet Works</h4>
+  <div class="callout info">
+    <span class="callout-icon">🌐</span>
+    <div class="callout-body">
+      <div class="callout-title">Simple Analogy</div>
+      <div class="callout-text">The internet is like a massive postal system. Your <strong>IP address</strong> is your home address. <strong>DNS</strong> is the phone book (it converts names like "google.com" into IP addresses). <strong>DHCP</strong> automatically assigns you an address when you join a network. <strong>The router</strong> is your local post office that routes mail in and out.</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Concept</th><th>Full Form</th><th>What It Does</th><th>L1 Relevance</th></tr></thead>
+      <tbody>
+        <tr><td><strong>IP Address</strong></td><td>Internet Protocol Address</td><td>Unique identifier for a device on a network. Like a home address.</td><td>Run <code>ipconfig</code> to find it; needed for troubleshooting</td></tr>
+        <tr><td><strong>LAN</strong></td><td>Local Area Network</td><td>Network within one building/office. Usually fast (100Mbps–1Gbps).</td><td>Office Wi-Fi and ethernet connections</td></tr>
+        <tr><td><strong>WAN</strong></td><td>Wide Area Network</td><td>Network over large geographic areas. The internet is a WAN.</td><td>Internet connectivity issues, VPN issues</td></tr>
+        <tr><td><strong>DNS</strong></td><td>Domain Name System</td><td>Translates domain names → IP addresses. Like a phone book.</td><td>Flush DNS cache when websites don't load</td></tr>
+        <tr><td><strong>DHCP</strong></td><td>Dynamic Host Configuration Protocol</td><td>Auto-assigns IP addresses to devices joining a network.</td><td>If user can't get IP, DHCP may be down or exhausted</td></tr>
+        <tr><td><strong>Gateway</strong></td><td>Default Gateway</td><td>The router's IP — exit point from your local network to the internet.</td><td>Check if gateway is pingable when internet is down</td></tr>
+        <tr><td><strong>Subnet Mask</strong></td><td>-</td><td>Defines which IPs are on the same network. Common: 255.255.255.0</td><td>Needed for manual IP configuration</td></tr>
+        <tr><td><strong>MAC Address</strong></td><td>Media Access Control Address</td><td>Unique hardware ID of a network adapter. Never changes.</td><td>Used for network registration, DHCP reservations</td></tr>
+        <tr><td><strong>VPN</strong></td><td>Virtual Private Network</td><td>Encrypted tunnel between user and company network. Used for remote work.</td><td>Connect/disconnect; troubleshoot authentication</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>How Data Travels — The OSI Model (Simplified)</h4>
+  <p>The OSI model is a framework for understanding how data travels from your browser to a server. As L1, you mainly deal with layers 1–4.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Layer</th><th>Name</th><th>What Happens</th><th>L1 Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>7</strong></td><td>Application</td><td>User-facing apps (HTTP, email, DNS)</td><td>Browser not loading — check DNS</td></tr>
+        <tr><td><strong>4</strong></td><td>Transport</td><td>TCP/UDP — reliable data delivery</td><td>Port blocked by firewall</td></tr>
+        <tr><td><strong>3</strong></td><td>Network</td><td>IP addressing & routing</td><td>Wrong IP / gateway — check ipconfig</td></tr>
+        <tr><td><strong>2</strong></td><td>Data Link</td><td>MAC addressing, switches</td><td>Check cable / switch port</td></tr>
+        <tr><td><strong>1</strong></td><td>Physical</td><td>Cables, Wi-Fi signals, NICs</td><td>Ethernet cable unplugged</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Common Network Issues & Fixes</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Diagnostic Steps</th><th>Likely Fix</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>No internet</strong></td>
+          <td>1. Ping gateway (192.168.x.1)<br>2. Ping DNS (8.8.8.8)<br>3. Ping by name (google.com)<br>4. Check ipconfig for valid IP</td>
+          <td>Release/renew IP; flush DNS; restart adapter; check cable; restart router/modem</td>
+        </tr>
+        <tr>
+          <td><strong>Slow internet</strong></td>
+          <td>Run speed test; check other devices; check Task Manager for bandwidth usage</td>
+          <td>Disconnect bandwidth-heavy apps; check for malware; report to network team</td>
+        </tr>
+        <tr>
+          <td><strong>Can't access shared drive</strong></td>
+          <td>Check if on correct network/VPN; check drive mapping; ping file server</td>
+          <td>Re-map network drive; VPN reconnect; check credentials; escalate if server-side</td>
+        </tr>
+        <tr>
+          <td><strong>Wi-Fi drops frequently</strong></td>
+          <td>Check signal strength; check power management for adapter; check for interference</td>
+          <td>Update driver; disable "Allow computer to turn off this device" in adapter settings; move closer to AP</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Networking Commands You Must Know</h4>
+<pre data-label="Network Diagnostics">
+<code><span class="cmt"># Step 1: Check your own IP configuration</span>
+<span class="cmd">ipconfig /all</span>
+<span class="cmt"># Look for: IPv4 Address, Subnet Mask, Default Gateway, DNS Servers</span>
+
+<span class="cmt"># Step 2: Ping the gateway (is your router reachable?)</span>
+<span class="cmd">ping 192.168.1.1</span>
+<span class="cmt"># If fails → cable/switch issue or adapter problem</span>
+
+<span class="cmt"># Step 3: Ping a public IP (does internet routing work?)</span>
+<span class="cmd">ping 8.8.8.8</span>
+<span class="cmt"># If fails but gateway works → ISP or router issue</span>
+
+<span class="cmt"># Step 4: Ping by domain name (is DNS working?)</span>
+<span class="cmd">ping google.com</span>
+<span class="cmt"># If fails but step 3 worked → DNS issue → flush DNS</span>
+<span class="cmd">ipconfig /flushdns</span>
+
+<span class="cmt"># Step 5: Trace the route (where is it breaking?)</span>
+<span class="cmd">tracert google.com</span>
+<span class="cmt"># Each hop = a router. Timeout (*) = problem at that hop</span>
+
+<span class="cmt"># Step 6: Check open ports</span>
+<span class="cmd">netstat -ano</span>
+<span class="cmt"># Look for LISTENING vs ESTABLISHED connections</span>
+</code></pre>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: DAILY L1 TASKS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div>
+      <div class="section-title">Daily L1 Tasks</div>
+      <div class="section-subtitle">Step-by-step procedures for the most common tasks you'll perform every single day</div>
+    </div>
+  </div>
+
+  <h3>Task 1: Password Reset</h3>
+  <p>Password resets make up 20–30% of all L1 tickets. This should be something you can do in your sleep — but do it securely.</p>
+
+  <div class="callout danger">
+    <span class="callout-icon">🔐</span>
+    <div class="callout-body">
+      <div class="callout-title">Security First — ALWAYS Verify Identity</div>
+      <div class="callout-text">Before resetting any password, <strong>verify the user's identity</strong>. Ask for: Employee ID + Manager name, or answer a security question, or use your company's verification protocol. Never reset a password based on email request alone without verification.</div>
+    </div>
+  </div>
+
+  <h4>Password Reset via Active Directory (Most Common)</h4>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Verify User Identity</div>
+        <div class="step-body">Ask: Full name, Employee ID, Department, Manager's name. Match against HR records or AD display name.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Open Active Directory Users & Computers (ADUC)</div>
+        <div class="step-body">Start → Run → <code>dsa.msc</code> OR open via Server Manager. Navigate to the correct OU (Organisational Unit) where the user exists.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Find the User Account</div>
+        <div class="step-body">Right-click the domain → Find → search by username or display name. Alternatively use <code>Find Now</code> with partial name.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Check Account Status</div>
+        <div class="step-body">Is it locked? Disabled? Expired? Right-click user → Properties → Account tab. Look for "Account is locked out" checkbox.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Reset Password</div>
+        <div class="step-body">Right-click user → Reset Password → Enter new temporary password → Check "User must change password at next logon" → Uncheck "Account is locked out" if checked → OK.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">Communicate Securely</div>
+        <div class="step-body">Call the user directly (never email passwords). Tell them the temp password verbally. Advise them to log in and change it immediately. Confirm they can log in successfully.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-content">
+        <div class="step-title">Document the Ticket</div>
+        <div class="step-body">Log: User identity verified via [method], account was [locked/expired/active], password reset at [time], user confirmed login at [time].</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Task 2: Account Creation & Access Management</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Task</th><th>Steps</th><th>Tools</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>New User Account</strong></td>
+          <td>Get approval from HR/Manager → Open ADUC → Right-click OU → New → User → Fill: First name, Last name, Logon name → Set password → Add to appropriate groups → Enable account</td>
+          <td>ADUC, HR system, ticketing tool</td>
+        </tr>
+        <tr>
+          <td><strong>Email Account Setup</strong></td>
+          <td>Usually auto-provisioned from AD, or manually create in Exchange/M365 admin portal</td>
+          <td>Microsoft 365 Admin Center, Exchange Admin</td>
+        </tr>
+        <tr>
+          <td><strong>Shared Drive Access</strong></td>
+          <td>Get manager approval → Add user to appropriate AD security group → Test access</td>
+          <td>ADUC, File Server</td>
+        </tr>
+        <tr>
+          <td><strong>Software License Access</strong></td>
+          <td>Verify license availability → Assign in software management portal → Confirm with user</td>
+          <td>Software portal (SCCM, Intune, Jamf)</td>
+        </tr>
+        <tr>
+          <td><strong>Account Termination</strong></td>
+          <td>Disable AD account (do not delete immediately) → Remove from groups → Redirect email → Backup data per policy → Document</td>
+          <td>ADUC, Exchange Admin</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Task 3: Software Installation & Troubleshooting</h3>
+
+  <h4>Standard Software Installation Steps</h4>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Verify Request & Approval</div>
+        <div class="step-body">Check that the software is on the approved software list. Confirm manager approval if required. Unlicensed or unapproved software = security risk.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Check System Requirements</div>
+        <div class="step-body">Verify the user's OS, RAM, and disk space meet software requirements. Run <code>msinfo32</code> or <code>systeminfo</code>.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Obtain the Installer</div>
+        <div class="step-body">Use the official company software repository (SCCM Software Center / Intune Company Portal). Never download from unknown websites.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Install with Admin Rights</div>
+        <div class="step-body">Right-click installer → Run as administrator. Or use remote admin credentials if on user's machine via RDP/AnyDesk.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Verify Installation</div>
+        <div class="step-body">Open the application and confirm it works. Check Add/Remove Programs. Activate license if required.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">Document</div>
+        <div class="step-body">Log: Software name + version, installation date, user machine name, license key used (masked), confirmed by user.</div>
+      </div>
+    </div>
+  </div>
+
+  <h4>Software Troubleshooting Decision Tree</h4>
+  <div class="dtree">
+<div class="node">User says app is not working</div>
+<div class="indent1">→ <span class="yes">Is the app installed?</span></div>
+<div class="indent2">NO → <span class="action">Install following procedure above</span></div>
+<div class="indent2">YES → <span class="yes">Does it open at all?</span></div>
+<div class="indent3">NO → Check Event Viewer → Run as admin → Reinstall → Escalate</div>
+<div class="indent3">YES → <span class="yes">Is it crashing / freezing?</span></div>
+<div class="indent3 indent1">→ <span class="action">Check available RAM / disk space</span></div>
+<div class="indent3 indent1">→ <span class="action">Update the application</span></div>
+<div class="indent3 indent1">→ <span class="action">Repair installation (Control Panel → Programs → Repair)</span></div>
+<div class="indent3 indent1">→ <span class="action">Check for conflicting software / antivirus blocking</span></div>
+<div class="indent3 indent1">→ Still failing? → <span class="action">Escalate to L2 with error logs</span></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3>Task 4: Printer Issues</h3>
+  <p>Printers are notorious troublemakers. Follow this systematic approach:</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Check Physical Status</div>
+        <div class="step-body">Is the printer powered on? Is it online (not showing "Offline")? Is there paper? Is there ink/toner? Any error lights on the printer itself?</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Check Print Queue</div>
+        <div class="step-body">Control Panel → Devices and Printers → right-click printer → See what's printing. If jobs are stuck, select all → Cancel. Clear the queue.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Restart Print Spooler</div>
+        <div class="step-body">Open Services (<code>services.msc</code>) → Find "Print Spooler" → Right-click → Restart. Or via CMD: <code>net stop spooler</code> then <code>net start spooler</code></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Check Network Connectivity</div>
+        <div class="step-body">For network printers: ping the printer's IP address. Can other users print? If not, check the print server or network connection to the printer.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Reinstall / Update Driver</div>
+        <div class="step-body">Remove the printer → Go to manufacturer's site or use the shared driver location → Reinstall the correct driver → Re-add the printer via Add Printer wizard.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">Escalate if Hardware Issue</div>
+        <div class="step-body">If printer is physically damaged, making grinding noises, or requires on-site hardware repair, log and escalate to the on-site hardware team.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: TICKETING SYSTEMS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div>
+      <div class="section-title">Ticketing Systems & Workflow</div>
+      <div class="section-subtitle">The backbone of L1 support — how tickets work, how to manage them, and SLA mastery</div>
+    </div>
+  </div>
+
+  <h3>What is a Ticketing System?</h3>
+  <p>A ticketing system is the <strong>paper trail of IT support</strong>. Every user interaction, issue, and resolution is logged as a "ticket" (also called an "incident" or "request"). Without tickets, there's no accountability, no history, and no improvement.</p>
+
+  <p><strong>Why it matters for YOU:</strong></p>
+  <ul>
+    <li><strong>Your performance is measured by tickets</strong> — resolution time, first-contact resolution rate, customer satisfaction</li>
+    <li>Tickets protect you legally and professionally — "I fixed it" without a ticket didn't happen</li>
+    <li>Your ticket history IS your work history</li>
+  </ul>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Popular Ticketing Tools</th><th>Used By</th><th>Key Features</th></tr></thead>
+      <tbody>
+        <tr><td><strong>ServiceNow</strong></td><td>Large enterprises</td><td>ITSM, ITOM, automation, knowledge base, SLA management</td></tr>
+        <tr><td><strong>Jira Service Management</strong></td><td>Tech companies</td><td>Agile boards, queues, SLAs, integrations with DevOps</td></tr>
+        <tr><td><strong>Freshdesk / Freshservice</strong></td><td>SMBs, startups</td><td>Easy UI, automation, canned responses, portal</td></tr>
+        <tr><td><strong>Zendesk</strong></td><td>Customer support focused</td><td>Omnichannel, macros, satisfaction ratings</td></tr>
+        <tr><td><strong>Remedy (BMC Helix)</strong></td><td>Enterprises, telecom, banking</td><td>Heavy ITIL compliance, change management</td></tr>
+        <tr><td><strong>ManageEngine</strong></td><td>IT departments</td><td>Asset management + ticketing combined</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Lifecycle of a Ticket</h3>
+
+  <div class="flow">
+    <div class="flow-item">📥 New / Open</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">🔄 In Progress</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">⏳ Pending</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">↑ Escalated</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">✅ Resolved</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">🔒 Closed</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Status</th><th>Meaning</th><th>Your Action</th></tr></thead>
+      <tbody>
+        <tr><td><strong>New/Open</strong></td><td>Ticket just created, not assigned or picked up</td><td>Assign to yourself immediately; acknowledge user within SLA time</td></tr>
+        <tr><td><strong>In Progress</strong></td><td>You're actively working on it</td><td>Update notes as you work; keep user informed</td></tr>
+        <tr><td><strong>Pending User</strong></td><td>Waiting for user response or action</td><td>Send reminder if no response in 24h; auto-close after 3–5 days (per SLA)</td></tr>
+        <tr><td><strong>Pending Change</strong></td><td>Waiting for a change window or approval</td><td>Note the expected date; monitor</td></tr>
+        <tr><td><strong>Escalated</strong></td><td>Handed to L2/L3</td><td>Monitor and follow up; don't abandon the ticket</td></tr>
+        <tr><td><strong>Resolved</strong></td><td>Issue fixed, awaiting user confirmation</td><td>Contact user to confirm; keep open for 24–48h</td></tr>
+        <tr><td><strong>Closed</strong></td><td>User confirmed or auto-closed after resolution period</td><td>Final documentation complete</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Ticket Priority Levels</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Priority</th><th>Definition</th><th>Example</th><th>Response Time</th><th>Resolution Time</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="p1">P1 — Critical</span></td>
+          <td>Complete business disruption. Multiple users affected. Revenue/data at risk.</td>
+          <td>Entire office network down; core banking system offline; ransomware detected</td>
+          <td><strong>15 minutes</strong></td>
+          <td><strong>2–4 hours</strong></td>
+        </tr>
+        <tr>
+          <td><span class="p2">P2 — High</span></td>
+          <td>Significant impact. Key user or system affected. Workaround possible but limited.</td>
+          <td>CEO can't access email; CRM system slow for sales team; VPN down for remote team</td>
+          <td><strong>30 minutes</strong></td>
+          <td><strong>4–8 hours</strong></td>
+        </tr>
+        <tr>
+          <td><span class="p3">P3 — Medium</span></td>
+          <td>Moderate impact. One user affected. Work can continue with workaround.</td>
+          <td>User can't print; specific app crashes on one machine; password reset</td>
+          <td><strong>2 hours</strong></td>
+          <td><strong>1–2 business days</strong></td>
+        </tr>
+        <tr>
+          <td><span class="p4">P4 — Low</span></td>
+          <td>Minimal impact. Cosmetic issue or general request. No urgency.</td>
+          <td>Requesting new software; screen resolution looks off; email signature help</td>
+          <td><strong>8 hours</strong></td>
+          <td><strong>3–5 business days</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>SLA — Service Level Agreement</h3>
+  <div class="callout info">
+    <span class="callout-icon">📋</span>
+    <div class="callout-body">
+      <div class="callout-title">What is an SLA?</div>
+      <div class="callout-text">An SLA is a <strong>formal contract</strong> between the IT team and the business (or customer) that defines: How fast we respond (Response Time SLA), How fast we resolve (Resolution Time SLA), What happens if we miss it (penalties or escalation). <br><br>Missing SLAs repeatedly = poor performance review. <strong>Manage your queue proactively.</strong></div>
+    </div>
+  </div>
+
+  <h3>Best Practices for Logging Tickets</h3>
+
+  <div class="template">
+    <div class="template-title">📝 Perfect Ticket Structure</div>
+    <strong>Subject:</strong> <span class="tmpl-field">[Issue Type]</span> — <span class="tmpl-field">[User Name]</span> — <span class="tmpl-field">[Brief Description]</span><br>
+    <em class="tmpl-note">Example: Password Reset — John Smith — Account Locked Out</em><br><br>
+    <strong>User Details:</strong><br>
+    &nbsp;&nbsp;Name: <span class="tmpl-field">[Full Name]</span><br>
+    &nbsp;&nbsp;Employee ID: <span class="tmpl-field">[ID]</span><br>
+    &nbsp;&nbsp;Department: <span class="tmpl-field">[Dept]</span><br>
+    &nbsp;&nbsp;Contact: <span class="tmpl-field">[Phone / Email]</span><br>
+    &nbsp;&nbsp;Device: <span class="tmpl-field">[Hostname / Asset Tag]</span><br><br>
+    <strong>Issue Description:</strong> <span class="tmpl-field">[What exactly is the problem? When did it start? Does it affect others?]</span><br><br>
+    <strong>Steps Taken:</strong><br>
+    1. <span class="tmpl-field">[What you checked/did first]</span><br>
+    2. <span class="tmpl-field">[Second action]</span><br>
+    3. <span class="tmpl-field">[etc.]</span><br><br>
+    <strong>Resolution:</strong> <span class="tmpl-field">[What fixed it, or why escalated]</span><br>
+    <strong>Verified by user:</strong> <span class="tmpl-field">[Yes/No — at what time]</span>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">✅</span>
+    <div class="callout-body">
+      <div class="callout-title">Golden Rules of Ticketing</div>
+      <div class="callout-text">
+        1. <strong>One issue per ticket</strong> — don't bundle multiple problems<br>
+        2. <strong>Update in real time</strong> — don't wait until it's resolved<br>
+        3. <strong>Never close without user confirmation</strong><br>
+        4. <strong>Assign correct priority</strong> — over-prioritising wastes resources; under-prioritising burns users<br>
+        5. <strong>Every ticket tells a story</strong> — someone else should be able to pick it up mid-way and understand everything
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: MONITORING & ALERTS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div>
+      <div class="section-title">Monitoring & Alerts</div>
+      <div class="section-subtitle">Proactive support — catching problems before users do</div>
+    </div>
+  </div>
+
+  <h3>Why Monitoring Matters</h3>
+  <p>Reactive support = waiting for users to complain. <strong>Proactive support</strong> = catching issues before they impact users. Monitoring is how L1 becomes truly valuable — you're the eyes on the system dashboard.</p>
+
+  <h3>Key Metrics L1 Monitors</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Healthy Range</th><th>Warning Threshold</th><th>Critical Threshold</th><th>L1 Action</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>CPU Usage</strong></td>
+          <td>&lt; 70%</td>
+          <td>70–85%</td>
+          <td>&gt; 90% sustained</td>
+          <td>Check Task Manager for runaway processes; kill if appropriate; escalate if persistent</td>
+        </tr>
+        <tr>
+          <td><strong>Memory (RAM)</strong></td>
+          <td>&lt; 80%</td>
+          <td>80–90%</td>
+          <td>&gt; 95%</td>
+          <td>Identify memory-hungry processes; advise restart; escalate for RAM upgrade</td>
+        </tr>
+        <tr>
+          <td><strong>Disk Space</strong></td>
+          <td>&gt; 20% free</td>
+          <td>10–20% free</td>
+          <td>&lt; 10% free</td>
+          <td>Run Disk Cleanup; identify large files; advise user; escalate if server disk</td>
+        </tr>
+        <tr>
+          <td><strong>Disk I/O</strong></td>
+          <td>&lt; 80%</td>
+          <td>80–90%</td>
+          <td>&gt; 95%</td>
+          <td>Check what process is writing/reading heavily; could indicate malware or failing HDD</td>
+        </tr>
+        <tr>
+          <td><strong>Network Latency</strong></td>
+          <td>&lt; 50ms</td>
+          <td>50–100ms</td>
+          <td>&gt; 200ms or packet loss</td>
+          <td>Run ping/tracert; check for network congestion; report to network team</td>
+        </tr>
+        <tr>
+          <td><strong>Service Availability</strong></td>
+          <td>Running ✅</td>
+          <td>Degraded ⚠️</td>
+          <td>Down ❌</td>
+          <td>Attempt restart; escalate immediately if service is business-critical</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Common Monitoring Tools</h3>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <div class="card-title">Nagios / PRTG</div>
+      <div class="card-body">Network and infrastructure monitoring. Shows device status, ping responses, bandwidth. L1 reads alerts from these dashboards and acts accordingly.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <div class="card-title">Zabbix</div>
+      <div class="card-body">Open-source monitoring for servers, networks, and applications. Sends alerts via email/SMS when thresholds are breached.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📈</div>
+      <div class="card-title">SolarWinds</div>
+      <div class="card-body">Enterprise-grade. Monitors network performance, server health, application performance. Common in large orgs.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🪟</div>
+      <div class="card-title">Windows Task Manager</div>
+      <div class="card-body">Built-in. CPU, RAM, Disk, Network tabs. Performance tab shows historical view. Startup tab shows what runs at boot.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐧</div>
+      <div class="card-title">top / htop (Linux)</div>
+      <div class="card-body">Real-time process monitoring on Linux servers. <code>htop</code> is colour-coded and easier to read. Use to identify resource hogs.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">☁️</div>
+      <div class="card-title">Datadog / New Relic</div>
+      <div class="card-body">Cloud-era monitoring. Tracks everything from infrastructure to application performance. Common in modern tech companies.</div>
+    </div>
+  </div>
+
+  <h3>What to Do When Alerts Trigger</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Acknowledge the Alert</div>
+        <div class="step-body">In your monitoring tool, acknowledge the alert so others know someone is handling it. Create a ticket referencing the alert ID.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Assess Severity</div>
+        <div class="step-body">Is it a blip or a trend? Single occurrence or sustained? Affecting one user or multiple? Is it a business-critical system?</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Take First-Level Action</div>
+        <div class="step-body">Follow the runbook (documented procedure) for that alert type. Example: Disk &gt;90% → Run Disk Cleanup, identify large files, notify user.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Escalate if Needed</div>
+        <div class="step-body">If first-level action doesn't resolve or if it's a server/network issue, escalate to L2 immediately with alert details, timestamp, and actions taken.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Monitor Until Clear</div>
+        <div class="step-body">Watch the alert. If it clears, confirm the action worked. Update the ticket. If it recurs, treat it as a recurring problem and escalate for root cause analysis.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 6: TROUBLESHOOTING FRAMEWORK -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div>
+      <div class="section-title">Troubleshooting Framework</div>
+      <div class="section-subtitle">The structured approach that separates good engineers from great ones</div>
+    </div>
+  </div>
+
+  <div class="callout expert">
+    <span class="callout-icon">🧠</span>
+    <div class="callout-body">
+      <div class="callout-title">The Engineer's Mindset</div>
+      <div class="callout-text">Troubleshooting is not guessing. It's <strong>scientific elimination</strong>. You form a hypothesis, test it, eliminate possibilities, and converge on the root cause. The 6-step framework below will make you systematic and effective every time.</div>
+    </div>
+  </div>
+
+  <h3>The 6-Step Troubleshooting Framework</h3>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">IDENTIFY — Define the Problem Precisely</div>
+        <div class="step-body">
+          Don't assume. Ask the user to describe the problem in their own words. Get specifics:<br>
+          • <strong>What</strong> exactly is happening? (error message, specific behavior)<br>
+          • <strong>When</strong> did it start? (after update, after hardware change, suddenly?)<br>
+          • <strong>Where</strong> does it happen? (all apps, one app, specific location?)<br>
+          • <strong>Who</strong> else is affected? (just them, team, whole office?)<br>
+          • <strong>How often</strong>? (always, intermittent, only during specific action?)
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">GATHER INFORMATION — Collect All Evidence</div>
+        <div class="step-body">
+          • Screenshot or exact text of error messages<br>
+          • Device hostname, OS version, hardware specs<br>
+          • Recent changes (Windows updates, software installs, password change, new hardware)<br>
+          • Event Viewer logs (Windows) or syslog (Linux)<br>
+          • Network status (<code>ipconfig</code>, ping tests)<br>
+          • Check knowledge base: Has this happened before? Is there a known fix?
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">DIAGNOSE — Form & Test Hypotheses</div>
+        <div class="step-body">
+          List possible causes from most likely to least likely. Test the most likely cause first:<br>
+          • "Could be a driver issue" → check Device Manager<br>
+          • "Could be a DNS problem" → ping by IP vs by name<br>
+          • "Could be a service stopped" → check services.msc<br>
+          Narrow it down systematically. Don't randomly click things.
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">RESOLVE — Apply the Fix</div>
+        <div class="step-body">
+          Apply your chosen solution. Always explain to the user what you're doing and why. If multiple steps are needed, do them one at a time (not all at once — so you know what worked). If it doesn't work, go back to step 3.
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">VERIFY — Confirm the Fix Works</div>
+        <div class="step-body">
+          Ask the user to reproduce the original problem. Can they? If no → great. If yes → return to diagnose. Run additional tests: ping, open the app, print a test page, log in again. Don't assume it's fixed — <strong>prove it's fixed.</strong>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">DOCUMENT — Record Everything</div>
+        <div class="step-body">
+          Update the ticket with:<br>
+          • Root cause identified<br>
+          • Steps taken (successful AND unsuccessful)<br>
+          • Final resolution<br>
+          • Time spent<br>
+          • User confirmation<br>
+          If it's a new issue or smart solution, add to the knowledge base.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Real Example: Applying the Framework</h3>
+  <div class="scenario">
+    <div class="scenario-header">
+      <span class="scenario-num">Example</span>
+      <span class="scenario-title">User: "I can open websites but Teams keeps saying 'Can't connect to Teams'"</span>
+    </div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">IDENTIFY</div><div class="scenario-value">Teams fails to connect; internet works; started after Windows update yesterday; only this user affected</div></div>
+      <div class="scenario-row"><div class="scenario-label">GATHER</div><div class="scenario-value">Error: "Can't connect to Teams. Please check internet connection." Screenshot taken. Windows 11 21H2. Recent: KB5010342 update installed. ipconfig shows valid IP and gateway.</div></div>
+      <div class="scenario-row"><div class="scenario-label">DIAGNOSE</div><div class="scenario-value">Hypothesis 1: Teams service is down globally? → check status.office.com → No, all OK. Hypothesis 2: Teams app corrupted by update? → Most likely. Hypothesis 3: Proxy/firewall blocking Teams port? → Less likely since other internet works.</div></div>
+      <div class="scenario-row"><div class="scenario-label">RESOLVE</div><div class="scenario-value">1. Clear Teams cache: %appdata%\Microsoft\Teams → delete contents → relaunch. Still fails. 2. Sign out and sign back in. Still fails. 3. Uninstall Teams → reinstall from official source. SUCCESS.</div></div>
+      <div class="scenario-row"><div class="scenario-label">VERIFY</div><div class="scenario-value">User logs in to Teams. Sends test message. Joins test call. All working. User confirms fix.</div></div>
+      <div class="scenario-row"><div class="scenario-label">DOCUMENT</div><div class="scenario-value">Root cause: Windows update KB5010342 corrupted Teams installation. Resolution: Reinstalled Teams. Added to KB: "Teams fails after Windows update — reinstall Teams as fix."</div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 7: ESCALATION PROCESS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div>
+      <div class="section-title">Escalation Process</div>
+      <div class="section-subtitle">When, how, and what to escalate — knowing your limits is a superpower</div>
+    </div>
+  </div>
+
+  <h3>When to Escalate</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Escalate When...</th><th>Example</th><th>Escalate To</th></tr></thead>
+      <tbody>
+        <tr><td>Issue beyond standard L1 procedures</td><td>Database corruption; server OS issue</td><td>L2</td></tr>
+        <tr><td>SLA breached or about to breach</td><td>P2 ticket at 6h with no resolution</td><td>L2 + Manager</td></tr>
+        <tr><td>Business-critical system down</td><td>Core banking offline; all email down</td><td>L2 + L3 + Manager (P1 war room)</td></tr>
+        <tr><td>Security incident suspected</td><td>Ransomware alert; unauthorised access detected</td><td>Security team (CISO) + L2/L3 immediately</td></tr>
+        <tr><td>Hardware failure requiring physical repair</td><td>HDD clicking; physical damage; server PSU failure</td><td>On-site hardware team or vendor</td></tr>
+        <tr><td>Repeated failure after multiple attempts</td><td>Tried all known fixes; issue persists</td><td>L2 with full history</td></tr>
+        <tr><td>Requires elevated access you don't have</td><td>Server admin rights; AD schema changes</td><td>L2/L3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-icon">⚠️</span>
+    <div class="callout-body">
+      <div class="callout-title">Don't Over-Escalate — Don't Under-Escalate</div>
+      <div class="callout-text">Escalating too quickly = wasting L2/L3 time and making you look incompetent. Not escalating when needed = SLA breach and user frustration. <strong>Know your SOP and stick to it.</strong> When in doubt: try one more step, then escalate with context.</div>
+    </div>
+  </div>
+
+  <h3>How to Escalate Properly</h3>
+  <div class="template">
+    <div class="template-title">📤 Escalation Communication Template</div>
+    <strong>To:</strong> L2 Support / [Specific Team]<br>
+    <strong>Priority:</strong> <span class="tmpl-field">[P1/P2/P3]</span><br>
+    <strong>Ticket #:</strong> <span class="tmpl-field">[Ticket Number]</span><br><br>
+    <strong>User:</strong> <span class="tmpl-field">[Name, Dept, Contact]</span><br>
+    <strong>Device:</strong> <span class="tmpl-field">[Hostname / IP / Asset Tag]</span><br><br>
+    <strong>Issue Summary:</strong><br>
+    <span class="tmpl-field">[Clear 2-3 sentence description of the problem]</span><br><br>
+    <strong>Impact:</strong> <span class="tmpl-field">[Who is affected? What can't they do? Business impact?]</span><br><br>
+    <strong>Steps Already Taken:</strong><br>
+    1. <span class="tmpl-field">[Step 1 + result]</span><br>
+    2. <span class="tmpl-field">[Step 2 + result]</span><br>
+    3. <span class="tmpl-field">[Step 3 + result]</span><br><br>
+    <strong>Error Messages / Screenshots:</strong> <span class="tmpl-field">[Attached / exact text]</span><br>
+    <strong>Logs Collected:</strong> <span class="tmpl-field">[Event Viewer / syslog / monitoring alert]</span><br><br>
+    <strong>SLA Status:</strong> <span class="tmpl-field">[Time since ticket open / SLA deadline]</span><br>
+    <strong>Reason for Escalation:</strong> <span class="tmpl-field">[Why you're escalating vs. resolving yourself]</span>
+  </div>
+
+  <h3>Common Escalation Mistakes</h3>
+  <ul>
+    <li><strong>Escalating without ticket context</strong> — L2 gets a call with no info. They have to ask everything you should have already gathered.</li>
+    <li><strong>Not updating the ticket before escalating</strong> — L2 opens the ticket and sees nothing.</li>
+    <li><strong>Abandoning the ticket after escalating</strong> — You're still the ticket owner. Follow up! Check in every few hours.</li>
+    <li><strong>Escalating the same issue repeatedly</strong> — If it keeps happening, escalate the pattern, not just the instance. Suggest a permanent fix.</li>
+    <li><strong>No urgency communication</strong> — "Hey this might need L2 when you have time" vs "P1 escalation — core system down, 50 users impacted"</li>
+  </ul>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 8: DOCUMENTATION -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s8">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div>
+      <div class="section-title">Documentation & Knowledge Base</div>
+      <div class="section-subtitle">Writing clear, useful technical notes that help your team and future-you</div>
+    </div>
+  </div>
+
+  <h3>Why Documentation is Critical</h3>
+  <ul>
+    <li><strong>You won't remember</strong> — 3 months from now, you'll face the same issue and have no idea what you did</li>
+    <li><strong>Your team needs it</strong> — When you're off sick, the person covering you needs your knowledge</li>
+    <li><strong>It reduces repeat escalations</strong> — A good KB article turns a 2-hour problem into a 5-minute fix for the next person</li>
+    <li><strong>It shows professionalism</strong> — Managers and clients see your documentation quality as a sign of your technical quality</li>
+  </ul>
+
+  <h3>How to Write a Good Knowledge Base Article</h3>
+
+  <div class="template">
+    <div class="template-title">📖 KB Article Template</div>
+    <strong>Title:</strong> <span class="tmpl-field">[Problem - Solution Format: "Teams fails to launch after Windows update — How to fix"]</span><br><br>
+    <strong>Symptoms / When to use this article:</strong><br>
+    • <span class="tmpl-field">[Symptom 1]</span><br>
+    • <span class="tmpl-field">[Symptom 2]</span><br><br>
+    <strong>Affected Systems:</strong> <span class="tmpl-field">[Windows 10/11, MS Teams v1.x+, Office 365]</span><br><br>
+    <strong>Root Cause:</strong> <span class="tmpl-field">[Brief technical explanation of WHY this happens]</span><br><br>
+    <strong>Resolution Steps:</strong><br>
+    1. <span class="tmpl-field">[Clear, numbered step]</span><br>
+    2. <span class="tmpl-field">[Next step]</span><br>
+    3. <span class="tmpl-field">[...]</span><br><br>
+    <strong>Verification:</strong> <span class="tmpl-field">[How to confirm the fix worked]</span><br><br>
+    <strong>If this doesn't work:</strong> <span class="tmpl-field">[Escalate to L2 with Event Viewer log from Application section]</span><br><br>
+    <strong>Related Articles:</strong> <span class="tmpl-field">[Links to related KB articles]</span><br>
+    <strong>Author:</strong> <span class="tmpl-field">[Your name]</span> | <strong>Date:</strong> <span class="tmpl-field">[Date]</span> | <strong>Last Updated:</strong> <span class="tmpl-field">[Date]</span>
+  </div>
+
+  <h3>Writing Rules for Technical Docs</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>❌ Don't Do This</th><th>✅ Do This Instead</th></tr></thead>
+      <tbody>
+        <tr><td>"Fixed the issue with the printer"</td><td>"Restarted the Print Spooler service (services.msc) and cleared stuck jobs from the print queue. Printer reconnected within 2 minutes."</td></tr>
+        <tr><td>"Told user to restart"</td><td>"Advised user to perform a full system restart (not just shutdown + power on). Issue resolved post-restart. Root cause: Windows update pending restart was causing service instability."</td></tr>
+        <tr><td>"Escalated to L2"</td><td>"Escalated to L2 (ticket #45231) after 45 minutes of troubleshooting. Unable to resolve: NTFS permissions corruption suspected. Provided full Event Viewer export and steps taken."</td></tr>
+        <tr><td>Using jargon without explanation</td><td>Write for the next person who reads the ticket — they may be junior or from a different team</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 9: SOFT SKILLS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s9">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div>
+      <div class="section-title">Soft Skills</div>
+      <div class="section-subtitle">The difference between a technically good engineer and an outstanding one</div>
+    </div>
+  </div>
+
+  <div class="callout expert">
+    <span class="callout-icon">🌟</span>
+    <div class="callout-body">
+      <div class="callout-title">Career Truth</div>
+      <div class="callout-text">In L1 support, <strong>80% of your success comes from soft skills</strong>. A technically average engineer with excellent communication will outperform a brilliant engineer who frustrates users. Master both.</div>
+    </div>
+  </div>
+
+  <h3>Communication Principles</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Principle</th><th>What it Means</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Speak at the user's level</strong></td><td>Don't use jargon with non-technical users. Adapt to their vocabulary.</td><td>Say "I'll clear the memory your browser is using" not "I'll purge the cache from the application layer"</td></tr>
+        <tr><td><strong>Active listening</strong></td><td>Let users finish before responding. Repeat back what you heard to confirm.</td><td>"So just to confirm — you can access other websites but only Teams is not working, is that right?"</td></tr>
+        <tr><td><strong>Set expectations</strong></td><td>Tell users what will happen next and how long it'll take.</td><td>"I'm going to run a few diagnostic commands. This will take about 5 minutes. I'll stay on the line."</td></tr>
+        <tr><td><strong>Keep users informed</strong></td><td>Don't go silent while working. Give regular updates.</td><td>"I'm still working on this. I've tried option A and it didn't work, moving to option B now."</td></tr>
+        <tr><td><strong>Close with clarity</strong></td><td>Confirm resolution clearly. Tell them what you did.</td><td>"I've reset your password and unlocked your account. Please log in now to confirm, and you'll be prompted to set a new password."</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Handling Frustrated or Angry Users</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Acknowledge Immediately</div>
+        <div class="step-body">Don't defend yourself or the system first. Acknowledge their frustration: <em>"I completely understand this is frustrating, especially when you're in the middle of important work."</em></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Remain Calm</div>
+        <div class="step-body">Your calm voice is contagious. Speak slower, lower your tone. Never match their anger — that escalates. You are the professional in this conversation.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Focus on Solutions, Not Blame</div>
+        <div class="step-body">Don't blame other teams or systems: <em>"I know this has been going on a while and I want to get this fixed for you right now. Let me try X."</em></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Set Realistic Expectations</div>
+        <div class="step-body">Be honest if it'll take time: <em>"I've escalated this to our senior team. You'll receive an update within 2 hours. I'll personally follow up."</em></div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Follow Through</div>
+        <div class="step-body">If you say you'll follow up in 2 hours, follow up in 2 hours. <strong>Trust is built on reliability.</strong> One broken promise destroys the relationship.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Professional Email / Chat Templates</h3>
+
+  <div class="template">
+    <div class="template-title">📧 Initial Response Email</div>
+    Subject: Re: <span class="tmpl-field">[Issue Title]</span> — Ticket #<span class="tmpl-field">[Number]</span><br><br>
+    Hi <span class="tmpl-field">[First Name]</span>,<br><br>
+    Thank you for reaching out to IT Support. I've received your request regarding <span class="tmpl-field">[brief issue description]</span> and have logged it as Ticket #<span class="tmpl-field">[Number]</span>.<br><br>
+    I'll be looking into this for you right away. Based on the priority, you can expect a resolution by <span class="tmpl-field">[SLA time]</span>. I'll keep you updated throughout.<br><br>
+    If you need to reference this issue, please use Ticket #<span class="tmpl-field">[Number]</span> in any follow-up communication.<br><br>
+    Best regards,<br>
+    <span class="tmpl-field">[Your Name]</span><br>
+    IT Support Team
+  </div>
+
+  <div class="template">
+    <div class="template-title">📧 Resolution Email</div>
+    Subject: RESOLVED — <span class="tmpl-field">[Issue Title]</span> — Ticket #<span class="tmpl-field">[Number]</span><br><br>
+    Hi <span class="tmpl-field">[First Name]</span>,<br><br>
+    I'm pleased to let you know that your issue has been resolved. Here's a summary of what was done:<br><br>
+    <strong>Issue:</strong> <span class="tmpl-field">[Brief description]</span><br>
+    <strong>Resolution:</strong> <span class="tmpl-field">[What was done to fix it]</span><br><br>
+    Please try the affected function again and let me know if everything is working as expected. If the issue persists, please reply to this email and I'll reopen your ticket immediately.<br><br>
+    I'll close this ticket in 24 hours unless I hear from you.<br><br>
+    Thank you for your patience!<br>
+    <span class="tmpl-field">[Your Name]</span><br>
+    IT Support Team
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 10: TOOLS & TECHNOLOGIES -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s10">
+  <div class="section-header">
+    <div class="section-num">10</div>
+    <div>
+      <div class="section-title">Tools & Technologies</div>
+      <div class="section-subtitle">The L1 engineer's toolkit — from basics to must-know proficiency</div>
+    </div>
+  </div>
+
+  <h3>Remote Support Tools</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tool</th><th>Type</th><th>How L1 Uses It</th><th>Key Skill</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>AnyDesk</strong></td><td>Remote desktop (external)</td>
+          <td>User downloads client, shares 9-digit ID → you connect and control their PC</td>
+          <td>Quick to set up; good for non-domain machines</td>
+        </tr>
+        <tr>
+          <td><strong>TeamViewer</strong></td><td>Remote desktop (external)</td>
+          <td>Similar to AnyDesk; used for external/vendor support</td>
+          <td>Also supports file transfer and chat</td>
+        </tr>
+        <tr>
+          <td><strong>RDP (Remote Desktop Protocol)</strong></td><td>Built-in Windows</td>
+          <td>Connect to domain machines: <code>mstsc</code> → enter hostname or IP → authenticate</td>
+          <td>Faster and more stable; requires network access; port 3389</td>
+        </tr>
+        <tr>
+          <td><strong>Microsoft Quick Assist</strong></td><td>Built-in Windows</td>
+          <td>Start → Quick Assist → "Help someone" → share code with user → connect</td>
+          <td>Best for Microsoft-focused orgs; no installation needed</td>
+        </tr>
+        <tr>
+          <td><strong>SCCM / Intune Remote Control</strong></td><td>Enterprise MDM</td>
+          <td>Remote control directly from Configuration Manager or Intune admin portal</td>
+          <td>Best for managed corporate devices; no user action needed</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Active Directory — L1 Daily Driver</h3>
+<pre data-label="AD Commands (PowerShell)">
+<code><span class="cmt"># Find a user</span>
+<span class="cmd">Get-ADUser -Filter {DisplayName -like "*John Smith*"} -Properties *</span>
+
+<span class="cmt"># Check if account is locked</span>
+<span class="cmd">Get-ADUser -Identity jsmith -Properties LockedOut | Select LockedOut</span>
+
+<span class="cmt"># Unlock account</span>
+<span class="cmd">Unlock-ADAccount -Identity jsmith</span>
+
+<span class="cmt"># Reset password</span>
+<span class="cmd">Set-ADAccountPassword -Identity jsmith -NewPassword (Read-Host -AsSecureString)</span>
+
+<span class="cmt"># Force password change at next login</span>
+<span class="cmd">Set-ADUser -Identity jsmith -ChangePasswordAtLogon $true</span>
+
+<span class="cmt"># Check group membership</span>
+<span class="cmd">Get-ADPrincipalGroupMembership jsmith | Select Name</span>
+
+<span class="cmt"># Add user to group</span>
+<span class="cmd">Add-ADGroupMember -Identity "IT_Staff" -Members jsmith</span>
+</code></pre>
+
+  <h3>Essential Command-Line Reference</h3>
+<pre data-label="Windows CMD">
+<code><span class="cmt">==== NETWORK DIAGNOSTICS ====</span>
+<span class="cmd">ipconfig /all</span>               <span class="cmt"># Full network config</span>
+<span class="cmd">ipconfig /flushdns</span>          <span class="cmt"># Clear DNS cache</span>
+<span class="cmd">ipconfig /release && ipconfig /renew</span>  <span class="cmt"># Refresh IP</span>
+<span class="cmd">ping -t 8.8.8.8</span>             <span class="cmt"># Continuous ping</span>
+<span class="cmd">tracert google.com</span>          <span class="cmt"># Trace network path</span>
+<span class="cmd">nslookup google.com</span>         <span class="cmt"># DNS resolution test</span>
+<span class="cmd">netstat -ano | findstr :443</span> <span class="cmt"># Check HTTPS connections</span>
+
+<span class="cmt">==== SYSTEM ====</span>
+<span class="cmd">sfc /scannow</span>                <span class="cmt"># Repair system files</span>
+<span class="cmd">DISM /Online /Cleanup-Image /RestoreHealth</span>
+<span class="cmd">msconfig</span>                    <span class="cmt"># Startup/boot config</span>
+<span class="cmd">msinfo32</span>                    <span class="cmt"># Full system info</span>
+<span class="cmd">eventvwr</span>                    <span class="cmt"># Event Viewer</span>
+<span class="cmd">services.msc</span>                <span class="cmt"># Services management</span>
+<span class="cmd">devmgmt.msc</span>                 <span class="cmt"># Device Manager</span>
+<span class="cmd">diskmgmt.msc</span>                <span class="cmt"># Disk Management</span>
+<span class="cmd">compmgmt.msc</span>                <span class="cmt"># Computer Management</span>
+
+<span class="cmt">==== PROCESSES ====</span>
+<span class="cmd">tasklist /fi "Status eq running"</span>
+<span class="cmd">taskkill /IM notepad.exe /F</span> <span class="cmt"># Kill by name</span>
+<span class="cmd">taskkill /PID 4321 /F</span>       <span class="cmt"># Kill by PID</span>
+
+<span class="cmt">==== USERS ====</span>
+<span class="cmd">whoami</span>                      <span class="cmt"># Current user</span>
+<span class="cmd">net user</span>                    <span class="cmt"># List local users</span>
+<span class="cmd">net localgroup administrators</span>
+<span class="cmd">query user</span>                  <span class="cmt"># Who is logged in (RDP sessions)</span>
+</code></pre>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 11: REAL-WORLD SCENARIOS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s11">
+  <div class="section-header">
+    <div class="section-num">11</div>
+    <div>
+      <div class="section-title">Real-World Scenarios & Case Studies</div>
+      <div class="section-subtitle">10 complete scenarios with root cause, resolution, and escalation decisions</div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 01</span><span class="scenario-title">User Cannot Log In — Account Locked</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Maria calls: "I can't log into my computer. It says my account is locked."</div></div>
+      <div class="scenario-row"><div class="scenario-label">Root Cause</div><div class="scenario-value">3 failed login attempts triggered account lockout policy. User forgot new password after recent forced reset.</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Resolution</div><div class="scenario-value">1. Verify Maria's identity (Employee ID + Manager name). 2. Open ADUC, find account, confirm "Account is locked out" is checked. 3. Uncheck lockout. 4. Reset password. 5. Call Maria directly with temp password. 6. Confirm she can log in. 7. Close ticket.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-green">No — L1 Full Resolution</span></div></div>
+      <div class="scenario-row"><div class="scenario-label">Time</div><div class="scenario-value">~8 minutes</div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 02</span><span class="scenario-title">Laptop Has No Internet Access</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Ahmed emails: "My laptop says 'Connected, no internet' on the Wi-Fi icon. Others in the office are fine."</div></div>
+      <div class="scenario-row"><div class="scenario-label">Root Cause</div><div class="scenario-value">IP address conflict — two devices had the same static IP. Or DHCP lease expired and couldn't renew.</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Resolution</div><div class="scenario-value">1. Remote in via AnyDesk (other device). 2. Run: <code>ipconfig /release</code> → <code>ipconfig /flushdns</code> → <code>ipconfig /renew</code>. 3. Check new IP assigned. 4. Ping 8.8.8.8 → success. 5. Open browser → confirmed working. 6. Document IP conflict suspected.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-green">No — L1 Resolution</span> (if recurring, escalate to network team for DHCP scope check)</div></div>
+      <div class="scenario-row"><div class="scenario-label">Time</div><div class="scenario-value">~12 minutes</div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 03</span><span class="scenario-title">Printer Shows Offline — Can't Print</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Sales team: "Our floor printer shows offline. Nobody on this floor can print."</div></div>
+      <div class="scenario-row"><div class="scenario-label">Root Cause</div><div class="scenario-value">Printer lost its network connection — IP changed after DHCP lease renewal (printer had dynamic IP but expected static).</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Resolution</div><div class="scenario-value">1. Ping the printer's last known IP → no response. 2. Physically check printer → powered on, shows a different IP on LCD screen. 3. Update the printer port in Windows: Devices → Printer Properties → Ports → Update IP. 4. Test print → success. 5. Escalate to network team to assign a static IP reservation for the printer's MAC address.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-orange">Partial — L1 resolves immediate, escalates for permanent fix</span></div></div>
+      <div class="scenario-row"><div class="scenario-label">Time</div><div class="scenario-value">~20 minutes</div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 04</span><span class="scenario-title">Outlook Not Sending or Receiving Emails</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Tom: "Outlook is not sending or receiving emails since this morning. No error, it just sits in Outbox."</div></div>
+      <div class="scenario-row"><div class="scenario-label">Root Cause</div><div class="scenario-value">Outlook OST file corrupted. Mail profile needs to be recreated.</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Resolution</div><div class="scenario-value">1. Check internet — fine. 2. Check Outlook status bar — "Disconnected" shown. 3. Try Send/Receive (F9) — fails. 4. Control Panel → Mail → Show Profiles → Remove existing profile → Create new profile. 5. Add Exchange account (auto-discovers settings). 6. Outlook re-syncs. 7. Confirm emails sending/receiving.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-green">No — L1 Resolution</span></div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 05</span><span class="scenario-title">Entire Office Network Down — P1</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Multiple calls simultaneously: "Nobody can access the internet or shared drives. The whole office is down."</div></div>
+      <div class="scenario-row"><div class="scenario-label">Root Cause</div><div class="scenario-value">Core network switch failed (found by L2/L3). Or ISP outage.</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Resolution</div><div class="scenario-value">1. Log a P1 ticket immediately. 2. Quick check: ping gateway from your machine → fails. Ping from multiple machines → all fail. 3. This is beyond L1 scope — immediately page L2/L3 and network team. 4. Communicate to all affected users: "We are aware of a network outage affecting the office. Our team is actively investigating. ETA will be provided in 15 minutes." 5. Monitor and relay updates every 15 mins.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-red">Yes — Immediate P1 Escalation to L2/L3 + Management</span></div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 06</span><span class="scenario-title">Computer Extremely Slow — User Frustrated</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Priya: "My computer is impossibly slow. Everything takes forever. This has been going on for a week."</div></div>
+      <div class="scenario-row"><div class="scenario-label">Root Cause</div><div class="scenario-value">Disk is 97% full. Windows paging file (virtual memory) unable to expand, causing system slowdown.</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Resolution</div><div class="scenario-value">1. Remote in → Task Manager → Performance → Disk: 97% usage sustained. 2. Run Disk Cleanup → free up 8GB of temp/system files. 3. Check startup programs — 14 unnecessary apps launching at boot. Disable 10 of them. 4. Run Defrag (if HDD, not SSD). 5. Recommend user archives old files to shared drive. 6. Reboot. 7. Verify performance improved. 8. Note: if disk age >4 years, flag for potential SSD upgrade.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-orange">Partial — Resolved now; flag for hardware upgrade assessment</span></div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 07</span><span class="scenario-title">New Employee Setup — Day 1 Onboarding</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">HR submits ticket: "New joiner Sarah starts Monday. Needs laptop, email, access to shared drives, and Teams."</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Checklist</div><div class="scenario-value">1. Create AD account (username: sfirstlast format, temp password, force change at login). 2. Assign to correct OU and security groups (department groups). 3. M365 Admin: Assign license → email auto-provisions. 4. Assign shared drive access per manager request. 5. Teams access via M365 license. 6. Prepare laptop: join domain, Windows updates, install standard software (Office, Teams, VPN client, antivirus). 7. Send welcome email with login instructions.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-green">No — Standard L1 Onboarding Task</span></div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 08</span><span class="scenario-title">Ransomware Alert — Security Incident</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Antivirus alerts you to ransomware activity on device WKSTN-047. User reports files showing strange extensions.</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Action</div><div class="scenario-value"><strong>⚠️ This is NOT a standard troubleshoot — IMMEDIATE INCIDENT RESPONSE:</strong><br>1. DO NOT attempt to fix it yourself. 2. Isolate the machine: physically unplug from network immediately. 3. Log P1 Security Incident ticket. 4. Call Security team / CISO immediately. 5. Do not power off the machine (forensic evidence). 6. Notify manager. 7. Document exact time of alert, machine name, user, what you observed.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-red">IMMEDIATE — Security Incident — L2/L3 + Security Team + Management</span></div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 09</span><span class="scenario-title">VPN Not Connecting — Remote Worker</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Remote employee: "My VPN (Cisco AnyConnect) won't connect. Says 'Connection attempt has failed.'"</div></div>
+      <div class="scenario-row"><div class="scenario-label">Root Cause</div><div class="scenario-value">VPN client certificate expired. Or password reset not propagated to VPN auth.</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Resolution</div><div class="scenario-value">1. Confirm internet works (can they browse?). 2. Check VPN server status page. 3. Ask: any recent password change? → Yes, yesterday. 4. VPN uses AD credentials — try new password in VPN → works. 5. If doesn't work: uninstall/reinstall AnyConnect client. 6. If certificate error: escalate to network/security team for cert renewal.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-orange">Depends on root cause — cert issue requires escalation</span></div></div>
+    </div>
+  </div>
+
+  <div class="scenario">
+    <div class="scenario-header"><span class="scenario-num">Case 10</span><span class="scenario-title">High CPU Alert on Server</span></div>
+    <div class="scenario-body">
+      <div class="scenario-row"><div class="scenario-label">Situation</div><div class="scenario-value">Monitoring dashboard: Server SRV-PROD-01 showing 96% CPU for 15 minutes. No user reports yet.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Root Cause</div><div class="scenario-value">Scheduled antivirus scan running during business hours conflicting with peak load. (Found by L2 after escalation)</div></div>
+      <div class="scenario-row"><div class="scenario-label">L1 Resolution</div><div class="scenario-value">1. Acknowledge alert in monitoring tool. 2. Create P2 ticket (server, sustained high CPU). 3. RDP to server — check Task Manager → Process: MsMpEng.exe (Windows Defender) at 90%. 4. This is a production server — do NOT kill processes without authorization. 5. Escalate to L2 with: server name, CPU %, offending process, duration, business impact. 6. Continue monitoring and update ticket every 15 mins.</div></div>
+      <div class="scenario-row"><div class="scenario-label">Escalate?</div><div class="scenario-value"><span class="badge badge-red">Yes — Production server + sustained high CPU = L2 escalation</span></div></div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 12: INTERVIEW PREPARATION -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s12">
+  <div class="section-header">
+    <div class="section-num">12</div>
+    <div>
+      <div class="section-title">Interview Preparation</div>
+      <div class="section-subtitle">Common questions, ideal answers, and scenario-based traps</div>
+    </div>
+  </div>
+
+  <h3>Basic Technical Questions</h3>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: What is the difference between L1, L2, and L3 support?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> L1 is the first point of contact — we handle common, repeatable issues like password resets, account setup, basic connectivity, and software installs. We resolve about 70-80% of issues. L2 handles more complex technical issues that require deeper OS or infrastructure knowledge, often involving server-side changes or advanced diagnostics. L3 is senior engineers and architects who handle root cause analysis, code-level bugs, or vendor escalations. Each level depends on the one below to filter and document issues before passing them up.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: Walk me through how you'd troubleshoot a user who can't connect to the internet.</div>
+    <div class="qa-a"><strong>Best Answer:</strong> I'd start by gathering information — when did it start, does it affect all websites or specific ones, are other users affected? Then I'd verify systematically: first check if the adapter is enabled and has a valid IP via <code>ipconfig /all</code>. Then ping the default gateway to check local network. Then ping 8.8.8.8 to check ISP routing. Then ping google.com to check DNS. Based on where it fails, I know where the problem is. If the gateway ping fails, it's local. If 8.8.8.8 fails but gateway works, it's the router/ISP. If name resolution fails, I flush DNS and check DNS server settings. I'd document every step and result in the ticket.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: What command do you use to check IP configuration on Windows?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> <code>ipconfig /all</code> gives the full configuration including IPv4 address, subnet mask, default gateway, DNS servers, and MAC address. For just the basics, <code>ipconfig</code> works. On Linux, the equivalent is <code>ip addr show</code> or the older <code>ifconfig</code>.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: What is Active Directory and how does it relate to user management?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> Active Directory is Microsoft's centralised directory service for managing users, computers, and policies across an organisation. As L1, I use it daily — to reset passwords, unlock accounts, create new user accounts for onboarding, and assign users to security groups that control what resources they can access. It's essentially the single source of truth for who is who in a corporate IT environment.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: Explain DNS in simple terms.</div>
+    <div class="qa-a"><strong>Best Answer:</strong> DNS is like a phone book for the internet. When you type "google.com" in your browser, your computer doesn't know where that is — it asks a DNS server to look up the IP address that corresponds to "google.com". The DNS server responds with something like 142.250.182.46 and your browser connects to that IP. Without DNS, we'd have to memorise IP addresses for every website. Common L1 issue: if DNS is broken, browsers show "Site not found" even though the internet is working — which I diagnose by pinging the IP directly vs the domain name.</div>
+  </div>
+
+  <h3>Scenario-Based Questions</h3>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: A user calls saying their computer is slow and they have a presentation in 30 minutes. What do you do?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> First I acknowledge the urgency and reassure them. Given the time constraint, I triage quickly: open Task Manager → check what's consuming the most CPU/RAM → kill non-essential processes. Check disk usage. Disable startup programs if needed. Quick restart if safe to do so with 25 minutes to spare. The goal is to get them stable for the presentation, not to fully solve the root cause right now. After the presentation, I call back for a proper fix and document the underlying issue as a follow-up ticket.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: A user insists their problem is P1 but based on your assessment it's P3. How do you handle it?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> I empathise with their perception of urgency — to them, any problem feels critical. I'd explain calmly: "I completely understand this is causing frustration. Based on our priority definitions, P1 is reserved for issues affecting multiple users or core business operations. Your issue is affecting only your machine and there's a workaround available — which makes it a P3. This means you'll have a response within 2 hours and resolution within 2 business days. I'll personally make sure you're updated." If they still escalate to a manager, I back up my prioritisation with the documented SLA definitions.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: You've been troubleshooting for 45 minutes and can't solve the issue. What do you do?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> Know your limits and use them. If I've tried all standard procedures without resolution, it's time to escalate to L2. I wouldn't wait until SLA breach — I'd escalate proactively with a full summary: what the issue is, who is affected, what I've tried and the results, any error messages or logs, and what my leading hypothesis is. I'd update the ticket thoroughly and stay on the ticket to follow up and learn from how L2 resolves it.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: How do you handle an angry or abusive caller?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> I stay calm and professional. I acknowledge their frustration: "I hear you and I want to get this sorted as quickly as possible." I focus on solutions, not defending myself. If they become personally abusive, I set a professional boundary calmly: "I want to help you, and I can help you better if we focus on the issue. Can you tell me what's happening?" If it continues, I escalate to my team lead and document the interaction. The goal is always resolution, but not at the cost of professional standards.</div>
+  </div>
+
+  <h3>Tricky / Advanced Questions</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q: What is the difference between DHCP and static IP, and when would you use each?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> DHCP automatically assigns IP addresses from a pool when devices connect to a network — great for workstations and laptops because they don't need a fixed address. Static IP is manually configured and never changes — used for servers, printers, routers, and network devices that other systems need to consistently find at the same address. If a printer's IP keeps changing (via DHCP), print jobs will fail. The solution: either give it a static IP or configure a DHCP reservation that always assigns it the same address based on its MAC address.</div>
+  </div>
+
+  <div class="qa-item">
+    <div class="qa-q">Q: What would you do if you accidentally deleted a user account in Active Directory?</div>
+    <div class="qa-a"><strong>Best Answer:</strong> First, don't panic, and don't try to fix it alone. Immediately inform my team lead. In most enterprise AD environments, the AD Recycle Bin feature is enabled — if it is, I can restore the account via PowerShell: <code>Get-ADObject -Filter {displayName -eq "Name"} -IncludeDeletedObjects | Restore-ADObject</code>. If the Recycle Bin isn't enabled, I'd need L2/L3 to restore from AD backup or authoritative restore. I'd document the incident honestly and use it as a lesson for the team to ensure the Recycle Bin is enabled.</div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 13: HANDS-ON PRACTICE PLAN -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s13">
+  <div class="section-header">
+    <div class="section-num">13</div>
+    <div>
+      <div class="section-title">Hands-On Practice Plan</div>
+      <div class="section-subtitle">60-day structured roadmap from zero to job-ready</div>
+    </div>
+  </div>
+
+  <div class="roadmap">
+    <div class="roadmap-week">
+      <div class="roadmap-label">Week 1–2</div>
+      <div class="roadmap-content">
+        <div class="roadmap-title">🏗️ Foundation: OS & Networking</div>
+        <div class="roadmap-items">
+          <ul>
+            <li>Set up a Windows 10/11 VM (free: VirtualBox + Windows evaluation ISO)</li>
+            <li>Practice all Windows admin tools: Task Manager, Event Viewer, Device Manager, services.msc</li>
+            <li>Run every CMD command in this manual — understand the output</li>
+            <li>Install Ubuntu Linux VM; practice all basic Linux commands</li>
+            <li>Home lab: set up a simple network with router, understand DHCP, check IP assignments</li>
+            <li>Watch: "Computer Networking Full Course" (free on YouTube — NetworkChuck)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-week">
+      <div class="roadmap-label">Week 3–4</div>
+      <div class="roadmap-content">
+        <div class="roadmap-title">🔧 Core Skills: Troubleshooting & AD</div>
+        <div class="roadmap-items">
+          <ul>
+            <li>Set up Windows Server 2019 VM, install Active Directory Domain Services</li>
+            <li>Create 10 fake users, practice resets, lockouts, group assignments</li>
+            <li>Simulate issues: break a network adapter config, diagnose and fix</li>
+            <li>Practice the 6-step troubleshooting framework on 5 different fake scenarios</li>
+            <li>Read: ITIL Foundation basics (free summaries available online)</li>
+            <li>Set up Spiceworks Help Desk (free) — practice creating and managing tickets</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-week">
+      <div class="roadmap-label">Week 5–6</div>
+      <div class="roadmap-content">
+        <div class="roadmap-title">🎯 Practical: Tickets, Tools & Scenarios</div>
+        <div class="roadmap-items">
+          <ul>
+            <li>Practice all 10 case studies from Section 11 — act them out step by step</li>
+            <li>Set up AnyDesk between your two VMs — practice remote support</li>
+            <li>Practice email templates from Section 9 — write 5 different resolution emails</li>
+            <li>Install and explore a free monitoring tool (PRTG free edition or Zabbix)</li>
+            <li>Study: CompTIA A+ study materials (Mike Meyers or Professor Messer — free on YouTube)</li>
+            <li>Daily: spend 30 min on Subreddits like r/sysadmin and r/ITCareerQuestions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-week">
+      <div class="roadmap-label">Week 7–8</div>
+      <div class="roadmap-content">
+        <div class="roadmap-title">🚀 Interview Prep & Polish</div>
+        <div class="roadmap-items">
+          <ul>
+            <li>Do mock interviews using all questions in Section 12 (record yourself)</li>
+            <li>Build your "story" for each scenario question using the STAR method</li>
+            <li>Review and test yourself on all cheat sheets in Section 14</li>
+            <li>Apply to 5 L1 positions — note common requirements and match to your skills</li>
+            <li>Create a simple home lab project to mention in interviews (e.g., "I set up a Windows AD lab at home and practiced user management")</li>
+            <li>Final review: read the entire manual once end-to-end</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Daily Practice Habits</h3>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">⏰</div>
+      <div class="card-title">30 Min: Commands</div>
+      <div class="card-body">Open your VM. Pick 5 commands from the cheat sheet. Run them. Understand the output. Try to break something and fix it.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <div class="card-title">20 Min: Reading</div>
+      <div class="card-body">IT forums, Reddit r/sysadmin, Stack Overflow IT questions. See real-world problems and how professionals solve them.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎙️</div>
+      <div class="card-title">10 Min: Speaking</div>
+      <div class="card-body">Practice explaining one technical concept out loud in simple English. Record yourself. Watch it back. Improve clarity.</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 14: CHEAT SHEETS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s14">
+  <div class="section-header">
+    <div class="section-num">14</div>
+    <div>
+      <div class="section-title">Cheat Sheets & Quick Revision</div>
+      <div class="section-subtitle">Print this section. Keep it at your desk. Reference it daily.</div>
+    </div>
+  </div>
+
+  <div class="cheat-grid">
+    <div class="cheat-card">
+      <div class="cheat-header">Windows Network Commands</div>
+      <div class="cheat-body">
+        <div class="cheat-row"><span class="cheat-cmd">ipconfig /all</span><span class="cheat-desc">Full network info</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">ipconfig /flushdns</span><span class="cheat-desc">Clear DNS cache</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">ipconfig /release</span><span class="cheat-desc">Release IP</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">ipconfig /renew</span><span class="cheat-desc">Get new IP</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">ping 8.8.8.8</span><span class="cheat-desc">Test internet</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">tracert google.com</span><span class="cheat-desc">Trace route</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">nslookup google.com</span><span class="cheat-desc">DNS lookup</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">netstat -ano</span><span class="cheat-desc">Active connections</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header">Windows System Commands</div>
+      <div class="cheat-body">
+        <div class="cheat-row"><span class="cheat-cmd">sfc /scannow</span><span class="cheat-desc">Repair system files</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">msinfo32</span><span class="cheat-desc">System info GUI</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">eventvwr</span><span class="cheat-desc">Event Viewer</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">services.msc</span><span class="cheat-desc">Services manager</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">devmgmt.msc</span><span class="cheat-desc">Device Manager</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">diskmgmt.msc</span><span class="cheat-desc">Disk Management</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">mstsc</span><span class="cheat-desc">Remote Desktop</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">taskmgr</span><span class="cheat-desc">Task Manager</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header">Linux Commands</div>
+      <div class="cheat-body">
+        <div class="cheat-row"><span class="cheat-cmd">df -h</span><span class="cheat-desc">Disk usage</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">free -h</span><span class="cheat-desc">RAM usage</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">top / htop</span><span class="cheat-desc">Live processes</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">ps aux</span><span class="cheat-desc">All processes</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">ip addr show</span><span class="cheat-desc">IP info</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">tail -f /var/log/syslog</span><span class="cheat-desc">Live logs</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">systemctl restart X</span><span class="cheat-desc">Restart service</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">grep "error" file</span><span class="cheat-desc">Search logs</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header">Ticket Priority Quick Ref</div>
+      <div class="cheat-body">
+        <div class="cheat-row"><span class="cheat-cmd" style="color:var(--red)">P1 Critical</span><span class="cheat-desc">Respond: 15 min</span></div>
+        <div class="cheat-row"><span class="cheat-cmd" style="color:var(--red)"></span><span class="cheat-desc">Resolve: 2–4 hrs</span></div>
+        <div class="cheat-row"><span class="cheat-cmd" style="color:var(--yellow)">P2 High</span><span class="cheat-desc">Respond: 30 min</span></div>
+        <div class="cheat-row"><span class="cheat-cmd" style="color:var(--yellow)"></span><span class="cheat-desc">Resolve: 4–8 hrs</span></div>
+        <div class="cheat-row"><span class="cheat-cmd" style="color:var(--blue)">P3 Medium</span><span class="cheat-desc">Respond: 2 hrs</span></div>
+        <div class="cheat-row"><span class="cheat-cmd" style="color:var(--blue)"></span><span class="cheat-desc">Resolve: 1–2 days</span></div>
+        <div class="cheat-row"><span class="cheat-cmd" style="color:var(--green)">P4 Low</span><span class="cheat-desc">Respond: 8 hrs</span></div>
+        <div class="cheat-row"><span class="cheat-cmd" style="color:var(--green)"></span><span class="cheat-desc">Resolve: 3–5 days</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header">Troubleshooting Steps</div>
+      <div class="cheat-body">
+        <div class="cheat-row"><span class="cheat-cmd">1. IDENTIFY</span><span class="cheat-desc">What/When/Who?</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">2. GATHER</span><span class="cheat-desc">Collect all info</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">3. DIAGNOSE</span><span class="cheat-desc">Form hypothesis</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">4. RESOLVE</span><span class="cheat-desc">Apply fix</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">5. VERIFY</span><span class="cheat-desc">Confirm with user</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">6. DOCUMENT</span><span class="cheat-desc">Full ticket update</span></div>
+      </div>
+    </div>
+    <div class="cheat-card">
+      <div class="cheat-header">Key Ports to Know</div>
+      <div class="cheat-body">
+        <div class="cheat-row"><span class="cheat-cmd">80</span><span class="cheat-desc">HTTP</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">443</span><span class="cheat-desc">HTTPS (secure web)</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">25 / 587</span><span class="cheat-desc">SMTP (email send)</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">110 / 995</span><span class="cheat-desc">POP3 (email receive)</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">143 / 993</span><span class="cheat-desc">IMAP (email)</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">3389</span><span class="cheat-desc">RDP</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">22</span><span class="cheat-desc">SSH</span></div>
+        <div class="cheat-row"><span class="cheat-cmd">53</span><span class="cheat-desc">DNS</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Key Concepts Summary</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>One-Line Definition</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SLA</strong></td><td>Agreement defining response/resolution time commitments for each priority level</td></tr>
+        <tr><td><strong>FCR</strong></td><td>First Contact Resolution — % of issues solved without escalation or callback</td></tr>
+        <tr><td><strong>ITSM</strong></td><td>IT Service Management — framework (e.g., ITIL) for delivering IT services professionally</td></tr>
+        <tr><td><strong>Incident</strong></td><td>Unplanned IT event that disrupts service (e.g., can't log in)</td></tr>
+        <tr><td><strong>Service Request</strong></td><td>Pre-planned, expected request (e.g., new software, new user setup)</td></tr>
+        <tr><td><strong>Problem</strong></td><td>Root cause of one or more incidents — investigated by L2/L3</td></tr>
+        <tr><td><strong>CMDB</strong></td><td>Configuration Management Database — inventory of all IT assets</td></tr>
+        <tr><td><strong>KB</strong></td><td>Knowledge Base — library of documented solutions and procedures</td></tr>
+        <tr><td><strong>VPN</strong></td><td>Encrypted tunnel connecting remote users to the corporate network</td></tr>
+        <tr><td><strong>RDP</strong></td><td>Remote Desktop Protocol — used to remotely control a Windows machine (port 3389)</td></tr>
+        <tr><td><strong>DHCP</strong></td><td>Automatically assigns IP addresses to devices joining a network</td></tr>
+        <tr><td><strong>DNS</strong></td><td>Translates domain names (google.com) to IP addresses</td></tr>
+        <tr><td><strong>AD (Active Directory)</strong></td><td>Microsoft's user/device management system for corporate environments</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>
+
+<!-- ============================================================ -->
+<!-- SECTION 15: ADVANCED TIPS -->
+<!-- ============================================================ -->
+<section class="section anchor-target" id="s15">
+  <div class="section-header">
+    <div class="section-num">15</div>
+    <div>
+      <div class="section-title">Advanced Tips — The Expert Edge</div>
+      <div class="section-subtitle">How to stand out, avoid common mistakes, and accelerate your career</div>
+    </div>
+  </div>
+
+  <h3>How to Stand Out as an L1 Engineer</h3>
+
+  <div class="callout expert">
+    <span class="callout-icon">🏆</span>
+    <div class="callout-body">
+      <div class="callout-title">The 1% Rule</div>
+      <div class="callout-text">Most L1 engineers do exactly what they're told — log tickets, resolve basics, close. The ones who get promoted do 1% more every day: they <strong>notice patterns</strong>, <strong>suggest improvements</strong>, and <strong>build knowledge</strong> proactively. That's the edge.</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Average L1</th><th>Outstanding L1</th></tr></thead>
+      <tbody>
+        <tr><td>Resolves tickets and closes them</td><td>Resolves tickets AND notices if the same issue appears 3+ times, then raises a problem ticket to permanently fix root cause</td></tr>
+        <tr><td>Uses knowledge base articles</td><td>Creates knowledge base articles for every new issue they solve</td></tr>
+        <tr><td>Escalates when stuck</td><td>Escalates with full context, stays on the ticket, and learns from L2's resolution</td></tr>
+        <tr><td>Answers user's immediate question</td><td>Answers the question AND proactively checks if the user has related issues they haven't reported yet</td></tr>
+        <tr><td>Learns tools on the job</td><td>Certifies in CompTIA A+, ITIL Foundation on their own time</td></tr>
+        <tr><td>Follows scripts</td><td>Understands WHY each step works, adapts to new situations</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Common Beginner Mistakes (Avoid These)</h3>
+
+  <div class="callout danger">
+    <span class="callout-icon">🚫</span>
+    <div class="callout-body">
+      <div class="callout-title">Mistake #1: Closing Tickets Without User Confirmation</div>
+      <div class="callout-text">Never close a ticket because YOU think it's fixed. Always get the user to confirm. "I think I fixed it" is not a resolution. User confirmation is.</div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="callout-icon">🚫</span>
+    <div class="callout-body">
+      <div class="callout-title">Mistake #2: Not Documenting Steps as You Go</div>
+      <div class="callout-text">Many beginners try to fix first, document later. Then they forget what they did. Document every step in the ticket in real time — even the steps that didn't work.</div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="callout-icon">🚫</span>
+    <div class="callout-body">
+      <div class="callout-title">Mistake #3: Making Changes Without Testing</div>
+      <div class="callout-text">Don't change multiple things simultaneously. Change ONE thing, test, then change the next. If you change 5 things at once and it works, you don't know what fixed it. If it breaks, you don't know what caused it.</div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="callout-icon">🚫</span>
+    <div class="callout-body">
+      <div class="callout-title">Mistake #4: Fearing Escalation</div>
+      <div class="callout-text">Some beginners hold onto tickets too long because they don't want to look like they can't handle it. Timely escalation is professionalism. Holding a P2 ticket for 6 hours because you're embarrassed to escalate = SLA breach = career damage.</div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="callout-icon">🚫</span>
+    <div class="callout-body">
+      <div class="callout-title">Mistake #5: Blaming the User or Other Teams</div>
+      <div class="callout-text">"That's not my team's problem" or "The user didn't know how to use it" — never acceptable. The user's problem is your problem. You own the experience, even when the fix belongs to another team.</div>
+    </div>
+  </div>
+
+  <h3>Productivity Hacks for L1 Engineers</h3>
+
+  <ul>
+    <li><strong>Create personal scripts</strong> — Write a PowerShell script that runs your most common diagnostic checks (ipconfig, ping, disk space) in one shot. Saves 5 minutes per ticket × 20 tickets/day = 100 minutes saved daily.</li>
+    <li><strong>Build your personal knowledge base</strong> — Keep a personal OneNote or Notion doc with every issue you've solved. After 3 months, you'll have a personal playbook that makes you faster than any tool.</li>
+    <li><strong>Keyboard shortcuts are speed</strong> — Learn Windows shortcuts (Win+R to open Run, Win+X for admin menu, Ctrl+Shift+Esc for Task Manager directly). In 6 months, these save hours collectively.</li>
+    <li><strong>Master your ticketing tool</strong> — Learn bulk updates, macros, canned responses. If your tool supports it, set up views and filters so you always see the highest-priority items first.</li>
+    <li><strong>Pattern recognition</strong> — After 2–3 weeks on the job, you'll notice patterns. "Every Monday morning, 5 users have VPN issues" — report this as a recurring problem and suggest a permanent fix. This is how you become a hero.</li>
+    <li><strong>Template everything</strong> — Create canned responses for your top 10 most common issues. Never type the same response from scratch twice.</li>
+    <li><strong>Learn one new thing per week</strong> — A command, a concept, a tool. After a year, you'll know 50 things beyond your peers. That's promotion material.</li>
+  </ul>
+
+  <h3>Certifications That Accelerate Your Career</h3>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Certification</th><th>Provider</th><th>Why It Matters for L1</th><th>Difficulty</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CompTIA A+</strong></td><td>CompTIA</td><td>Industry-standard hardware + OS fundamentals. L1 gold standard.</td><td>⭐⭐</td><td>~$250</td></tr>
+        <tr><td><strong>CompTIA Network+</strong></td><td>CompTIA</td><td>Networking deep dive — makes you significantly stronger for network troubleshooting.</td><td>⭐⭐⭐</td><td>~$350</td></tr>
+        <tr><td><strong>ITIL 4 Foundation</strong></td><td>PeopleCert</td><td>IT service management framework — used in most enterprises. Great for process understanding.</td><td>⭐⭐</td><td>~$200</td></tr>
+        <tr><td><strong>Microsoft MD-102</strong></td><td>Microsoft</td><td>Modern endpoint management (Windows + Intune). Excellent for corporate IT.</td><td>⭐⭐⭐</td><td>~$165</td></tr>
+        <tr><td><strong>Google IT Support</strong></td><td>Coursera/Google</td><td>Free/cheap. Great for absolute beginners. Covers OS, networking, security, support.</td><td>⭐</td><td>~$50</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Your Career Path from L1</h3>
+
+  <div class="flow">
+    <div class="flow-item">L1 Support<br><small style="color:var(--text3);font-size:11px">0–2 years</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">L2 Support<br><small style="color:var(--text3);font-size:11px">2–4 years</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">Sys Admin /<br>Net Engineer<br><small style="color:var(--text3);font-size:11px">4–6 years</small></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-item">IT Manager /<br>Architect<br><small style="color:var(--text3);font-size:11px">6+ years</small></div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">🚀</span>
+    <div class="callout-body">
+      <div class="callout-title">Final Message from Your Mentor</div>
+      <div class="callout-text">
+        L1 support is not a stepping stone you endure — it's a <strong>foundation you build</strong>. Every ticket you resolve teaches you something. Every escalation teaches you humility and the value of teamwork. Every frustrated user teaches you patience and communication.<br><br>
+        The engineers who become L2, L3, and beyond are not the ones who were born knowing everything. They're the ones who <strong>showed up every day, stayed curious, documented everything, and never stopped learning.</strong><br><br>
+        You have everything you need. Now go build your career. 🎯
+      </div>
+    </div>
+  </div>
+
+</section>
+
+</main>
+
+<script>
+  // Active nav item on scroll
+  const sections = document.querySelectorAll('.anchor-target');
+  const navItems = document.querySelectorAll('.nav-item');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navItems.forEach(item => {
+          item.classList.remove('active');
+          if (item.getAttribute('href') === '#' + id) {
+            item.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.2, rootMargin: '-100px 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
